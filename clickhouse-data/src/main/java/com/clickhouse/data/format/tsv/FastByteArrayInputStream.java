@@ -8,6 +8,7 @@ import java.io.InputStream;
  */
 @Deprecated
 public final class FastByteArrayInputStream extends InputStream {
+
     private final byte[] buf;
 
     private int pos;
@@ -22,7 +23,7 @@ public final class FastByteArrayInputStream extends InputStream {
 
     /**
      * Special constructor fo creating InputStream over not fully filled array
-     * 
+     *
      * @param buf   byte array
      * @param count number of filled elements
      */
@@ -34,80 +35,52 @@ public final class FastByteArrayInputStream extends InputStream {
 
     @Override
     public int read() {
-        return pos < count ? buf[pos++] & 0xff : -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read(byte[] b, int off, int len) {
-        if (off < 0 || len < 0 || len > b.length - off) {
-            throw new IndexOutOfBoundsException();
-        }
-        if (pos >= count) {
-            return -1;
-        }
-        if (pos + len > count) {
-            // noinspection AssignmentToMethodParameter
-            len = count - pos;
-        }
-        if (len <= 0) {
-            return 0;
-        }
-        System.arraycopy(buf, pos, b, off, len);
-        pos += len;
-        return len;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long skip(long n) {
-        if (pos + n > count) {
-            // noinspection AssignmentToMethodParameter
-            n = (long) count - pos;
-        }
-        if (n < 0L) {
-            return 0L;
-        }
-        pos += (int) n;
-        return n;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int available() {
-        return count - pos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean markSupported() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPos() {
-        return pos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getBuf() {
-        return buf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getData() {
-        if (buf.length > count) {
-            byte[] data = new byte[count];
-            System.arraycopy(buf, 0, data, 0, count);
-            return data;
-        } else {
-            return buf;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void reset() { // NOSONAR
-        pos = 0;
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

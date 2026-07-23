@@ -10,20 +10,26 @@ import java.nio.charset.StandardCharsets;
  */
 @Deprecated
 public class StreamSplitter {
+
     private static final int MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+
     private static final int buflen = 65536;
 
     // initial parameters
     private final InputStream delegate;
+
     private final byte sep;
 
     private byte[] buf;
+
     // position until which the buf is filled with values read from delegate
     private int posRead;
+
     // position until which the values from buf already passed out through next()
     private int posNext;
 
     private int markedRead;
+
     private int markedNext;
 
     private boolean readOnce;
@@ -48,54 +54,12 @@ public class StreamSplitter {
     }
 
     public ByteFragment next() throws IOException {
-        // if sent out all that have read
-        if (posNext >= posRead) {
-            // need to read more from the stream
-            int readBytes = readFromStream();
-            if (readBytes <= 0) {
-                // if everything was sent out and there is nothing left in the stream
-                return null;
-            }
-        }
-        // looking for the separator
-        int positionSep;
-        while ((positionSep = indexOf(buf, sep, posNext, posRead)) < posNext) {
-            // read from stream till we find the separator
-            int readBytes = readFromStream();
-            if (readBytes <= 0) {
-                // if there is nothing to read, return everything left as a result
-                positionSep = posRead;
-                break;
-            }
-        }
-        // if the separator is found, return the fragment
-        int fragmentStart = posNext;
-        posNext = positionSep + 1;
-        return new ByteFragment(buf, fragmentStart, positionSep - fragmentStart);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // if there is no separator in read but not sent fragment - read more data
     protected int readFromStream() throws IOException {
-        if (readOnce) {
-            if (posRead >= buf.length) {
-                return -1;
-            } else {
-                int read = delegate.read(buf, posRead, buf.length - posRead);
-                if (read > 0) {
-                    posRead += read;
-                }
-                return read;
-            }
-        } else {
-            if (posRead >= buf.length) { // buffer is filled
-                shiftOrResize();
-            }
-            int read = delegate.read(buf, posRead, buf.length - posRead);
-            if (read > 0) {
-                posRead += read;
-            }
-            return read;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // if we have read till the end of buffer, we have to create a new buffer
@@ -129,29 +93,23 @@ public class StreamSplitter {
     }
 
     public void close() throws IOException {
-        closed = true;
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isClosed() throws IOException {
-        return closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        String bufStr = new String(buf, StandardCharsets.UTF_8).trim();
-
-        return "StreamSplitter{" + "delegate=" + delegate + ", sep=" + sep + ", buf=" + bufStr + ", posRead=" + posRead
-                + ", posNext=" + posNext + ", readOnce=" + readOnce + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void mark() {
-        markedRead = posRead;
-        markedNext = posNext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void reset() {
-        posRead = markedRead;
-        posNext = markedNext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

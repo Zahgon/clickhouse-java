@@ -9,7 +9,6 @@ import java.util.function.Supplier;
  * creating and releasing objects in a loop. After all objects are used, the collection
  * should be reset.
  *
- *
  * @param <T>
  */
 public abstract class ObjectsPreparedCollection<T> implements Supplier<T> {
@@ -32,19 +31,12 @@ public abstract class ObjectsPreparedCollection<T> implements Supplier<T> {
 
     @Override
     public T get() {
-        T obj;
-        if (iterator.hasNext()) {
-            obj = iterator.next();
-        } else {
-            obj = create();
-            objects.addFirst(obj);
-        }
-
-        return obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void reset() {
-        this.iterator = objects.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     abstract T create();
 }

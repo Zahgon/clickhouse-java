@@ -3,13 +3,13 @@ package com.clickhouse.jdbc;
 import java.io.OutputStream;
 import java.sql.SQLException;
 import java.sql.Statement;
-
 import com.clickhouse.client.ClickHouseConfig;
 import com.clickhouse.client.ClickHouseRequest;
 import com.clickhouse.client.ClickHouseRequest.Mutation;
 
 @Deprecated
 public interface ClickHouseStatement extends Statement {
+
     @Override
     ClickHouseConnection getConnection() throws SQLException;
 
@@ -38,6 +38,6 @@ public interface ClickHouseStatement extends Statement {
     ClickHouseRequest<?> getRequest();
 
     default Mutation write() {
-        return getRequest().write();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -37,7 +37,6 @@ import com.clickhouse.jdbc.parser.ClickHouseSqlStatement;
 import com.clickhouse.jdbc.parser.StatementType;
 import com.clickhouse.logging.Logger;
 import com.clickhouse.logging.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -61,34 +60,48 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.Function;
 
 @Deprecated
-public class ClickHouseStatementImpl extends JdbcWrapper
-        implements ClickHouseConfigChangeListener<ClickHouseRequest<?>>, ClickHouseStatement {
+public class ClickHouseStatementImpl extends JdbcWrapper implements ClickHouseConfigChangeListener<ClickHouseRequest<?>>, ClickHouseStatement {
+
     private static final Logger log = LoggerFactory.getLogger(ClickHouseStatementImpl.class);
 
     private final ClickHouseConnection connection;
+
     private final ClickHouseRequest<?> request;
 
     private final int resultSetType;
+
     private final int resultSetConcurrency;
+
     private final int resultSetHoldability;
 
     private final List<ClickHouseSqlStatement> batchStmts;
 
     private boolean closed;
+
     private boolean closeOnCompletion;
 
     private String cursorName;
+
     private boolean escapeScan;
+
     private int fetchSize;
+
     private int maxFieldSize;
+
     private long maxRows;
+
     private OutputStream mirroredOutput;
+
     private int nullAsDefault;
+
     private boolean poolable;
+
     private volatile String queryId;
+
     private int queryTimeout;
 
     private ClickHouseResultSet currentResult;
+
     private long currentUpdateCount;
 
     private ClickHouseDataProcessor processor;
@@ -97,10 +110,8 @@ public class ClickHouseStatementImpl extends JdbcWrapper
 
     protected ClickHouseSqlStatement[] parsedStmts;
 
-
     private HashSet<String> getRequestRoles(ClickHouseSqlStatement stmt) {
         HashSet<String> roles = new HashSet<>();
-
         Map<String, String> settings = stmt.getSettings();
         int i = 0;
         String role;
@@ -108,14 +119,11 @@ public class ClickHouseStatementImpl extends JdbcWrapper
             roles.add(role);
             i++;
         }
-
         return roles;
     }
 
-    private ClickHouseResponse getLastResponse(Map<ClickHouseOption, Serializable> options,
-            List<ClickHouseExternalTable> tables, Map<String, String> settings) throws SQLException {
+    private ClickHouseResponse getLastResponse(Map<ClickHouseOption, Serializable> options, List<ClickHouseExternalTable> tables, Map<String, String> settings) throws SQLException {
         boolean autoTx = connection.getAutoCommit() && connection.isTransactionSupported();
-
         // disable extremes
         if (parsedStmts.length > 1 && !request.getSessionId().isPresent()) {
             request.session(request.getManager().createSessionId());
@@ -128,16 +136,13 @@ public class ClickHouseStatementImpl extends JdbcWrapper
                 updateResult(stmt, response);
                 continue;
             }
-
             if (stmt.hasFormat()) {
                 request.format(ClickHouseFormat.valueOf(stmt.getFormat()));
             }
-
             final HashSet<String> requestRoles = getRequestRoles(stmt);
             if (!requestRoles.isEmpty()) {
                 request.set("_set_roles_stmt", requestRoles);
             }
-
             // TODO skip useless queries to reduce network calls and server load
             try {
                 response = sendRequest(stmt.getSQL(), r -> r);
@@ -155,189 +160,31 @@ public class ClickHouseStatementImpl extends JdbcWrapper
                 }
             }
         }
-
         return response;
     }
 
     protected void ensureOpen() throws SQLException {
-        if (closed) {
-            throw SqlExceptionUtils.clientError("Cannot operate on a closed statement");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ClickHouseFile getFile(ClickHouseFile f, ClickHouseSqlStatement stmt) {
-        ClickHouseFormat format = stmt.hasFormat() ? ClickHouseFormat.valueOf(stmt.getFormat())
-                : (f.isRecognized() ? f.getFormat()
-                        : (ClickHouseFormat) ClickHouseDefaults.FORMAT.getDefaultValue());
-        ClickHouseCompression compressAlgorithm = stmt.hasCompressAlgorithm()
-                ? ClickHouseCompression.fromEncoding(ClickHouseUtils.unescape(stmt.getCompressAlgorithm()))
-                : (f.isRecognized() ? f.getCompressionAlgorithm() : ClickHouseCompression.NONE);
-        int compressLevel = stmt.hasCompressLevel() ? Integer.parseInt(stmt.getCompressLevel()) : -1;
-        return ClickHouseFile.of(f.getFile(), compressAlgorithm, compressLevel, format);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ClickHouseResponse processSqlStatement(ClickHouseSqlStatement stmt) throws SQLException {
-        if (stmt.getStatementType() == StatementType.USE) {
-            String dbName = connection.getCurrentDatabase();
-            final String newDb = stmt.getDatabaseOrDefault(dbName);
-            final boolean hasSession = request.getSessionId().isPresent();
-            if (!hasSession) {
-                request.session(request.getManager().createSessionId());
-            }
-            // execute the query to ensure 1) it's valid; and 2) the database exists
-            try (ClickHouseResponse response = request.use(newDb).query(stmt.getSQL()).executeAndWait()) {
-                connection.setCurrentDatabase(dbName = newDb, false);
-            } catch (ClickHouseException e) {
-                throw SqlExceptionUtils.handle(e);
-            } finally {
-                if (!dbName.equals(newDb)) {
-                    request.use(dbName);
-                }
-                if (!hasSession) {
-                    request.clearSession();
-                }
-            }
-            return ClickHouseResponse.EMPTY;
-        } else if (stmt.isTCL()) {
-            if (stmt.containsKeyword(ClickHouseTransaction.COMMAND_BEGIN)) {
-                connection.begin();
-            } else if (stmt.containsKeyword(ClickHouseTransaction.COMMAND_COMMIT)) {
-                connection.commit();
-            } else if (stmt.containsKeyword(ClickHouseTransaction.COMMAND_ROLLBACK)) {
-                connection.rollback();
-            } else {
-                throw new SQLFeatureNotSupportedException("Unsupported TCL: " + stmt.getSQL());
-            }
-            return ClickHouseResponse.EMPTY;
-        } else if (connection.getJdbcConfig().useLocalFile() && stmt.hasFile()) {
-            String file = ClickHouseUtils.unescape(stmt.getFile());
-            boolean suffix = file.lastIndexOf('!') == file.length() - 1;
-            if (suffix) {
-                file = file.substring(0, file.length() - 1);
-            }
-            if (stmt.getStatementType() == StatementType.SELECT) {
-                ClickHouseFile f = ClickHouseFile.of(ClickHouseUtils.getFile(file));
-                if (!suffix && f.getFile().exists()) {
-                    throw SqlExceptionUtils
-                            .clientError(ClickHouseUtils.format("Output file [%s] already exists!", f.getFile()));
-                }
-
-                f = getFile(f, stmt);
-                final ClickHouseResponseSummary summary = new ClickHouseResponseSummary(null, null);
-                TimeZone responseTimeZone = null;
-                try (ClickHouseResponse response = request.query(stmt.getSQL()).output(f).executeAndWait()) {
-                    summary.add(response.getSummary());
-                    responseTimeZone = response.getTimeZone();
-                } catch (ClickHouseException e) {
-                    throw SqlExceptionUtils.handle(e);
-                }
-                return ClickHouseSimpleResponse.of(getConfig(),
-                        Arrays.asList(ClickHouseColumn.of("file", ClickHouseDataType.String, false),
-                                ClickHouseColumn.of("format", ClickHouseDataType.String, false),
-                                ClickHouseColumn.of("compression", ClickHouseDataType.String, false),
-                                ClickHouseColumn.of("level", ClickHouseDataType.Int32, false),
-                                ClickHouseColumn.of("bytes", ClickHouseDataType.UInt64, false)),
-                        new Object[][] { { file, f.getFormat().name(),
-                                f.hasCompression() ? f.getCompressionAlgorithm().encoding() : "none",
-                                f.getCompressionLevel(), f.getFile().length() } },
-                        summary,
-                        responseTimeZone);
-            } else if (stmt.getStatementType() == StatementType.INSERT) {
-                final Mutation m = request.write().query(stmt.getSQL());
-                final ClickHouseResponseSummary summary = new ClickHouseResponseSummary(null, null);
-                try {
-                    for (Path p : ClickHouseUtils.findFiles(file)) {
-                        ClickHouseFile f = ClickHouseFile.of(p.toFile());
-                        if (!f.getFile().exists()) {
-                            if (suffix) {
-                                throw SqlExceptionUtils
-                                        .clientError(ClickHouseUtils.format("File [%s] does not exist!", f.getFile()));
-                            } else {
-                                log.warn("Skip [%s] as it does not exist - perhaps it was just deleted somehow?", f);
-                            }
-                        } else {
-                            try (ClickHouseResponse response = m.data(getFile(f, stmt)).executeAndWait()) {
-                                summary.add(response.getSummary());
-                                log.debug("Loaded %d rows from [%s]", response.getSummary().getWrittenRows(),
-                                        f.getFile().getAbsolutePath());
-                            } catch (ClickHouseException e) {
-                                throw SqlExceptionUtils.handle(e);
-                            }
-                        }
-                    }
-                    if (suffix && summary.getUpdateCount() == 0) {
-                        throw SqlExceptionUtils.clientError("No file imported: " + file);
-                    }
-                    summary.seal();
-                } catch (IOException e) {
-                    throw SqlExceptionUtils.handle(e);
-                }
-                return ClickHouseSimpleResponse.of(null, null, new Object[0][], summary, null);
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ClickHouseResponse executeStatement(String stmt, Map<ClickHouseOption, Serializable> options,
-            List<ClickHouseExternalTable> tables, Map<String, String> settings) throws SQLException {
-        try {
-            if (options != null) {
-                request.options(options);
-            }
-            if (settings != null && !settings.isEmpty()) {
-                if (!request.getSessionId().isPresent()) {
-                    request.session(request.getManager().createSessionId());
-                }
-                for (Entry<String, String> e : settings.entrySet()) {
-                    request.set(e.getKey(), e.getValue());
-                }
-            }
-            if (tables != null && !tables.isEmpty()) {
-                List<ClickHouseExternalTable> list = new ArrayList<>(tables.size());
-                char quote = '`';
-                for (ClickHouseExternalTable t : tables) {
-                    if (t.isTempTable()) {
-                        if (!request.getSessionId().isPresent()) {
-                            request.session(request.getManager().createSessionId());
-                        }
-                        String tableName = new StringBuilder().append(quote)
-                                .append(ClickHouseUtils.escape(t.getName(), quote)).append(quote).toString();
-                        try (ClickHouseResponse dropResp = request
-                                .query("DROP TEMPORARY TABLE IF EXISTS ".concat(tableName)).executeAndWait();
-                                ClickHouseResponse createResp = request
-                                        .query("CREATE TEMPORARY TABLE " + tableName + "(" + t.getStructure() + ")")
-                                        .executeAndWait();
-                                ClickHouseResponse writeResp = request.write().table(tableName).data(t.getContent())
-                                        .executeAndWait()) {
-                            // ignore
-                        }
-                    } else {
-                        list.add(t);
-                    }
-                }
-                request.external(list);
-            }
-
-            return sendRequest(stmt, r -> r);
-        } catch (Exception e) {
-            throw SqlExceptionUtils.handle(e);
-        }
+    protected ClickHouseResponse executeStatement(String stmt, Map<ClickHouseOption, Serializable> options, List<ClickHouseExternalTable> tables, Map<String, String> settings) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ClickHouseResponse executeStatement(ClickHouseSqlStatement stmt,
-            Map<ClickHouseOption, Serializable> options, List<ClickHouseExternalTable> tables,
-            Map<String, String> settings) throws SQLException {
-        ClickHouseResponse resp = processSqlStatement(stmt);
-        if (resp != null) {
-            return resp;
-        }
-        return executeStatement(stmt.getSQL(), options, tables, settings);
+    protected ClickHouseResponse executeStatement(ClickHouseSqlStatement stmt, Map<ClickHouseOption, Serializable> options, List<ClickHouseExternalTable> tables, Map<String, String> settings) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ClickHouseResponse sendRequest(String sql, Function<ClickHouseRequest<?>, ClickHouseRequest<?>> preSeal) throws SQLException {
         boolean autoTx = connection.getAutoCommit() && connection.isTransactionSupported();
-
         ClickHouseRequest<?> req;
         ClickHouseTransaction tx = null;
         synchronized (request) {
@@ -356,13 +203,11 @@ public class ClickHouseStatementImpl extends JdbcWrapper
                         throw SqlExceptionUtils.handle(e);
                     }
                 }
-
                 req = preSeal.apply(request).query(sql, queryId = connection.newQueryId()).seal();
             } catch (Exception e) {
                 throw SqlExceptionUtils.handle(e);
             }
         }
-
         try {
             return req.executeAndWait();
         } catch (Exception e) {
@@ -384,629 +229,352 @@ public class ClickHouseStatementImpl extends JdbcWrapper
     }
 
     protected int executeInsert(String sql, InputStream input) throws SQLException {
-        try (ClickHouseResponse response = sendRequest(sql, r -> r.write().data(input));
-             ResultSet rs = updateResult(new ClickHouseSqlStatement(sql, StatementType.INSERT), response)) {
-            // no more actions needed
-        } catch (Exception e) {
-            throw SqlExceptionUtils.handle(e);
-        }
-        return (int) currentUpdateCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ClickHouseDataProcessor getDataProcessor(ClickHouseInputStream input, Map<String, Serializable> settings,
-            ClickHouseColumn[] columns) throws SQLException {
-        if (processor == null) {
-            try {
-                processor = ClickHouseDataStreamFactory.getInstance().getProcessor(getConfig(), input, null, settings,
-                        Arrays.asList(columns));
-            } catch (IOException e) {
-                throw SqlExceptionUtils.clientError(e);
-            }
-        }
-        return processor;
+    protected ClickHouseDataProcessor getDataProcessor(ClickHouseInputStream input, Map<String, Serializable> settings, ClickHouseColumn[] columns) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ClickHouseDataProcessor getDataProcessor(ClickHouseOutputStream output,
-            Map<String, Serializable> settings, ClickHouseColumn[] columns) throws SQLException {
-        if (processor == null) {
-            try {
-                processor = ClickHouseDataStreamFactory.getInstance().getProcessor(getConfig(), null, output, settings,
-                        Arrays.asList(columns));
-            } catch (IOException e) {
-                throw SqlExceptionUtils.clientError(e);
-            }
-        }
-        return processor;
+    protected ClickHouseDataProcessor getDataProcessor(ClickHouseOutputStream output, Map<String, Serializable> settings, ClickHouseColumn[] columns) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void resetDataProcessor() {
-        this.processor = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ClickHouseSqlStatement getLastStatement() {
-        if (parsedStmts == null || parsedStmts.length == 0) {
-            throw new IllegalArgumentException("At least one parsed statement is required");
-        }
-
-        return parsedStmts[parsedStmts.length - 1];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setLastStatement(ClickHouseSqlStatement stmt) {
-        if (parsedStmts != null && parsedStmts.length > 0) {
-            parsedStmts[parsedStmts.length - 1] = ClickHouseChecker.nonNull(stmt, "ParsedStatement");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ClickHouseSqlStatement parseSqlStatements(String sql) {
-        parsedStmts = connection.parse(sql, getConfig(), request.getSettings());
-
-        if (parsedStmts == null || parsedStmts.length == 0) {
-            // should never happen
-            throw new IllegalArgumentException("Failed to parse given SQL: " + sql);
-        }
-
-        return getLastStatement();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ClickHouseResultSet newEmptyResultSet() throws SQLException {
-        return new ClickHouseResultSet("", "", this, ClickHouseResponse.EMPTY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ResultSet updateResult(ClickHouseSqlStatement stmt, ClickHouseResponse response) throws SQLException {
-        if (stmt.isQuery() || (!stmt.isRecognized() && !response.getColumns().isEmpty())) {
-            currentUpdateCount = -1L;
-            currentResult = new ClickHouseResultSet(stmt.getDatabaseOrDefault(getConnection().getCurrentDatabase()),
-                    stmt.getTable(), this, response);
-        } else {
-            response.close();
-            currentUpdateCount = stmt.isDDL() || stmt.isTCL() ? 0L
-                    : (response.getSummary().isEmpty() ? 1L : response.getSummary().getWrittenRows());
-            currentResult = null;
-        }
-        return currentResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ClickHouseStatementImpl(ClickHouseConnectionImpl connection, ClickHouseRequest<?> request,
-            int resultSetType, int resultSetConcurrency, int resultSetHoldability) throws SQLException {
+    protected ClickHouseStatementImpl(ClickHouseConnectionImpl connection, ClickHouseRequest<?> request, int resultSetType, int resultSetConcurrency, int resultSetHoldability) throws SQLException {
         if (connection == null || request == null) {
             throw SqlExceptionUtils.clientError("Non-null connection and request are required");
         }
-
         this.connection = connection;
         this.request = request.setChangeListener(this);
-
         // TODO validate resultSet attributes
         this.resultSetType = ResultSet.TYPE_FORWARD_ONLY;
         this.resultSetConcurrency = ResultSet.CONCUR_READ_ONLY;
         this.resultSetHoldability = ResultSet.CLOSE_CURSORS_AT_COMMIT;
-
         this.closed = false;
         this.closeOnCompletion = true;
-
         this.fetchSize = connection.getJdbcConfig().getFetchSize();
         this.maxFieldSize = 0;
         this.maxRows = 0L;
         this.nullAsDefault = connection.getJdbcConfig().getNullAsDefault();
         this.poolable = false;
         this.queryId = null;
-
         this.queryTimeout = 0;
-
         this.currentResult = null;
         this.currentUpdateCount = -1L;
-
         this.mapper = connection.getJdbcTypeMapping();
-
         this.batchStmts = new LinkedList<>();
-
         ClickHouseConfig c = request.getConfig();
         setLargeMaxRows(c.getMaxResultRows());
         setQueryTimeout(c.getMaxExecutionTime());
-
         optionChanged(this.request, ClickHouseClientOption.FORMAT, null, null);
     }
 
     @Override
-    public void optionChanged(ClickHouseRequest<?> source, ClickHouseOption option, Serializable oldValue,
-            Serializable newValue) {
-        if (source != request) {
-            return;
-        }
-
-        if (option == ClickHouseClientOption.FORMAT) {
-            this.processor = null;
-        }
+    public void optionChanged(ClickHouseRequest<?> source, ClickHouseOption option, Serializable oldValue, Serializable newValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void settingChanged(ClickHouseRequest<?> source, String setting, Serializable oldValue,
-            Serializable newValue) {
-        // ClickHouseConfigChangeListener.super.settingChanged(source, setting,
-        // oldValue, newValue);
+    public void settingChanged(ClickHouseRequest<?> source, String setting, Serializable oldValue, Serializable newValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean execute(String sql) throws SQLException {
-        executeQuery(sql);
-        return currentResult != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet executeQuery(String sql) throws SQLException {
-        ensureOpen();
-        if (!batchStmts.isEmpty()) {
-            throw SqlExceptionUtils.undeterminedExecutionError();
-        }
-
-        parseSqlStatements(sql);
-        getLastResponse(null, null, null);
-        return currentResult != null ? currentResult : newEmptyResultSet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long executeLargeUpdate(String sql) throws SQLException {
-        ensureOpen();
-        if (!batchStmts.isEmpty()) {
-            throw SqlExceptionUtils.undeterminedExecutionError();
-        }
-
-        parseSqlStatements(sql);
-
-        try (ClickHouseResponse response = getLastResponse(null, null, null)) {
-            return currentUpdateCount;
-        } catch (Exception e) {
-            throw SqlExceptionUtils.handle(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int executeUpdate(String sql) throws SQLException {
-        return (int) executeLargeUpdate(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws SQLException {
-        if (currentResult != null) {
-            currentResult.close();
-        }
-
-        this.closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxFieldSize() throws SQLException {
-        ensureOpen();
-
-        return maxFieldSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setMaxFieldSize(int max) throws SQLException {
-        if (max < 0) {
-            throw SqlExceptionUtils.clientError("Max field size cannot be set to negative number");
-        }
-        ensureOpen();
-
-        maxFieldSize = max;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLargeMaxRows() throws SQLException {
-        ensureOpen();
-
-        return maxRows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxRows() throws SQLException {
-        return (int) getLargeMaxRows();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLargeMaxRows(long max) throws SQLException {
-        if (max < 0L) {
-            throw SqlExceptionUtils.clientError("Max rows cannot be set to negative number");
-        }
-        ensureOpen();
-
-        if (this.maxRows != max) {
-            if (max == 0L || !connection.allowCustomSetting()) {
-                request.set(ClickHouseClientOption.MAX_RESULT_ROWS.getKey(), 0);
-            } else {
-                request.set(ClickHouseClientOption.MAX_RESULT_ROWS.getKey(), max);
-            }
-            this.maxRows = max;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setMaxRows(int max) throws SQLException {
-        setLargeMaxRows(max);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setEscapeProcessing(boolean enable) throws SQLException {
-        ensureOpen();
-
-        this.escapeScan = enable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getQueryTimeout() throws SQLException {
-        ensureOpen();
-
-        return queryTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setQueryTimeout(int seconds) throws SQLException {
-        if (seconds < 0) {
-            throw SqlExceptionUtils.clientError("Query timeout cannot be set to negative seconds");
-        }
-        ensureOpen();
-
-        if (this.queryTimeout != seconds) {
-            if (seconds == 0) {
-                request.removeSetting("max_execution_time");
-            } else {
-                request.set("max_execution_time", seconds);
-            }
-            this.queryTimeout = seconds;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cancel() throws SQLException {
-        if (isClosed()) {
-            return;
-        }
-
-        final String qid;
-        if ((qid = this.queryId) != null) {
-            String sessionIdKey = ClickHouseClientOption.SESSION_ID.getKey();
-            ClickHouseNode server = request.getServer();
-            if (server.getOptions().containsKey(sessionIdKey)) {
-                server = ClickHouseNode.builder(request.getServer()).removeOption(sessionIdKey)
-                        .removeOption(ClickHouseClientOption.SESSION_CHECK.getKey())
-                        .removeOption(ClickHouseClientOption.SESSION_TIMEOUT.getKey()).build();
-            }
-            try {
-                List<ClickHouseResponseSummary> summaries = ClickHouseClient
-                        .send(server, String.format("KILL QUERY WHERE query_id='%s'", qid))
-                        .get(request.getConfig().getConnectionTimeout(), TimeUnit.MILLISECONDS);
-                log.info("Killed query [%s]: %s", qid, summaries.get(0));
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                log.warn("Cancellation of query [%s] was interrupted", qid);
-            } catch (TimeoutException e) {
-                log.warn("Timed out after waiting %d ms for killing query [%s]",
-                        request.getConfig().getConnectionTimeout(), qid);
-            } catch (Exception e) { // unexpected
-                throw SqlExceptionUtils.handle(e.getCause());
-            }
-        }
-        if (request.getTransaction() != null) {
-            request.getTransaction().abort();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SQLWarning getWarnings() throws SQLException {
-        ensureOpen();
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearWarnings() throws SQLException {
-        ensureOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCursorName(String name) throws SQLException {
-        ensureOpen();
-
-        cursorName = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getResultSet() throws SQLException {
-        ensureOpen();
-
-        return currentResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLargeUpdateCount() throws SQLException {
-        ensureOpen();
-
-        return currentUpdateCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getUpdateCount() throws SQLException {
-        return (int) getLargeUpdateCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getMoreResults() throws SQLException {
-        ensureOpen();
-
-        if (currentResult != null) {
-            currentResult.close();
-            currentResult = null;
-        }
-        currentUpdateCount = -1L;
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFetchDirection(int direction) throws SQLException {
-        ensureOpen();
-
-        if (direction != ResultSet.FETCH_FORWARD) {
-            throw SqlExceptionUtils.unsupportedError("only FETCH_FORWARD is supported in setFetchDirection");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getFetchDirection() throws SQLException {
-        ensureOpen();
-
-        return ResultSet.FETCH_FORWARD;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFetchSize(int rows) throws SQLException {
-        if (rows < 0) {
-            log.warn("Negative fetch size is treated as 0.");
-            rows = 0;
-        }
-
-        ensureOpen();
-
-        if (fetchSize != rows) {
-            fetchSize = rows;
-
-            if (rows == 0) {
-                request.removeOption(ClickHouseClientOption.READ_BUFFER_SIZE);
-            } else {
-                request.option(ClickHouseClientOption.READ_BUFFER_SIZE, rows * 1024);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getFetchSize() throws SQLException {
-        ensureOpen();
-
-        return fetchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getResultSetConcurrency() throws SQLException {
-        ensureOpen();
-
-        return resultSetConcurrency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getResultSetType() throws SQLException {
-        ensureOpen();
-
-        return resultSetType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addBatch(String sql) throws SQLException {
-        ensureOpen();
-
-        for (ClickHouseSqlStatement s : connection.parse(sql, getConfig(), request.getSettings())) {
-            this.batchStmts.add(s);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearBatch() throws SQLException {
-        ensureOpen();
-
-        this.batchStmts.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] executeBatch() throws SQLException {
-        long[] largeUpdateCounts = executeLargeBatch();
-
-        int len = largeUpdateCounts.length;
-        int[] results = new int[len];
-        for (int i = 0; i < len; i++) {
-            results[i] = (int) largeUpdateCounts[i];
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] executeLargeBatch() throws SQLException {
-        ensureOpen();
-        if (batchStmts.isEmpty()) {
-            return ClickHouseValues.EMPTY_LONG_ARRAY;
-        }
-
-        boolean continueOnError = getConnection().getJdbcConfig().isContinueBatchOnError();
-        long[] results = new long[batchStmts.size()];
-        try {
-            int i = 0;
-            for (ClickHouseSqlStatement s : batchStmts) {
-                try (ClickHouseResponse r = executeStatement(s, null, null, null); ResultSet rs = updateResult(s, r)) {
-                    if (rs != null && s.isQuery()) {
-                        throw SqlExceptionUtils.queryInBatchError(results);
-                    }
-                    results[i] = currentUpdateCount <= 0L ? 0L : currentUpdateCount;
-                } catch (Exception e) {
-                    results[i] = EXECUTE_FAILED;
-                    if (!continueOnError) {
-                        throw SqlExceptionUtils.batchUpdateError(e, results);
-                    }
-                    log.error("Faled to execute task %d of %d", i + 1, batchStmts.size(), e);
-                } finally {
-                    i++;
-                }
-            }
-        } finally {
-            clearBatch();
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getMoreResults(int current) throws SQLException {
-        ensureOpen();
-
-        switch (current) {
-            case Statement.KEEP_CURRENT_RESULT:
-                break;
-            case Statement.CLOSE_CURRENT_RESULT:
-            case Statement.CLOSE_ALL_RESULTS:
-                if (currentResult != null) {
-                    currentResult.close();
-                }
-                break;
-            default:
-                throw SqlExceptionUtils.clientError("Unknown statement constants: " + current);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getGeneratedKeys() throws SQLException {
-        ensureOpen();
-
-        return new ClickHouseResultSet(request.getConfig().getDatabase(), ClickHouseSqlStatement.DEFAULT_TABLE, this,
-                ClickHouseResponse.EMPTY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int executeUpdate(String sql, int autoGeneratedKeys) throws SQLException {
-        return executeUpdate(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int executeUpdate(String sql, int[] columnIndexes) throws SQLException {
-        return executeUpdate(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int executeUpdate(String sql, String[] columnNames) throws SQLException {
-        return executeUpdate(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean execute(String sql, int autoGeneratedKeys) throws SQLException {
-        return execute(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean execute(String sql, int[] columnIndexes) throws SQLException {
-        return execute(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean execute(String sql, String[] columnNames) throws SQLException {
-        return execute(sql);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getResultSetHoldability() throws SQLException {
-        ensureOpen();
-
-        return resultSetHoldability;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() throws SQLException {
-        return closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setPoolable(boolean poolable) throws SQLException {
-        ensureOpen();
-
-        this.poolable = poolable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPoolable() throws SQLException {
-        ensureOpen();
-
-        return poolable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeOnCompletion() throws SQLException {
-        ensureOpen();
-
-        closeOnCompletion = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCloseOnCompletion() throws SQLException {
-        ensureOpen();
-
-        return closeOnCompletion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseConnection getConnection() throws SQLException {
-        ensureOpen();
-
-        return connection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseConfig getConfig() {
-        return request.getConfig();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OutputStream getMirroredOutput() {
-        return mirroredOutput;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setMirroredOutput(OutputStream out) {
-        if (this.mirroredOutput != null) {
-            try {
-                this.mirroredOutput.flush();
-            } catch (IOException e) {
-                // ignore
-            }
-        }
-        this.mirroredOutput = out;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNullAsDefault() {
-        return nullAsDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNullAsDefault(int level) {
-        this.nullAsDefault = level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseRequest<?> getRequest() {
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWrapperFor(Class<?> iface) throws SQLException {
-        return iface == ClickHouseRequest.class || super.isWrapperFor(iface);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T unwrap(Class<T> iface) throws SQLException {
-        return iface == ClickHouseRequest.class ? iface.cast(request) : super.unwrap(iface);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

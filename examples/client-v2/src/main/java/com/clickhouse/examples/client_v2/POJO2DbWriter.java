@@ -5,7 +5,6 @@ import com.clickhouse.client.api.insert.InsertSettings;
 import com.clickhouse.client.api.query.QueryResponse;
 import com.clickhouse.examples.client_v2.data.ArticleViewEvent;
 import lombok.extern.slf4j.Slf4j;
-
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -31,63 +30,26 @@ public class POJO2DbWriter {
 
     public POJO2DbWriter(String endpoint, String user, String password, String database) {
         // Create a lightweight object to interact with ClickHouse server
-        Client.Builder clientBuilder = new Client.Builder()
-                .addEndpoint(endpoint)
-                .setUsername(user)
-                .setPassword(password)
-                .compressServerResponse(true)
-                .setDefaultDatabase(database);
-
+        Client.Builder clientBuilder = new Client.Builder().addEndpoint(endpoint).setUsername(user).setPassword(password).compressServerResponse(true).setDefaultDatabase(database);
         this.client = clientBuilder.build();
         this.database = database;
         this.events = new ArrayList<>();
-
     }
 
     public boolean isServerAlive() {
-        return client.ping();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void resetTable() {
-        try (InputStream initSql = POJO2DbWriter.class.getResourceAsStream("/article_view_event_init.sql")) {
-            // Sending a simple query - no settings required
-            client.query("drop table if exists " + TABLE_NAME).get(3, TimeUnit.SECONDS);
-
-            // Reading the SQL file and executing it
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(initSql))) {
-                String sql = reader.lines().collect(Collectors.joining("\n"));
-                log.debug("Executing Create Table: {}", sql);
-                client.query(sql).get(10, TimeUnit.SECONDS);
-                log.info("Table initialized. Registering class.");
-                client.register(ArticleViewEvent.class, client.getTableSchema(TABLE_NAME));
-            }
-        } catch (Exception e) {
-            log.error("Failed to initialize table", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void printLastEvents() {
-        try (QueryResponse response = client.query("select * from " + TABLE_NAME + " order by viewTime desc limit 10 format CSV")
-                .get(10, TimeUnit.SECONDS)) {
-
-            log.info("Last 10 events:");
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(response.getInputStream()))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    log.info(line);
-                }
-            }
-        } catch (Exception e) {
-            log.error("Failed to read data", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void submit(ArticleViewEvent event) {
-        events.add(event);
-
-        if (events.size() >= EVENTS_BATCH_SIZE) {
-            flush();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void flush() {

@@ -6,7 +6,6 @@ public enum ClientMetrics {
      * Operation duration in milliseconds.
      */
     OP_DURATION("client.opDuration"),
-
     /**
      * Duration of the operation serialization step in milliseconds.
      */
@@ -19,6 +18,6 @@ public enum ClientMetrics {
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

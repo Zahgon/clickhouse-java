@@ -2,7 +2,6 @@ package com.clickhouse.benchmark.data;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -21,10 +20,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-
 public class DataSetGenerator {
 
     private static final Logger LOG = LoggerFactory.getLogger(DataSetGenerator.class);
+
     public static DateTimeFormatter DATETIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     /**
@@ -36,114 +35,30 @@ public class DataSetGenerator {
      * Formatter for the DateTime type with nanoseconds.
      */
     public static DateTimeFormatter DATETIME_WITH_NANOS_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.nnnnnnnnn");
+
     public static void main(String[] args) throws IOException {
-
-        String inputSQL = null;
-        int rows = 10;
-        String datasetName = "dataset_" + System.currentTimeMillis();
-        // Simple command-line parsing
-        for (int i = 0; i < args.length; i++) {
-            switch (args[i]) {
-                case "-input":
-                    if (i + 1 < args.length) {
-                        inputSQL = args[++i];
-                    }
-                    break;
-                case "-rows":
-                    if (i + 1 < args.length) {
-                        rows = Integer.parseInt(args[++i]);
-                    }
-                    break;
-                case "-name":
-                    if (i + 1 < args.length) {
-                        datasetName = args[++i];
-                    }
-                    break;
-                default:
-                    // Ignore unknown flags
-                    break;
-            }
-        }
-
-        if (inputSQL == null) {
-            System.out.println("Error: No original Create Statement was provided.");
-            return;
-        }
-
-        try {
-            Path path = Paths.get(inputSQL);
-            System.out.println("SQL file path: " + path + " cwd: " + System.getProperty("user.dir"));
-            inputSQL = new String(Files.readAllBytes(path));
-        }catch (Exception e) {
-            e.printStackTrace();
-        }
-        System.out.println("Dataset name: " + datasetName);
-
-        // Parse the SQL create table statement
-        List<Column> originalColumns;
-        try {
-            originalColumns = parseCreateTable(inputSQL);
-        } catch (Exception e) {
-            System.out.println("Error parsing SQL: " + e.getMessage());
-            return;
-        }
-
-        if (originalColumns.isEmpty()) {
-            System.out.println("No valid column definitions found.");
-            return;
-        }
-
-        // Generate abstract CREATE TABLE statement
-        String abstractSQL = generateAbstractCreateTable(originalColumns);
-        System.out.println("Table statement\n" + abstractSQL);
-
-        // Setup series generation for date/time if provided
-        boolean useSeries = false;
-        LocalDateTime seriesStart = null;
-        Duration seriesInterval = Duration.ofSeconds(1);
-
-        File outputFile = new File(datasetName + ".csv");
-        try (BufferedWriter writer = Files.newBufferedWriter(outputFile.toPath())) {
-            writer.write(datasetName + "\n");
-            writer.write("--Create Table Statement\n");
-            writer.write(abstractSQL + "\n");
-            writer.write("--End Create Table Statement\n");
-            writer.write("--Metadata\n");
-            writer.write("columns=" + originalColumns.size() + "\n");
-            writer.write("rows=" + rows + "\n");
-            writer.write("--End Metadata\n");
-
-            writer.write("DATA>>\n");
-            Random rand = new Random();
-
-            for (int i = 0; i < rows; i++) {
-                List<String> row = generateRow(originalColumns, i, seriesStart, seriesInterval, useSeries, rand);
-                writer.write(String.join(",", row) + "\n");
-            }
-        } catch (IOException e) {
-            System.out.println("Error writing to file: " + e.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<Column> parseCreateTable(String sql) throws Exception {
-
         List<Column> columns = new ArrayList<>();
         BufferedReader reader = new BufferedReader(new StringReader(sql));
-
         Pattern linePattern = Pattern.compile("\\`?([\\w_]+)\\`?\\s+(.+)");
         int columnCount = 0;
         for (String line : reader.lines().collect(Collectors.toList())) {
             line = line.trim();
             if (line.startsWith("CREATE TABLE") || line.startsWith("CREATE TEMPORARY TABLE") || line.trim().startsWith("--")) {
-                continue; // Skip the CREATE TABLE line
+                // Skip the CREATE TABLE line
+                continue;
             }
             if (line.startsWith(")")) {
-                break; // End of column definitions
+                // End of column definitions
+                break;
             }
             if (line.endsWith(",")) {
-                line = line.substring(0, line.length() - 1); // Remove trailing comma
+                // Remove trailing comma
+                line = line.substring(0, line.length() - 1);
             }
-
             // Regex to match column definitions
             Matcher lineMatcher = linePattern.matcher(line);
             if (lineMatcher.find()) {
@@ -154,7 +69,6 @@ public class DataSetGenerator {
                 System.out.println(colName + " -> " + col.name + ", Type: " + colType);
             }
         }
-
         return columns;
     }
 
@@ -175,21 +89,18 @@ public class DataSetGenerator {
         return sb.toString();
     }
 
-
-    private static List<String> generateRow(List<Column> columns, int rowIndex, LocalDateTime seriesStart,
-                                            Duration seriesInterval, boolean useSeries, Random rand) {
+    private static List<String> generateRow(List<Column> columns, int rowIndex, LocalDateTime seriesStart, Duration seriesInterval, boolean useSeries, Random rand) {
         List<String> row = new ArrayList<>();
         for (Column col : columns) {
             String[] colDef = col.type.split("[\\s\\(\\)]+");
-
             ClickHouseDataTypesShort chType;
             try {
                 chType = ClickHouseDataTypesShort.valueOf(colDef[0]);
             } catch (IllegalArgumentException e) {
                 LOG.error("Unknown type: " + colDef[0]);
-                chType = ClickHouseDataTypesShort.String; // Default to String if unknown
+                // Default to String if unknown
+                chType = ClickHouseDataTypesShort.String;
             }
-
             if (chType.hasParameters()) {
                 // Handle types with parameters (e.g., Decimal, Array, etc.)
                 String param = colDef[1];
@@ -202,8 +113,7 @@ public class DataSetGenerator {
                     col.type = chType.name() + "(" + params[0] + ")";
                 }
             }
-
-            switch (chType) {
+            switch(chType) {
                 case Int8:
                     row.add(String.valueOf(rand.nextInt(256) - 128));
                     break;
@@ -261,10 +171,8 @@ public class DataSetGenerator {
                 default:
                     // Handle other types as needed
                     row.add("NULL");
-
             }
         }
-
         return row;
     }
 
@@ -278,10 +186,11 @@ public class DataSetGenerator {
         return sb.toString();
     }
 
-
     // Simple Column class to hold column name and type
     static class Column {
+
         String name;
+
         String type;
 
         Column(String name, String type) {

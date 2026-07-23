@@ -9,6 +9,7 @@ import java.util.Map;
 
 @Deprecated
 public enum ClickHouseAggregateFunction {
+
     // select concat(f.name, '(', f.case_insensitive ? 'true' : 'false',
     // a.names != '' ? concat(',', replaceAll(replaceRegexpAll(a.names,
     // '^\\[(.*)\\]$', '\\1'), '''', '"')) : '', '),') as x
@@ -77,8 +78,7 @@ public enum ClickHouseAggregateFunction {
     min(true, 1, true, 1, null),
     minMappedArrays(false),
     quantile(false, 2, false, 0, ClickHouseDataType.Float64, "median"),
-    quantileBFloat16(false, 2, false, 0, ClickHouseDataType.Float64,
-            "medianBFloat16"),
+    quantileBFloat16(false, 2, false, 0, ClickHouseDataType.Float64, "medianBFloat16"),
     quantileBFloat16Weighted(false, "medianBFloat16Weighted"),
     quantileDeterministic(false, "medianDeterministic"),
     quantileExact(false, "medianExact"),
@@ -164,45 +164,30 @@ public enum ClickHouseAggregateFunction {
                 throw new IllegalStateException(String.format(Locale.ROOT, errorMsg, name, used.name()));
             }
         }
-
         name2func = Collections.unmodifiableMap(map);
     }
 
-    /**
-     * Converts given type name to corresponding aggregate function.
-     *
-     * @param function non-empty function
-     * @return aggregate function
-     */
     public static ClickHouseAggregateFunction of(String function) {
-        if (function == null || (function = function.trim()).isEmpty()) {
-            throw new IllegalArgumentException("Non-empty function is required");
-        }
-
-        ClickHouseAggregateFunction f = name2func.get(function);
-        if (f == null) {
-            f = name2func.get(function.toUpperCase()); // case-insensitive or just an alias
-        }
-
-        if (f == null) {
-            throw new IllegalArgumentException("Unknown aggregate function: " + function);
-        }
-        return f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final boolean caseSensitive;
+
     private final int maxArgs;
+
     private final boolean singleValue;
+
     private final int refArgIndex;
+
     private final ClickHouseDataType valueType;
+
     private final List<String> aliases;
 
     ClickHouseAggregateFunction(boolean caseSensitive, String... aliases) {
         this(caseSensitive, 1, false, 0, ClickHouseDataType.Nothing, aliases);
     }
 
-    ClickHouseAggregateFunction(boolean caseSensitive, int maxArgs, boolean singleValue, int refArgIndex,
-            ClickHouseDataType valueType, String... aliases) {
+    ClickHouseAggregateFunction(boolean caseSensitive, int maxArgs, boolean singleValue, int refArgIndex, ClickHouseDataType valueType, String... aliases) {
         this.caseSensitive = caseSensitive;
         this.maxArgs = maxArgs < 0 ? 0 : maxArgs;
         this.singleValue = singleValue;
@@ -216,10 +201,10 @@ public enum ClickHouseAggregateFunction {
     }
 
     public boolean isCaseSensitive() {
-        return caseSensitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAliases() {
-        return aliases;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

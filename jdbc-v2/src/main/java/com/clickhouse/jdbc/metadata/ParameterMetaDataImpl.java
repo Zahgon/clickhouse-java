@@ -1,7 +1,6 @@
 package com.clickhouse.jdbc.metadata;
 
 import com.clickhouse.jdbc.JdbcV2Wrapper;
-
 import java.sql.ParameterMetaData;
 import java.sql.SQLException;
 import java.sql.Types;
@@ -25,7 +24,7 @@ public class ParameterMetaDataImpl implements ParameterMetaData, JdbcV2Wrapper {
 
     @Override
     public int getParameterCount() {
-        return paramCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkParamIndex(int index) throws SQLException {
@@ -34,101 +33,43 @@ public class ParameterMetaDataImpl implements ParameterMetaData, JdbcV2Wrapper {
         }
     }
 
-    /**
-     * Always returns {@code ParameterMetaData.parameterNullableUnknown}.
-     *
-     * @param param parameter index starting from 1
-     * @return ParameterMetaData.parameterNullableUnknown
-     */
     @Override
     public int isNullable(int param) throws SQLException {
-        checkParamIndex(param);
-        return ParameterMetaData.parameterNullableUnknown;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Always returns {@code false}.
-     *
-     * @param param parameter index starting from 1
-     * @return false
-     */
     @Override
     public boolean isSigned(int param) throws SQLException {
-        checkParamIndex(param);
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Always returns 0.
-     *
-     * @param param parameter index starting from 1
-     * @return 0
-     */
     @Override
     public int getPrecision(int param) throws SQLException {
-        checkParamIndex(param);
-        return FAIL_SAFE_PRECISION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Always returns 0.
-     *
-     * @param param parameter index starting from 1
-     * @return 0
-     */
     @Override
     public int getScale(int param) throws SQLException {
-        checkParamIndex(param);
-        return FAIL_SAFE_SCALE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Always returns {@code Types.OTHER}.
-     *
-     * @param param parameter index starting from 1
-     * @return {@code Types.OTHER}
-     */
     @Override
     public int getParameterType(int param) throws SQLException {
-        checkParamIndex(param);
-        return Types.OTHER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Always returns "UNKNOWN".
-     *
-     * @param param parameter index starting from 1
-     * @return String {@code "UNKNOWN"}
-     */
     @Override
     public String getParameterTypeName(int param) throws SQLException {
-        checkParamIndex(param);
-        return "UNKNOWN";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Always returns {@code Object.class.getName()}.
-     *
-     * @param param the first parameter is 1, the second is 2, ...
-     * @return String {@code Object.class.getName()}
-     */
     @Override
     public String getParameterClassName(int param) throws SQLException {
-        checkParamIndex(param);
-        return Object.class.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Always return {@code java.sql.ParameterMetaData#parameterModeIn}.
-     *
-     * @param param parameter index starting from 1
-     * @return {@code java.sql.ParameterMetaData#parameterModeIn}
-     */
     @Override
     public int getParameterMode(int param) throws SQLException {
-        checkParamIndex(param);
-        // only in parameter mode IN is supported by prepared statement
-        // other modes are designed for callable statements
-        return parameterModeIn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,24 +1,24 @@
 package com.clickhouse.r2dbc.spring.webflux.sample.model;
 
-
 public class Click {
 
     String domain;
+
     String path;
 
     public String getDomain() {
-        return domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDomain(String domain) {
-        this.domain = domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPath(String path) {
-        this.path = path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

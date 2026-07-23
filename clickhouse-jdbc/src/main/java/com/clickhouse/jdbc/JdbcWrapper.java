@@ -4,15 +4,12 @@ import java.sql.SQLException;
 
 @Deprecated
 public abstract class JdbcWrapper {
-    public <T> T unwrap(Class<T> iface) throws SQLException {
-        if (iface.isAssignableFrom(getClass())) {
-            return iface.cast(this);
-        }
 
-        throw SqlExceptionUtils.unsupportedError("Cannot unwrap to " + iface.getName());
+    public <T> T unwrap(Class<T> iface) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWrapperFor(Class<?> iface) throws SQLException {
-        return iface.isAssignableFrom(getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

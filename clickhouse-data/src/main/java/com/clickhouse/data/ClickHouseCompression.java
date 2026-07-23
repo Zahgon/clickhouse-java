@@ -7,6 +7,7 @@ import java.util.Locale;
  */
 @Deprecated
 public enum ClickHouseCompression {
+
     NONE("", "", ""),
     BROTLI("application/x-brotli", "br", "br"),
     BZ2("application/x-bzip2", "bz2", "bz2"),
@@ -18,8 +19,11 @@ public enum ClickHouseCompression {
     ZSTD("application/zstd", "zstd", "zst");
 
     private String mimeType;
+
     private String encoding;
+
     private String fileExt;
+
     private String fileExtWithDot;
 
     // and maybe magic bytes?
@@ -31,83 +35,30 @@ public enum ClickHouseCompression {
     }
 
     public String mimeType() {
-        return mimeType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String encoding() {
-        return encoding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String fileExtension() {
-        return fileExtension(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String fileExtension(boolean withDot) {
-        return withDot ? fileExtWithDot : fileExt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get compression algorithm based on given MIME type.
-     *
-     * @param mimeType MIME type
-     * @return compression algorithm
-     */
     public static ClickHouseCompression fromMimeType(String mimeType) {
-        ClickHouseCompression compression = NONE;
-
-        if (mimeType != null) {
-            for (ClickHouseCompression c : values()) {
-                if (c.mimeType.equals(mimeType)) {
-                    compression = c;
-                    break;
-                }
-            }
-        }
-
-        return compression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get compression algorithm based on given encoding.
-     *
-     * @param encoding content encoding
-     * @return compression algorithm
-     */
     public static ClickHouseCompression fromEncoding(String encoding) {
-        ClickHouseCompression compression = NONE;
-
-        if (encoding != null) {
-            for (ClickHouseCompression c : values()) {
-                if (c.encoding.equals(encoding)) {
-                    compression = c;
-                    break;
-                }
-            }
-        }
-
-        return compression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get compression algorithm based on given file name.
-     *
-     * @param file file name
-     * @return compression algorithm, could be null
-     */
     public static ClickHouseCompression fromFileName(String file) {
-        ClickHouseCompression compression = null;
-
-        int index = 0;
-        if (file != null && (index = file.lastIndexOf('.')) > 0) {
-            String ext = file.substring(index + 1).toLowerCase(Locale.ROOT);
-            for (ClickHouseCompression c : values()) {
-                if (c.fileExt.equals(ext)) {
-                    compression = c;
-                    break;
-                }
-            }
-        }
-
-        return compression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

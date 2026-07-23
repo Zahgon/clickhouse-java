@@ -10,12 +10,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Collection;
 
 /**
  * Class demonstrates usage of ClickHouse JDBC driver with JPA
- *
  */
 @RestController
 @RequestMapping("/events/")
@@ -35,20 +33,17 @@ public class JPAInsertController {
 
     @PostConstruct
     public void setUp() {
-        transactionTemplate = new TransactionTemplate(transactionManager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @PostMapping("/ui_events")
     @Transactional(Transactional.TxType.NOT_SUPPORTED)
     public void addUIEvent(@RequestBody UIEvent event) {
-        // do input validation and conversion
-        transactionTemplate.executeWithoutResult(transactionStatus -> {
-            entityManager.persist(event);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @GetMapping("/ui_events")
     public Collection<UIEvent> lastUIEvents() {
-        return uiEvents.findAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

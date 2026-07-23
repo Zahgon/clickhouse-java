@@ -18,42 +18,42 @@ public final class ParsedStatement {
     private boolean hasErrors;
 
     public void setUseDatabase(String useDatabase) {
-        this.useDatabase = useDatabase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHasResultSet(boolean hasResultSet) {
-        this.hasResultSet = hasResultSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isHasResultSet() {
-        return hasResultSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInsert(boolean insert) {
-        this.insert = insert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInsert() {
-        return insert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUseDatabase() {
-        return useDatabase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRoles(List<String> roles) {
-        this.roles = roles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getRoles() {
-        return roles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isHasErrors() {
-        return hasErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHasErrors(boolean hasErrors) {
-        this.hasErrors = hasErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

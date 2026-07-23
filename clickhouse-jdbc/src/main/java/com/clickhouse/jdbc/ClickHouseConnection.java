@@ -13,7 +13,6 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TimeZone;
-
 import com.clickhouse.client.ClickHouseConfig;
 import com.clickhouse.client.ClickHouseTransaction;
 import com.clickhouse.client.ClickHouseSimpleResponse;
@@ -26,13 +25,18 @@ import com.clickhouse.jdbc.parser.ClickHouseSqlStatement;
 
 @Deprecated
 public interface ClickHouseConnection extends Connection {
+
     static final String COLUMN_ELEMENT = "element";
+
     static final String COLUMN_ARRAY = "array";
 
     // The name of the application currently utilizing the connection
     static final String PROP_APPLICATION_NAME = "ApplicationName";
+
     static final String PROP_CUSTOM_HTTP_HEADERS = "CustomHttpHeaders";
+
     static final String PROP_CUSTOM_HTTP_PARAMS = "CustomHttpParameters";
+
     // The name of the user that the application using the connection is performing
     // work for. This may not be the same as the user name that was used in
     // establishing the connection.
@@ -40,116 +44,82 @@ public interface ClickHouseConnection extends Connection {
     // The hostname of the computer the application using the connection is running
     // on.
     // private static final String PROP_CLIENT_HOST = "ClientHostname";
-
     @Override
     default ClickHouseArray createArrayOf(String typeName, Object[] elements) throws SQLException {
-        ClickHouseConfig config = getConfig();
-        ClickHouseColumn col = ClickHouseColumn.of(COLUMN_ELEMENT, typeName);
-        ClickHouseColumn arrCol = ClickHouseColumn.of(COLUMN_ARRAY, ClickHouseDataType.Array, false, col);
-        ClickHouseValue val = arrCol.newValue(config);
-        if (elements == null && !col.isNestedType() && !col.isNullable()) {
-            int nullAsDefault = getJdbcConfig().getNullAsDefault();
-            if (nullAsDefault > 1) {
-                val.resetToDefault();
-            } else if (nullAsDefault < 1) {
-                throw SqlExceptionUtils
-                        .clientError(ClickHouseUtils.format("Cannot set null to non-nullable column [%s]", col));
-            }
-        } else {
-            val.update(elements);
-        }
-        ClickHouseResultSet rs = new ClickHouseResultSet(getCurrentDatabase(), ClickHouseSqlStatement.DEFAULT_TABLE,
-                createStatement(), ClickHouseSimpleResponse.of(config, Collections.singletonList(arrCol),
-                        new Object[][] { new Object[] { val.asObject() } }));
-        rs.next();
-        return new ClickHouseArray(rs, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ClickHouseBlob createBlob() throws SQLException {
-        return new ClickHouseBlob();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ClickHouseClob createClob() throws SQLException {
-        return new ClickHouseClob();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ClickHouseStruct createStruct(String typeName, Object[] attributes) throws SQLException {
-        return new ClickHouseStruct(typeName, attributes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ClickHouseXml createSQLXML() throws SQLException {
-        return new ClickHouseXml();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ClickHouseStatement createStatement() throws SQLException {
-        return createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY,
-                ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ClickHouseStatement createStatement(int resultSetType, int resultSetConcurrency) throws SQLException {
-        return createStatement(resultSetType, resultSetConcurrency, ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    ClickHouseStatement createStatement(int resultSetType, int resultSetConcurrency, int resultSetHoldability)
-            throws SQLException;
+    ClickHouseStatement createStatement(int resultSetType, int resultSetConcurrency, int resultSetHoldability) throws SQLException;
 
     @Override
     default CallableStatement prepareCall(String sql) throws SQLException {
-        return prepareCall(sql, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY,
-                ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default CallableStatement prepareCall(String sql, int resultSetType, int resultSetConcurrency) throws SQLException {
-        return prepareCall(sql, resultSetType, resultSetConcurrency, ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default CallableStatement prepareCall(String sql, int resultSetType, int resultSetConcurrency,
-            int resultSetHoldability) throws SQLException {
-        throw SqlExceptionUtils.unsupportedError("prepareCall not implemented");
+    default CallableStatement prepareCall(String sql, int resultSetType, int resultSetConcurrency, int resultSetHoldability) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default PreparedStatement prepareStatement(String sql) throws SQLException {
-        return prepareStatement(sql, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY,
-                ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default PreparedStatement prepareStatement(String sql, int autoGeneratedKeys) throws SQLException {
-        if (autoGeneratedKeys != Statement.NO_GENERATED_KEYS) {
-            // not entirely true, what if the table engine is JDBC?
-            throw SqlExceptionUtils.unsupportedError("Only NO_GENERATED_KEYS is supported");
-        }
-
-        return prepareStatement(sql, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY,
-                ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default PreparedStatement prepareStatement(String sql, int[] columnIndexes) throws SQLException {
-        // not entirely true, what if the table engine is JDBC?
-        throw SqlExceptionUtils.unsupportedError("ClickHouse does not support auto generated keys");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default PreparedStatement prepareStatement(String sql, String[] columnNames) throws SQLException {
-        // not entirely true, what if the table engine is JDBC?
-        throw SqlExceptionUtils.unsupportedError("ClickHouse does not support auto generated keys");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default PreparedStatement prepareStatement(String sql, int resultSetType, int resultSetConcurrency)
-            throws SQLException {
-        return prepareStatement(sql, resultSetType, resultSetConcurrency, ResultSet.HOLD_CURSORS_OVER_COMMIT);
+    default PreparedStatement prepareStatement(String sql, int resultSetType, int resultSetConcurrency) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,13 +231,8 @@ public interface ClickHouseConnection extends Connection {
      */
     JdbcConfig getJdbcConfig();
 
-    /**
-     * Gets JDBC type mapping. Same as {@code getJdbcConfig().getMapper()}.
-     *
-     * @return non-null JDBC type mapping
-     */
     default JdbcTypeMapping getJdbcTypeMapping() {
-        return getJdbcConfig().getDialect();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

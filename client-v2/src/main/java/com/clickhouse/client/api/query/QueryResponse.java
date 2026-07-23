@@ -8,7 +8,6 @@ import com.clickhouse.client.api.metrics.ServerMetrics;
 import com.clickhouse.data.ClickHouseFormat;
 import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.Header;
-
 import java.io.InputStream;
 import java.util.Collections;
 import java.util.Map;
@@ -39,24 +38,20 @@ public class QueryResponse implements AutoCloseable {
 
     private final Map<String, String> responseHeaders;
 
-    public QueryResponse(ClassicHttpResponse response, ClickHouseFormat format, QuerySettings settings,
-                         OperationMetrics operationMetrics) {
+    public QueryResponse(ClassicHttpResponse response, ClickHouseFormat format, QuerySettings settings, OperationMetrics operationMetrics) {
         this(response, format, settings, operationMetrics, Collections.emptyMap());
     }
 
-    public QueryResponse(ClassicHttpResponse response, ClickHouseFormat format, QuerySettings settings,
-                         OperationMetrics operationMetrics, Map<String, String> responseHeaders) {
+    public QueryResponse(ClassicHttpResponse response, ClickHouseFormat format, QuerySettings settings, OperationMetrics operationMetrics, Map<String, String> responseHeaders) {
         this.httpResponse = response;
         this.format = format;
         this.operationMetrics = operationMetrics;
         this.settings = settings;
         this.responseHeaders = responseHeaders;
-
         Header tzHeader = response.getFirstHeader(ClickHouseHttpProto.HEADER_TIMEZONE);
         if (tzHeader != null) {
             try {
-                this.settings.setOption(ClientConfigProperties.SERVER_TIMEZONE.getKey(),
-                        TimeZone.getTimeZone(tzHeader.getValue()));
+                this.settings.setOption(ClientConfigProperties.SERVER_TIMEZONE.getKey(), TimeZone.getTimeZone(tzHeader.getValue()));
             } catch (Exception e) {
                 throw new ClientException("Failed to parse server timezone", e);
             }
@@ -64,128 +59,67 @@ public class QueryResponse implements AutoCloseable {
     }
 
     public InputStream getInputStream() {
-        try {
-            return httpResponse.getEntity().getContent();
-        } catch (Exception e) {
-            throw new ClientException("Failed to construct input stream", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws Exception {
-        if (httpResponse != null ) {
-            try {
-                httpResponse.close();
-            } catch (Exception e) {
-                throw new ClientException("Failed to close response", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClickHouseFormat getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the metrics of this operation.
-     *
-     * @return metrics of this operation
-     */
     public OperationMetrics getMetrics() {
-        return operationMetrics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Alias for {@link ServerMetrics#NUM_ROWS_READ}
-     * @return number of rows read by server from the storage
-     */
     public long getReadRows() {
-        return operationMetrics.getMetric(ServerMetrics.NUM_ROWS_READ).getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Alias for {@link ServerMetrics#NUM_BYTES_READ}
-     * @return number of bytes read by server from the storage
-     */
     public long getReadBytes() {
-        return operationMetrics.getMetric(ServerMetrics.NUM_BYTES_READ).getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Alias for {@link ServerMetrics#NUM_ROWS_WRITTEN}
-     * @return number of rows written by server to the storage
-     */
     public long getWrittenRows() {
-        return operationMetrics.getMetric(ServerMetrics.NUM_ROWS_WRITTEN).getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Alias for {@link ServerMetrics#NUM_BYTES_WRITTEN}
-     * @return number of bytes written by server to the storage
-     */
     public long getWrittenBytes() {
-        return operationMetrics.getMetric(ServerMetrics.NUM_BYTES_WRITTEN).getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Alias for {@link ServerMetrics#ELAPSED_TIME}
-     * @return elapsed time in nanoseconds
-     */
     public long getServerTime() {
-        return operationMetrics.getMetric(ServerMetrics.ELAPSED_TIME).getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Alias for {@link ServerMetrics#RESULT_ROWS}
-     * @return number of returned rows
-     */
     public long getResultRows() {
-        return operationMetrics.getMetric(ServerMetrics.RESULT_ROWS).getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Alias for {@link ServerMetrics#TOTAL_ROWS_TO_READ}
-     * @return estimated number of rows to read
-     */
     public long getTotalRowsToRead() {
-        return operationMetrics.getMetric(ServerMetrics.TOTAL_ROWS_TO_READ).getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Alias for {@link OperationMetrics#getQueryId()}
-     * @return query id of the request
-     */
     public String getQueryId() {
-        return operationMetrics.getQueryId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of {@code X-ClickHouse-Server-Display-Name} response header.
-     *
-     * @return server display name or {@code null} if not present
-     */
     public String getServerDisplayName() {
-        return responseHeaders.get(ClickHouseHttpProto.HEADER_SRV_DISPLAY_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all collected response headers as an unmodifiable map.
-     * Only whitelisted ClickHouse headers are included.
-     *
-     * @return map of header name to header value
-     */
     public Map<String, String> getResponseHeaders() {
-        return responseHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimeZone getTimeZone() {
-        return settings.getOption(ClientConfigProperties.SERVER_TIMEZONE.getKey()) == null
-                ? null
-                : (TimeZone) settings.getOption(ClientConfigProperties.SERVER_TIMEZONE.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QuerySettings getSettings() {
-        return settings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

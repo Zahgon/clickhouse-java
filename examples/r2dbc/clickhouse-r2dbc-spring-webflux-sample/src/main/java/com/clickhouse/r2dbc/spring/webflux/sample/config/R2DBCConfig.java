@@ -4,7 +4,6 @@ import io.r2dbc.spi.ConnectionFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import static io.r2dbc.spi.ConnectionFactories.get;
 import static java.lang.String.format;
 
@@ -28,7 +27,6 @@ public class R2DBCConfig {
 
     @Bean
     public ConnectionFactory connectionFactory() {
-        return get(format("r2dbc:clickhouse:http://%s:%s@%s:%d/%s", user, password,
-                host, Integer.parseInt(port), database));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

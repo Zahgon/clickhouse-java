@@ -11,11 +11,11 @@ public class Gauge implements Metric {
     }
 
     public void set(long value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

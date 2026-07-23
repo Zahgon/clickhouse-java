@@ -7,6 +7,7 @@ import java.util.function.UnaryOperator;
  */
 @Deprecated
 public enum ClickHouseRenameMethod {
+
     /**
      * No OP.
      */
@@ -19,7 +20,6 @@ public enum ClickHouseRenameMethod {
         int index = s.lastIndexOf('.');
         return index >= 0 ? s.substring(index + 1) : s;
     }),
-
     /**
      * Replaces whitespace and underscore to camel case. So "a simple_column"
      * becomes "aSimpleColumn" and "col_1 2" becomes "col12".
@@ -49,7 +49,8 @@ public enum ClickHouseRenameMethod {
      */
     TO_UNDERSCORE(s -> {
         StringBuilder builder = new StringBuilder(s.length() + 5);
-        int prev = -1; // 0 - normal, 1 - whitespace, 2 - upper case
+        // 0 - normal, 1 - whitespace, 2 - upper case
+        int prev = -1;
         for (char ch : s.toCharArray()) {
             if (Character.isWhitespace(ch)) {
                 if (prev == 0) {
@@ -83,16 +84,7 @@ public enum ClickHouseRenameMethod {
         this.renameFunc = renameFunc;
     }
 
-    /**
-     * Rename the given name.
-     *
-     * @param name name to change
-     * @return non-null new name
-     */
     public String rename(String name) {
-        if (name == null) {
-            name = "";
-        }
-        return renameFunc != null ? renameFunc.apply(name) : name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

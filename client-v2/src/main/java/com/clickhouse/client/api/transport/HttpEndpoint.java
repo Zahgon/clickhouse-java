@@ -1,13 +1,13 @@
 package com.clickhouse.client.api.transport;
 
 import com.clickhouse.client.api.ClientMisconfigurationException;
-
 import java.net.URI;
 import java.net.URL;
 
 public class HttpEndpoint implements Endpoint {
 
-    private final URI uri; // only communication part
+    // only communication part
+    private final URI uri;
 
     private final String info;
 
@@ -19,7 +19,7 @@ public class HttpEndpoint implements Endpoint {
 
     private final String path;
 
-    public HttpEndpoint(String host, int port, boolean secure, String path){
+    public HttpEndpoint(String host, int port, boolean secure, String path) {
         this.host = host;
         this.port = port;
         this.secure = secure;
@@ -29,7 +29,6 @@ public class HttpEndpoint implements Endpoint {
         } else {
             this.path = "/";
         }
-        
         // Use URI constructor to properly handle encoding of path segments
         // Encode path segments separately to preserve slashes
         try {
@@ -42,39 +41,39 @@ public class HttpEndpoint implements Endpoint {
 
     @Override
     public URI getURI() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHost() {
-        return host;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPort() {
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSecure() {
-        return secure;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof HttpEndpoint && uri.equals(((HttpEndpoint)obj).uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return uri.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,13 +5,14 @@ package com.clickhouse.logging;
  */
 @Deprecated
 public class Slf4jLoggerFactory extends LoggerFactory {
+
     @Override
     public Logger get(Class<?> clazz) {
-        return new Slf4jLogger(org.slf4j.LoggerFactory.getLogger(clazz));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Logger get(String name) {
-        return new Slf4jLogger(org.slf4j.LoggerFactory.getLogger(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

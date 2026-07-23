@@ -1,7 +1,6 @@
 package com.clickhouse.data;
 
 import java.util.function.Function;
-
 import com.clickhouse.data.cache.CaffeineCache;
 import com.clickhouse.data.cache.JdkLruCache;
 
@@ -10,32 +9,14 @@ import com.clickhouse.data.cache.JdkLruCache;
  */
 @Deprecated
 public interface ClickHouseCache<K, V> {
+
     /**
      * Default cache size.
      */
     static final int DEFAULT_CACHE_SIZE = 50;
 
-    /**
-     * Creates a cache with specific capacity and load function.
-     *
-     * @param <K>           type of key
-     * @param <V>           type of value
-     * @param capacity      capacity of the cache, zero or negative number will be
-     *                      treated as {@link #DEFAULT_CACHE_SIZE}
-     * @param expireSeconds seconds to expire after access
-     * @param loadFunc      non-null load function
-     * @return cache
-     */
     static <K, V> ClickHouseCache<K, V> create(int capacity, long expireSeconds, Function<K, V> loadFunc) {
-        ClickHouseCache<K, V> cache;
-
-        try {
-            cache = CaffeineCache.create(capacity, expireSeconds, loadFunc);
-        } catch (Throwable e) {
-            // ignore
-            cache = JdkLruCache.create(capacity, loadFunc);
-        }
-        return cache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

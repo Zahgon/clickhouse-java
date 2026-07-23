@@ -6,7 +6,6 @@ import com.clickhouse.data.ClickHouseDataType;
 import com.clickhouse.jdbc.internal.ExceptionUtils;
 import com.clickhouse.jdbc.internal.JdbcUtils;
 import com.clickhouse.jdbc.metadata.ResultSetMetaDataImpl;
-
 import java.io.InputStream;
 import java.io.Reader;
 import java.math.BigDecimal;
@@ -38,23 +37,37 @@ import java.util.function.Function;
 public class ArrayResultSet implements ResultSet {
 
     private final Object array;
+
     private final int length;
+
     private int pos;
+
     private boolean closed;
+
     private ResultSetMetaDataImpl metadata;
 
     private static final ClickHouseColumn INDEX_COLUMN = ClickHouseColumn.of("INDEX", ClickHouseDataType.UInt32, false, 0, 0);
+
     private static final String VALUE_COLUMN = "VALUE";
+
     private static final ValueConverters defaultValueConverters = new ValueConverters();
 
     private int fetchDirection = ResultSet.FETCH_FORWARD;
+
     private int fetchSize = 0;
+
     private boolean wasNull = false;
+
     private Map<Class<?>, Function<Object, Object>> converterMap;
+
     private final Map<Class<?>, Function<Object, Object>> indexConverterMap;
+
     private final ClickHouseDataType componentDataType;
+
     private final Class<?> defaultClass;
+
     private final ClickHouseColumn column;
+
     private final int columnCount;
 
     public ArrayResultSet(Object array, ClickHouseColumn column) {
@@ -62,13 +75,11 @@ public class ArrayResultSet implements ResultSet {
         this.length = java.lang.reflect.Array.getLength(array);
         this.pos = -1;
         this.column = column;
-        this.columnCount = 2; // INDEX, VALUE
-
+        // INDEX, VALUE
+        this.columnCount = 2;
         List<ClickHouseColumn> nestedColumns = column.getNestedColumns();
         ClickHouseColumn valueColumn = column.getArrayNestedLevel() == 1 ? column.getArrayBaseColumn() : nestedColumns.get(0);
-        this.metadata = new ResultSetMetaDataImpl(Arrays.asList(INDEX_COLUMN, ClickHouseColumn.parse(VALUE_COLUMN + " "
-        + valueColumn.getOriginalTypeName()).get(0))
-                , "", "", "", JdbcUtils.DATA_TYPE_CLASS_MAP);
+        this.metadata = new ResultSetMetaDataImpl(Arrays.asList(INDEX_COLUMN, ClickHouseColumn.parse(VALUE_COLUMN + " " + valueColumn.getOriginalTypeName()).get(0)), "", "", "", JdbcUtils.DATA_TYPE_CLASS_MAP);
         this.componentDataType = valueColumn.getDataType();
         this.defaultClass = JdbcUtils.DATA_TYPE_CLASS_MAP.get(componentDataType);
         indexConverterMap = defaultValueConverters.getConvertersForType(Integer.class);
@@ -76,11 +87,7 @@ public class ArrayResultSet implements ResultSet {
 
     @Override
     public boolean next() throws SQLException {
-        if (pos + 1 >= length || length == 0) {
-            return false;
-        }
-        pos++;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkColumnIndex(int columnIndex) throws SQLException {
@@ -110,14 +117,12 @@ public class ArrayResultSet implements ResultSet {
         if (value == null || targetType == value.getClass() || targetType == Object.class) {
             return value;
         }
-
         Function<Object, Object> converter = valueConverterMap.get(targetType);
         if (converter != null) {
             try {
                 return converter.apply(value);
             } catch (Exception e) {
-                throw new SQLException("Failed to convert value of " + value.getClass() + " to " + targetType,
-                        ExceptionUtils.SQL_STATE_DATA_EXCEPTION, e);
+                throw new SQLException("Failed to convert value of " + value.getClass() + " to " + targetType, ExceptionUtils.SQL_STATE_DATA_EXCEPTION, e);
             }
         } else {
             throw new SQLException("Value of " + value.getClass() + " cannot be converted to " + targetType);
@@ -127,7 +132,6 @@ public class ArrayResultSet implements ResultSet {
     private Object getValueAsObject(int columnIndex, Class<?> type, Object defaultValue) throws SQLException {
         checkColumnIndex(columnIndex);
         checkRowPosition();
-
         if (columnIndex == 1) {
             Integer value = pos + 1;
             return convertValue(value, type, indexConverterMap);
@@ -137,10 +141,8 @@ public class ArrayResultSet implements ResultSet {
             if (value == null) {
                 return defaultValue;
             }
-
             if (type == Array.class) {
-                ClickHouseColumn nestedColumn =
-                        column.getArrayNestedLevel() == 1 ? column.getArrayBaseColumn() : column.getNestedColumns().get(0);
+                ClickHouseColumn nestedColumn = column.getArrayNestedLevel() == 1 ? column.getArrayBaseColumn() : column.getNestedColumns().get(0);
                 return new com.clickhouse.jdbc.types.Array(nestedColumn, JdbcUtils.arrayToObjectArray(value));
             } else {
                 Map<Class<?>, Function<Object, Object>> valueConverterMap = initValueConverterMapIfNeeded(value);
@@ -161,136 +163,92 @@ public class ArrayResultSet implements ResultSet {
 
     @Override
     public void close() throws SQLException {
-        this.closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean wasNull() throws SQLException {
-        return wasNull;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getString(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        return (String) getValueAsObject(columnIndex, String.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBoolean(int columnIndex) throws SQLException {
-        throwUnsupportedIndexOperation(columnIndex, "getBoolean");
-        return (Boolean) getValueAsObject(columnIndex, Boolean.class, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByte(int columnIndex) throws SQLException {
-        if (columnIndex == 1) {
-            if (pos + 1 < Byte.MAX_VALUE) {
-                return (byte) getRow();
-            } else {
-                throw new SQLException("INDEX column value too big and cannot be retrieved as byte");
-            }
-        }
-        return ((Number) getValueAsObject(columnIndex, Byte.class, 0)).byteValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShort(int columnIndex) throws SQLException {
-        if (columnIndex == 1) {
-            if (pos + 1 < Short.MAX_VALUE) {
-                return (short) getRow();
-            } else {
-                throw new SQLException("INDEX column value too big and cannot be retrieved as short");
-            }
-        }
-        return ((Number) getValueAsObject(columnIndex, Short.class, 0)).shortValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInt(int columnIndex) throws SQLException {
-        if (columnIndex == 1) {
-            return getRow();
-        }
-        return ((Number) getValueAsObject(columnIndex, Integer.class, 0)).intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong(int columnIndex) throws SQLException {
-        if (columnIndex == 1) {
-            return getRow();
-        }
-        return ((Number) getValueAsObject(columnIndex, Long.class, 0L)).longValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getFloat(int columnIndex) throws SQLException {
-        if (columnIndex == 1) {
-            return (float) getRow();
-        }
-        return ((Number) getValueAsObject(columnIndex, Float.class, 0.0f)).floatValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getDouble(int columnIndex) throws SQLException {
-        if (columnIndex == 1) {
-            return getRow();
-        }
-        return ((Number) getValueAsObject(columnIndex, Double.class, 0.0d)).doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(int columnIndex, int scale) throws SQLException {
-        if (columnIndex == 1) {
-            return BigDecimal.valueOf(getRow());
-        }
-        return (BigDecimal) getValueAsObject(columnIndex, BigDecimal.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBytes(int columnIndex) throws SQLException {
-        throwUnsupportedIndexOperation(columnIndex, "getBytes");
-        return (byte[]) getValueAsObject(columnIndex, byte[].class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getDate(int columnIndex) throws SQLException {
-        throwUnsupportedIndexOperation(columnIndex, "getDate");
-        return (Date) getValueAsObject(columnIndex, Date.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Time getTime(int columnIndex) throws SQLException {
-        throwUnsupportedIndexOperation(columnIndex, "getTime");
-        return (Time) getValueAsObject(columnIndex, Time.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Timestamp getTimestamp(int columnIndex) throws SQLException {
-        throwUnsupportedIndexOperation(columnIndex, "getTimestamp");
-        return (Timestamp) getValueAsObject(columnIndex, Timestamp.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getAsciiStream(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getAsciiStream");
-        throw new SQLFeatureNotSupportedException("getAsciiStream is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getUnicodeStream(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getUnicodeStream");
-        throw new SQLFeatureNotSupportedException("getUnicodeStream is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getBinaryStream(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getBinaryStream");
-        throw new SQLFeatureNotSupportedException("getBinaryStream is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getColumnIndex(String columnLabel) throws SQLException {
@@ -300,951 +258,866 @@ public class ArrayResultSet implements ResultSet {
         if (columnLabel.equalsIgnoreCase(VALUE_COLUMN)) {
             return 2;
         }
-
         throw new SQLException("Unknown column label `" + columnLabel + "`");
     }
 
     @Override
     public String getString(String columnLabel) throws SQLException {
-        return getString(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBoolean(String columnLabel) throws SQLException {
-        return getBoolean(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByte(String columnLabel) throws SQLException {
-        return getByte(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShort(String columnLabel) throws SQLException {
-        return getShort(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInt(String columnLabel) throws SQLException {
-        return getInt(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong(String columnLabel) throws SQLException {
-        return getLong(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getFloat(String columnLabel) throws SQLException {
-        return getFloat(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getDouble(String columnLabel) throws SQLException {
-        return getDouble(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(String columnLabel, int scale) throws SQLException {
-        return getBigDecimal(getColumnIndex(columnLabel), scale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBytes(String columnLabel) throws SQLException {
-        return getBytes(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getDate(String columnLabel) throws SQLException {
-        return getDate(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Time getTime(String columnLabel) throws SQLException {
-        return getTime(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Timestamp getTimestamp(String columnLabel) throws SQLException {
-        return getTimestamp(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getAsciiStream(String columnLabel) throws SQLException {
-        return getAsciiStream(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getUnicodeStream(String columnLabel) throws SQLException {
-        return getUnicodeStream(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getBinaryStream(String columnLabel) throws SQLException {
-        return getBinaryStream(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SQLWarning getWarnings() throws SQLException {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearWarnings() throws SQLException {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCursorName() throws SQLException {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSetMetaData getMetaData() throws SQLException {
-        return metadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(int columnIndex) throws SQLException {
-        Class<?> targetType = columnIndex == 1 ? Integer.class : defaultClass;
-        return getObject(columnIndex, targetType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(String columnLabel) throws SQLException {
-        return getObject(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int findColumn(String columnLabel) throws SQLException {
-        return getColumnIndex(columnLabel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader getCharacterStream(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getCharacterStream");
-        throw new SQLFeatureNotSupportedException("getCharacterStream is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader getCharacterStream(String columnLabel) throws SQLException {
-        return getCharacterStream(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getBigDecimal");
-        return (BigDecimal) getValueAsObject(columnIndex, BigDecimal.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(String columnLabel) throws SQLException {
-        return getBigDecimal(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBeforeFirst() throws SQLException {
-        return pos == -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAfterLast() throws SQLException {
-        return pos >= length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFirst() throws SQLException {
-        return pos == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLast() throws SQLException {
-        return length > 0 && pos == length - 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeFirst() throws SQLException {
-        pos = -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterLast() throws SQLException {
-        pos = length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean first() throws SQLException {
-        if (length > 0) {
-            pos = 0;
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean last() throws SQLException {
-        if (length > 0) {
-            pos = length - 1;
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getRow() throws SQLException {
-        if (isBeforeFirst() || isAfterLast()) {
-            return 0;
-        }
-        return pos + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean absolute(int row) throws SQLException {
-        pos = row - 1;
-        return !(isAfterLast() || isBeforeFirst());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean relative(int rows) throws SQLException {
-        return absolute((pos + 1) + rows);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean previous() throws SQLException {
-        return absolute(pos);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFetchDirection(int direction) throws SQLException {
-        if (!(direction == FETCH_FORWARD || direction == FETCH_REVERSE || direction == FETCH_UNKNOWN)) {
-            throw new SQLException("Invalid fetch direction: " + direction + ". Should be one of [ResultSet.FETCH_FORWARD, ResultSet.FETCH_REVERSE, ResultSet.FETCH_UNKNOWN]");
-        }
-        this.fetchDirection = direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getFetchDirection() throws SQLException {
-        return fetchDirection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFetchSize(int rows) throws SQLException {
-        // ignored as we fetched array already
-        this.fetchSize = rows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getFetchSize() throws SQLException {
-        return fetchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getType() throws SQLException {
-        return ResultSet.TYPE_SCROLL_INSENSITIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getConcurrency() throws SQLException {
-        return ResultSet.CONCUR_READ_ONLY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean rowUpdated() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean rowInserted() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean rowDeleted() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNull(int columnIndex) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBoolean(int columnIndex, boolean x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateByte(int columnIndex, byte x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateShort(int columnIndex, short x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateInt(int columnIndex, int x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateLong(int columnIndex, long x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateFloat(int columnIndex, float x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateDouble(int columnIndex, double x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBigDecimal(int columnIndex, BigDecimal x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateString(int columnIndex, String x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBytes(int columnIndex, byte[] x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateDate(int columnIndex, Date x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateTime(int columnIndex, Time x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateTimestamp(int columnIndex, Timestamp x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateAsciiStream(int columnIndex, InputStream x, int length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBinaryStream(int columnIndex, InputStream x, int length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateCharacterStream(int columnIndex, Reader x, int length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateObject(int columnIndex, Object x, int scaleOrLength) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateObject(int columnIndex, Object x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNull(String columnLabel) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBoolean(String columnLabel, boolean x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateByte(String columnLabel, byte x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateShort(String columnLabel, short x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateInt(String columnLabel, int x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateLong(String columnLabel, long x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateFloat(String columnLabel, float x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateDouble(String columnLabel, double x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBigDecimal(String columnLabel, BigDecimal x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateString(String columnLabel, String x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBytes(String columnLabel, byte[] x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateDate(String columnLabel, Date x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateTime(String columnLabel, Time x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateTimestamp(String columnLabel, Timestamp x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateAsciiStream(String columnLabel, InputStream x, int length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBinaryStream(String columnLabel, InputStream x, int length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateCharacterStream(String columnLabel, Reader reader, int length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateObject(String columnLabel, Object x, int scaleOrLength) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateObject(String columnLabel, Object x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insertRow() throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateRow() throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteRow() throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void refreshRow() throws SQLException {
-        throw new SQLFeatureNotSupportedException("refreshRow is not supported on ResultSet produced from Array object");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cancelRowUpdates() throws SQLException {
-        throw new SQLFeatureNotSupportedException("cancelRowUpdates is not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void moveToInsertRow() throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void moveToCurrentRow() throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Statement getStatement() throws SQLException {
-        return null; // null as it is produced from an Array object
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(int columnIndex, Map<String, Class<?>> map) throws SQLException {
-        Class<?> type = map.get(componentDataType.getName());
-        if (type == null) {
-            SQLType sqlType = JdbcUtils.CLICKHOUSE_TO_SQL_TYPE_MAP.get(componentDataType);
-            if (sqlType != null) {
-                type = map.get(sqlType.getName());
-            }
-
-            if (type == null) {
-                // try to find by alias
-                for (String alias : componentDataType.getAliases()) {
-                    type = map.get(alias);
-                    if (type != null) {
-                        break;
-                    }
-                }
-            }
-
-            if (type == null) {
-                type = defaultClass;
-            }
-        }
-
-        return getObject(columnIndex, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ref getRef(int columnIndex) throws SQLException {
-        checkRowPosition();
-        checkColumnIndex(columnIndex);
-        throwUnsupportedIndexOperation(columnIndex, "getRef");
-        throw new SQLFeatureNotSupportedException("getRef is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Blob getBlob(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getBlob");
-        throw new SQLFeatureNotSupportedException("getBlob is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Clob getClob(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getClob");
-        throw new SQLFeatureNotSupportedException("getClob is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Array getArray(int columnIndex) throws SQLException {
-        throwUnsupportedIndexOperation(columnIndex, "getArray");
-        return (Array) getValueAsObject(columnIndex, Array.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(String columnLabel, Map<String, Class<?>> map) throws SQLException {
-        return getObject(getColumnIndex(columnLabel), map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Ref getRef(String columnLabel) throws SQLException {
-        return getRef(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Blob getBlob(String columnLabel) throws SQLException {
-        return getBlob(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Clob getClob(String columnLabel) throws SQLException {
-        return getClob(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Array getArray(String columnLabel) throws SQLException {
-        return getArray(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getDate(int columnIndex, Calendar cal) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getDate");
-        return getDate(columnIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getDate(String columnLabel, Calendar cal) throws SQLException {
-        return getDate(getColumnIndex(columnLabel), cal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Time getTime(int columnIndex, Calendar cal) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getTime");
-        return getTime(columnIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Time getTime(String columnLabel, Calendar cal) throws SQLException {
-        return getTime(getColumnIndex(columnLabel), cal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Timestamp getTimestamp(int columnIndex, Calendar cal) throws SQLException {
-        throwUnsupportedIndexOperation(columnIndex, "getTimestamp");
-        return (Timestamp) getValueAsObject(columnIndex, Timestamp.class, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Timestamp getTimestamp(String columnLabel, Calendar cal) throws SQLException {
-        return getTimestamp(getColumnIndex(columnLabel), cal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getURL(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getURL");
-        String value = getString(columnIndex);
-        try {
-            return new URL(value);
-        } catch (MalformedURLException e) {
-            throw new SQLException("Invalid URL value", ExceptionUtils.SQL_STATE_DATA_EXCEPTION, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getURL(String columnLabel) throws SQLException {
-        return getURL(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateRef(int columnIndex, Ref x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateRef(String columnLabel, Ref x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBlob(int columnIndex, Blob x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBlob(String columnLabel, Blob x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateClob(int columnIndex, Clob x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateClob(String columnLabel, Clob x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateArray(int columnIndex, Array x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateArray(String columnLabel, Array x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RowId getRowId(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getRowId");
-        throw new SQLFeatureNotSupportedException("getRowId is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RowId getRowId(String columnLabel) throws SQLException {
-        return getRowId(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateRowId(int columnIndex, RowId x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateRowId(String columnLabel, RowId x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getHoldability() throws SQLException {
-        return ResultSet.HOLD_CURSORS_OVER_COMMIT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() throws SQLException {
-        return closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNString(int columnIndex, String nString) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNString(String columnLabel, String nString) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNClob(int columnIndex, NClob nClob) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNClob(String columnLabel, NClob nClob) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NClob getNClob(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getNClob");
-        throw new SQLFeatureNotSupportedException("getNClob is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NClob getNClob(String columnLabel) throws SQLException {
-        return getNClob(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SQLXML getSQLXML(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getSQLXML");
-        throw new SQLFeatureNotSupportedException("getSQLXML is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SQLXML getSQLXML(String columnLabel) throws SQLException {
-        return getSQLXML(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateSQLXML(int columnIndex, SQLXML xmlObject) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateSQLXML(String columnLabel, SQLXML xmlObject) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNString(int columnIndex) throws SQLException {
-        return getString(columnIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNString(String columnLabel) throws SQLException {
-        return getString(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader getNCharacterStream(int columnIndex) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        throwUnsupportedIndexOperation(columnIndex, "getNCharacterStream");
-        throw new SQLFeatureNotSupportedException("getNCharacterStream is not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader getNCharacterStream(String columnLabel) throws SQLException {
-        return getNCharacterStream(getColumnIndex(columnLabel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNCharacterStream(int columnIndex, Reader x, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNCharacterStream(String columnLabel, Reader reader, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateAsciiStream(int columnIndex, InputStream x, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBinaryStream(int columnIndex, InputStream x, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateCharacterStream(int columnIndex, Reader x, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateAsciiStream(String columnLabel, InputStream x, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBinaryStream(String columnLabel, InputStream x, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateCharacterStream(String columnLabel, Reader reader, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBlob(int columnIndex, InputStream inputStream, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBlob(String columnLabel, InputStream inputStream, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateClob(int columnIndex, Reader reader, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateClob(String columnLabel, Reader reader, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNClob(int columnIndex, Reader reader, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNClob(String columnLabel, Reader reader, long length) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNCharacterStream(int columnIndex, Reader x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNCharacterStream(String columnLabel, Reader reader) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateAsciiStream(int columnIndex, InputStream x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBinaryStream(int columnIndex, InputStream x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateCharacterStream(int columnIndex, Reader x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateAsciiStream(String columnLabel, InputStream x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBinaryStream(String columnLabel, InputStream x) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateCharacterStream(String columnLabel, Reader reader) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBlob(int columnIndex, InputStream inputStream) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateBlob(String columnLabel, InputStream inputStream) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateClob(int columnIndex, Reader reader) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateClob(String columnLabel, Reader reader) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNClob(int columnIndex, Reader reader) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateNClob(String columnLabel, Reader reader) throws SQLException {
-        throwReadOnlyException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getObject(int columnIndex, Class<T> type) throws SQLException {
-        checkColumnIndex(columnIndex);
-        checkRowPosition();
-        return (T) getValueAsObject(columnIndex, type, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T getObject(String columnLabel, Class<T> type) throws SQLException {
-        return getObject(getColumnIndex(columnLabel), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T unwrap(Class<T> iface) throws SQLException {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWrapperFor(Class<?> iface) throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

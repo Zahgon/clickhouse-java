@@ -21,7 +21,6 @@ import org.antlr.v4.runtime.tree.ErrorNode;
 import org.antlr.v4.runtime.tree.IterativeParseTreeWalker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -47,27 +46,11 @@ public abstract class SqlParserFacade {
 
         @Override
         public ParsedStatement parsedStatement(String sql) {
-            ParsedStatement stmt = new ParsedStatement();
-            ClickHouseSqlStatement parsedStmt = parse(sql);
-            if (parsedStmt.getStatementType() == StatementType.USE) {
-                stmt.setUseDatabase(parsedStmt.getDatabase());
-            }
-
-            if (processUseRolesExpr) {
-                List<String> roles = processRoles(parsedStmt.getSettings());
-                if (roles != null) {
-                    stmt.setRoles(roles);
-                }
-            }
-
-            stmt.setInsert(parsedStmt.getStatementType() == StatementType.INSERT);
-            stmt.setHasErrors(parsedStmt.getStatementType() == StatementType.UNKNOWN);
-            stmt.setHasResultSet(isStmtWithResultSet(parsedStmt));
-            return stmt;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean isStmtWithResultSet(ClickHouseSqlStatement parsedStmt) {
-            switch (parsedStmt.getStatementType()) {
+            switch(parsedStmt.getStatementType()) {
                 case SELECT:
                 case SHOW:
                 case EXPLAIN:
@@ -83,47 +66,7 @@ public abstract class SqlParserFacade {
 
         @Override
         public ParsedPreparedStatement parsePreparedStatement(String sql) {
-            ParsedPreparedStatement stmt = new ParsedPreparedStatement();
-            ClickHouseSqlStatement parsedStmt = parse(sql);
-            if (parsedStmt.getStatementType() == StatementType.USE) {
-                stmt.setUseDatabase(parsedStmt.getDatabase());
-            }
-            stmt.setInsert(parsedStmt.getStatementType() == StatementType.INSERT);
-            stmt.setHasErrors(parsedStmt.getStatementType() == StatementType.UNKNOWN);
-            stmt.setHasResultSet(isStmtWithResultSet(parsedStmt));
-            String tableName = parsedStmt.getTable();
-            if (parsedStmt.getDatabase() != null && parsedStmt.getTable() != null) {
-                tableName = String.format("%s.%s", parsedStmt.getDatabase(), parsedStmt.getTable());
-            }
-            stmt.setTable(tableName);
-            stmt.setInsertWithSelect(parsedStmt.containsKeyword("SELECT") && (parsedStmt.getStatementType() == StatementType.INSERT));
-            stmt.setAssignValuesGroups(parsedStmt.getValueGroups());
-
-            Integer startIndex = parsedStmt.getPositions().get(ClickHouseSqlStatement.KEYWORD_VALUES_START);
-            if (startIndex != null) {
-                int endIndex = parsedStmt.getPositions().get(ClickHouseSqlStatement.KEYWORD_VALUES_END);
-                stmt.setAssignValuesListStartPosition(startIndex);
-                stmt.setAssignValuesListStopPosition(endIndex);
-                String query = parsedStmt.getSQL();
-                for (int i = startIndex + 1; i < endIndex; i++) {
-                    char ch = query.charAt(i);
-                    if (ch != '?' && ch != ',' && !Character.isWhitespace(ch)) {
-                        stmt.setUseFunction(true);
-                        break;
-                    }
-                }
-            }
-
-            if (processUseRolesExpr) {
-                List<String> roles = processRoles(parsedStmt.getSettings());
-                if (roles != null) {
-                    stmt.setRoles(roles);
-                }
-            }
-
-            stmt.setUseFunction(parsedStmt.isFuncUsed());
-            parseParameters(sql, stmt);
-            return stmt;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private List<String> processRoles(Map<String, String> settings) {
@@ -144,17 +87,12 @@ public abstract class SqlParserFacade {
                 }
                 return roles;
             }
-            return null; // no roles present
+            // no roles present
+            return null;
         }
 
-
         public ClickHouseSqlStatement parse(String sql) {
-            JdbcParseHandler handler = JdbcParseHandler.getInstance();
-            ClickHouseSqlStatement[] stmts = ClickHouseSqlParser.parse(sql, handler);
-            if (stmts.length > 1) {
-                throw new RuntimeException("More than one SQL statement found: " + sql);
-            }
-            return stmts[0];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -168,69 +106,32 @@ public abstract class SqlParserFacade {
 
         @Override
         public ParsedStatement parsedStatement(String sql) {
-            ParsedStatement stmt = new ParsedStatement();
-            parseSQL(sql, new ParsedStatementListener(stmt, processUseRolesExpr));
-            if (stmt.isHasErrors()) {
-                stmt.setHasResultSet(true);
-            }
-            return stmt;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ParsedPreparedStatement parsePreparedStatement(String sql) {
-            ParsedPreparedStatement stmt = new ParsedPreparedStatement();
-            parseSQL(sql, new ParsedPreparedStatementListener(stmt, processUseRolesExpr));
-            if (stmt.isHasErrors()) {
-                stmt.setHasResultSet(true);
-            }
-            // Combine database and table like JavaCC does
-            String tableName = stmt.getTable();
-            if (stmt.getDatabase() != null && stmt.getTable() != null) {
-                tableName = String.format("%s.%s", stmt.getDatabase(), stmt.getTable());
-            }
-            stmt.setTable(tableName);
-            
-            parseParameters(sql, stmt);
-            return stmt;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected ClickHouseParser parseSQL(String sql, ClickHouseParserBaseListener listener) {
-            CharStream charStream = CharStreams.fromString(sql);
-            ClickHouseLexer lexer = new ClickHouseLexer(charStream);
-            ClickHouseParser parser = new ClickHouseParser(new CommonTokenStream(lexer));
-            parser.removeErrorListeners();
-            parser.addErrorListener(new ParserErrorListener());
-
-            ClickHouseParser.QueryStmtContext parseTree = parser.queryStmt();
-            IterativeParseTreeWalker.DEFAULT.walk(listener, parseTree);
-
-            return parser;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static class ParserErrorListener extends BaseErrorListener {
+
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
-                LOG.debug("SQL syntax error at line: " + line + ", pos: " + charPositionInLine + ", " + msg);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
         static boolean isStmtWithResultSet(ClickHouseParser.QueryStmtContext stmtContext) {
-            ClickHouseParser.QueryContext qCtx = stmtContext.query();
-            return qCtx != null && (qCtx.selectStmt() != null || qCtx.selectUnionStmt() != null ||
-                    qCtx.showStmt() != null || qCtx.explainStmt() != null || qCtx.describeStmt() != null ||
-                    qCtx.existsStmt() != null || qCtx.checkStmt() != null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static List<String> processRolesExpr(ClickHouseParser.SetRoleStmtContext ctx) {
-            if (ctx.NONE() != null) {
-                return Collections.emptyList();
-            } else {
-                List<String> roles = new ArrayList<>();
-                for (ClickHouseParser.IdentifierContext id : ctx.setRolesList().identifier()) {
-                    roles.add(SQLUtils.unquoteIdentifier(id.getText()));
-                }
-                return roles;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static class ParsedStatementListener extends ClickHouseParserBaseListener {
@@ -246,28 +147,22 @@ public abstract class SqlParserFacade {
 
             @Override
             public void visitErrorNode(ErrorNode node) {
-                parsedStatement.setHasErrors(true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterQueryStmt(ClickHouseParser.QueryStmtContext ctx) {
-                if (isStmtWithResultSet(ctx)) {
-                    parsedStatement.setHasResultSet(true);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterUseStmt(ClickHouseParser.UseStmtContext ctx) {
-                if (ctx.databaseIdentifier() != null) {
-                    parsedStatement.setUseDatabase(SQLUtils.unquoteIdentifier(ctx.databaseIdentifier().getText()));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterSetRoleStmt(ClickHouseParser.SetRoleStmtContext ctx) {
-                if (processSetRolesExpr) {
-                    parsedStatement.setRoles(processRolesExpr(ctx));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -284,121 +179,92 @@ public abstract class SqlParserFacade {
 
             @Override
             public void enterQueryStmt(ClickHouseParser.QueryStmtContext ctx) {
-                if (isStmtWithResultSet(ctx)) {
-                    parsedStatement.setHasResultSet(true);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterUseStmt(ClickHouseParser.UseStmtContext ctx) {
-                if (ctx.databaseIdentifier() != null) {
-                    parsedStatement.setUseDatabase(SQLUtils.unquoteIdentifier(ctx.databaseIdentifier().getText()));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterSetRoleStmt(ClickHouseParser.SetRoleStmtContext ctx) {
-                if (processSetRolesExpr) {
-                    parsedStatement.setRoles(processRolesExpr(ctx));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterColumnExprPrecedence3(ClickHouseParser.ColumnExprPrecedence3Context ctx) {
-                super.enterColumnExprPrecedence3(ctx);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitErrorNode(ErrorNode node) {
-                parsedStatement.setHasErrors(true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterInsertParameterFuncExpr(ClickHouseParser.InsertParameterFuncExprContext ctx) {
-                parsedStatement.setUseFunction(true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterAssignmentValuesList(ClickHouseParser.AssignmentValuesListContext ctx) {
-                parsedStatement.setAssignValuesListStartPosition(ctx.getStart().getStartIndex());
-                parsedStatement.setAssignValuesListStopPosition(ctx.getStop().getStopIndex());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterTableExprIdentifier(ClickHouseParser.TableExprIdentifierContext ctx) {
-                if (ctx.tableIdentifier() != null) {
-                    extractAndSetDatabaseAndTable(ctx.tableIdentifier());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterInsertStmt(ClickHouseParser.InsertStmtContext ctx) {
-                ClickHouseParser.TableIdentifierContext tableId = ctx.tableIdentifier();
-                if (tableId != null) {
-                    extractAndSetDatabaseAndTable(tableId);
-                }
-
-                ClickHouseParser.ColumnsClauseContext columns = ctx.columnsClause();
-                if (columns != null) {
-                    List<ClickHouseParser.NestedIdentifierContext> names = columns.nestedIdentifier();
-                    String[] insertColumns = new String[names.size()];
-                    for (int i = 0; i < names.size(); i++) {
-                        insertColumns[i] = names.get(i).getText();
-                    }
-                    parsedStatement.setInsertColumns(insertColumns);
-                }
-
-                parsedStatement.setInsert(true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
              * Extracts database and table from parse tree using grammar structure.
              * Grammar: tableIdentifier = (databaseIdentifier DOT)? identifier
              * The grammar itself defines what's database vs table!
-             * 
+             *
              * Examples:
              *   table -> databaseIdentifier=null, identifier="table"
-             *   db.table -> databaseIdentifier="db", identifier="table"  
+             *   db.table -> databaseIdentifier="db", identifier="table"
              *   a.b.c -> databaseIdentifier="a.b", identifier="c"
              */
             private void extractAndSetDatabaseAndTable(ClickHouseParser.TableIdentifierContext tableId) {
                 if (tableId == null) {
                     return;
                 }
-                
                 // Table is always the standalone identifier (last part)
                 if (tableId.identifier() != null) {
                     parsedStatement.setTable(ClickHouseSqlUtils.unescape(tableId.identifier().getText()));
                 }
-                
                 // Database is the databaseIdentifier part (if present)
                 if (tableId.databaseIdentifier() != null) {
-                    String database = tableId.databaseIdentifier().identifier().stream()
-                        .map(id -> ClickHouseSqlUtils.unescape(id.getText()))
-                        .collect(Collectors.joining("."));
+                    String database = tableId.databaseIdentifier().identifier().stream().map(id -> ClickHouseSqlUtils.unescape(id.getText())).collect(Collectors.joining("."));
                     parsedStatement.setDatabase(database);
                 }
             }
 
             @Override
             public void enterDataClauseSelect(ClickHouseParser.DataClauseSelectContext ctx) {
-                parsedStatement.setInsertWithSelect(true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterDataClauseValues(ClickHouseParser.DataClauseValuesContext ctx) {
-                parsedStatement.setAssignValuesGroups(ctx.assignmentValues().size());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void exitInsertParameterFuncExpr(ClickHouseParser.InsertParameterFuncExprContext ctx) {
-                parsedStatement.setUseFunction(true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
 
     private static class ANTLR4AndParamsParser extends ANTLR4Parser {
-
 
         public ANTLR4AndParamsParser(boolean saveRoles) {
             super(saveRoles);
@@ -406,19 +272,7 @@ public abstract class SqlParserFacade {
 
         @Override
         public ParsedPreparedStatement parsePreparedStatement(String sql) {
-            ParsedPreparedStatement stmt = new ParsedPreparedStatement();
-            parseSQL(sql, new ParseStatementAndParamsListener(stmt, processUseRolesExpr));
-            if (stmt.isHasErrors()) {
-                stmt.setHasResultSet(true);
-            }
-            // Combine database and table like JavaCC does
-            String tableName = stmt.getTable();
-            if (stmt.getDatabase() != null && stmt.getTable() != null) {
-                tableName = String.format("%s.%s", stmt.getDatabase(), stmt.getTable());
-            }
-            stmt.setTable(tableName);
-            
-            return stmt;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static class ParseStatementAndParamsListener extends ParsedPreparedStatementListener {
@@ -429,32 +283,27 @@ public abstract class SqlParserFacade {
 
             @Override
             public void enterColumnExprParam(ClickHouseParser.ColumnExprParamContext ctx) {
-                parsedStatement.appendParameter(ctx.start.getStartIndex());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
 
             @Override
             public void enterCteUnboundColParam(ClickHouseParser.CteUnboundColParamContext ctx) {
-                parsedStatement.appendParameter(ctx.start.getStartIndex());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterInsertParameter(ClickHouseParser.InsertParameterContext ctx) {
-                parsedStatement.appendParameter(ctx.start.getStartIndex());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterFromClause(ClickHouseParser.FromClauseContext ctx) {
-                if (ctx.JDBC_PARAM_PLACEHOLDER() != null) {
-                    parsedStatement.appendParameter(ctx.JDBC_PARAM_PLACEHOLDER().getSymbol().getStartIndex());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void enterViewParam(ClickHouseParser.ViewParamContext ctx) {
-                if (ctx.JDBC_PARAM_PLACEHOLDER() != null) {
-                    parsedStatement.appendParameter(ctx.JDBC_PARAM_PLACEHOLDER().getSymbol().getStartIndex());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -467,8 +316,7 @@ public abstract class SqlParserFacade {
                 i = ClickHouseUtils.skipQuotedString(originalQuery, i, len, ch) - 1;
             } else if (ch == '?') {
                 int idx = ClickHouseUtils.skipContentsUntil(originalQuery, i + 2, len, '?', ':');
-                if (idx < len && originalQuery.charAt(idx - 1) == ':' && originalQuery.charAt(idx) != ':'
-                        && originalQuery.charAt(idx - 2) != ':') {
+                if (idx < len && originalQuery.charAt(idx - 1) == ':' && originalQuery.charAt(idx) != ':' && originalQuery.charAt(idx - 2) != ':') {
                     i = idx - 1;
                 } else {
                     stmt.appendParameter(i);
@@ -486,19 +334,17 @@ public abstract class SqlParserFacade {
         }
     }
 
-
     public enum SQLParser {
+
         /**
          * JavaCC used to determine sql type (SELECT, INSERT, etc.) and extract some information
          * Separate procedure parses sql for `?` parameter placeholders.
          */
         JAVACC,
-
         /**
          * ANTLR4 used to determine sql type (SELECT, INSERT, etc.) and extract some information and parameters
          */
         ANTLR4_PARAMS_PARSER,
-
         /**
          * ANTLR4 used to determine sql type (SELECT, INSERT, etc.), extract some information.
          * Separate procedure parses sql for `?` parameter placeholders.
@@ -507,21 +353,6 @@ public abstract class SqlParserFacade {
     }
 
     public static SqlParserFacade getParser(String name, JdbcConfiguration jdbcConfiguration) throws SQLException {
-        try {
-            boolean saveRoles = Boolean.parseBoolean(jdbcConfiguration.getDriverProperty(DriverProperties.REMEMBER_LAST_SET_ROLES.getKey(),
-                    DriverProperties.REMEMBER_LAST_SET_ROLES.getDefaultValue()));
-            SQLParser parserSelection = SQLParser.valueOf(name);
-            switch (parserSelection) {
-                case JAVACC:
-                    return new JavaCCParser(saveRoles);
-                case ANTLR4_PARAMS_PARSER:
-                    return new ANTLR4AndParamsParser(saveRoles);
-                case ANTLR4:
-                    return new ANTLR4Parser(saveRoles);
-            }
-            throw new SQLException("Unsupported parser: " + parserSelection);
-        } catch (IllegalArgumentException e) {
-            throw new SQLException("Unknown parser: " + name);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

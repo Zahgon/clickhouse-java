@@ -1,12 +1,12 @@
 package com.clickhouse.client.api.internal;
 
 import com.clickhouse.client.api.metrics.Metric;
-
 import java.util.concurrent.TimeUnit;
 
 public class StopWatch implements Metric {
 
     long elapsedNanoTime = 0;
+
     long startNanoTime;
 
     public StopWatch() {
@@ -18,35 +18,28 @@ public class StopWatch implements Metric {
     }
 
     public void start() {
-        startNanoTime = System.nanoTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void stop() {
-        elapsedNanoTime = System.nanoTime() - startNanoTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the elapsed time in milliseconds.
-     * @return
-     */
     public long getElapsedTime() {
-        return TimeUnit.NANOSECONDS.toMillis(elapsedNanoTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getElapsedNanos() {
-        return elapsedNanoTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "{" +
-                "\"elapsedNanoTime\"=" + elapsedNanoTime +
-                ", \"elapsedTime\"=" + getElapsedTime() +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong() {
-        return getElapsedTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

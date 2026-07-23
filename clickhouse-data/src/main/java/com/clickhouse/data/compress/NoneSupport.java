@@ -3,7 +3,6 @@ package com.clickhouse.data.compress;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-
 import com.clickhouse.data.ClickHouseCompression;
 import com.clickhouse.data.ClickHouseCompressionAlgorithm;
 import com.clickhouse.data.ClickHouseInputStream;
@@ -16,30 +15,27 @@ import com.clickhouse.data.stream.WrappedOutputStream;
 
 @Deprecated
 public final class NoneSupport {
+
     public static class DefaultImpl implements ClickHouseCompressionAlgorithm {
+
         @Override
-        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return output != EmptyOutputStream.INSTANCE && output instanceof ClickHouseOutputStream
-                    ? (ClickHouseOutputStream) output
-                    : new WrappedOutputStream(stream, output, bufferSize, postCloseAction);
+        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return input != EmptyInputStream.INSTANCE && input instanceof ClickHouseInputStream
-                    ? (ClickHouseInputStream) input
-                    : new WrappedInputStream(stream, input, bufferSize, postCloseAction);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class Factory {
+
         private static final ClickHouseCompressionAlgorithm instance = new DefaultImpl();
 
         private Factory() {
@@ -47,7 +43,7 @@ public final class NoneSupport {
     }
 
     public static ClickHouseCompressionAlgorithm getInstance() {
-        return Factory.instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NoneSupport() {

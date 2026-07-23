@@ -1,15 +1,17 @@
 package com.clickhouse.r2dbc.spring.webflux.sample.model;
 
-
 import com.fasterxml.jackson.annotation.JsonFormat;
-
 import java.time.LocalDate;
 
 public class ClickStats {
+
     private String domain;
+
     private String path;
+
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate cdate;
+
     private long count;
 
     public ClickStats(String domain, String path, LocalDate date, long count) {
@@ -20,34 +22,34 @@ public class ClickStats {
     }
 
     public String getDomain() {
-        return domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDomain(String domain) {
-        this.domain = domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPath(String path) {
-        this.path = path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCount(long count) {
-        this.count = count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LocalDate getCdate() {
-        return cdate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCdate(LocalDate cdate) {
-        this.cdate = cdate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,6 @@
 package com.clickhouse.client.api.internal;
 
 import com.clickhouse.client.api.metrics.ClientMetrics;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -10,36 +9,31 @@ public class ClientStatisticsHolder {
     private final Map<String, StopWatch> stopWatches = new HashMap<>();
 
     public void start(ClientMetrics metric) {
-        start(metric.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void start(String spanName) {
-        stopWatches.computeIfAbsent(spanName, k -> new StopWatch()).start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StopWatch stop(ClientMetrics metric) {
-        return stop(metric.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StopWatch stop(String spanName) {
-        StopWatch timer = stopWatches.computeIfAbsent(spanName, k -> new StopWatch());
-        timer.stop();
-        return timer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getElapsedTime(String spanName) {
-        StopWatch sw = stopWatches.get(spanName);
-        return sw == null ? -1 : sw.getElapsedTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, StopWatch> getStopWatches() {
-        return stopWatches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ClientStatistics{" +
-                "\"spans\"=" + stopWatches +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

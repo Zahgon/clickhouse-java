@@ -11,7 +11,6 @@ import com.clickhouse.data.ClickHouseUtils;
 import io.r2dbc.spi.ConnectionFactory;
 import io.r2dbc.spi.ConnectionFactoryOptions;
 import io.r2dbc.spi.Option;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,7 +20,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.ServiceLoader;
 import java.util.Set;
-
 import static io.r2dbc.spi.ConnectionFactoryOptions.DATABASE;
 import static io.r2dbc.spi.ConnectionFactoryOptions.DRIVER;
 import static io.r2dbc.spi.ConnectionFactoryOptions.HOST;
@@ -51,8 +49,7 @@ public class ClickHouseConnectionFactoryProvider implements io.r2dbc.spi.Connect
             allOptions.add(Option.valueOf(option.getKey()));
         }
         try {
-            for (ClickHouseClient client : ServiceLoader.load(ClickHouseClient.class,
-                    ClickHouseConnectionFactoryProvider.class.getClassLoader())) {
+            for (ClickHouseClient client : ServiceLoader.load(ClickHouseClient.class, ClickHouseConnectionFactoryProvider.class.getClassLoader())) {
                 for (ClickHouseOption option : client.getOptionClass().getEnumConstants()) {
                     allOptions.add(Option.valueOf(option.getKey()));
                 }
@@ -79,42 +76,16 @@ public class ClickHouseConnectionFactoryProvider implements io.r2dbc.spi.Connect
 
     @Override
     public ConnectionFactory create(ConnectionFactoryOptions cfOpt) {
-        String hosts = getHosts(cfOpt);
-        String database = getOptionValueAsString(cfOpt, DATABASE, "");
-        String protocol = getOptionValueAsString(cfOpt, PROTOCOL, ClickHouseProtocol.HTTP.name())
-                .toLowerCase(Locale.ROOT);
-        if (Boolean.parseBoolean(getOptionValueAsString(cfOpt, SSL, "false"))) {
-            protocol += "s";
-        }
-
-        StringBuilder urlBuilder = new StringBuilder();
-        urlBuilder.append(protocol).append("://").append(hosts).append('/');
-        if (!database.isEmpty()) {
-            urlBuilder.append(database);
-        }
-        String user = getOptionValueAsString(cfOpt, USER, "");
-        String password = getOptionValueAsString(cfOpt, PASSWORD, "");
-        urlBuilder.append("?user=").append(ClickHouseUtils.encode(user)).append("&password=")
-                .append(ClickHouseUtils.encode(password));
-        for (Option<?> option : connQueryParams) {
-            Object value = cfOpt.getValue(option);
-            if (value != null) {
-                urlBuilder.append('&').append(option.name()).append('=')
-                        .append(ClickHouseUtils.encode(cfOpt.getValue(option).toString()));
-            }
-        }
-        ClickHouseNodes nodes = ClickHouseNodes.of(urlBuilder.toString());
-        return new ClickHouseConnectionFactory(nodes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supports(ConnectionFactoryOptions connectionFactoryOptions) {
-        String driverIdentifier = Objects.toString(connectionFactoryOptions.getValue(DRIVER));
-        return "ch".equalsIgnoreCase(driverIdentifier) || CLICKHOUSE_DRIVER.equalsIgnoreCase(driverIdentifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriver() {
-        return CLICKHOUSE_DRIVER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

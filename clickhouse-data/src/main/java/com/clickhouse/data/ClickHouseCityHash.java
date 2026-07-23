@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /*
  * Copyright (C) 2012 tamtam180
  *
@@ -35,9 +34,7 @@ package com.clickhouse.data;
  * @author tamtam180 - kirscheless at gmail.com
  * @see http://google-opensource.blogspot.jp/2011/04/introducing-cityhash.html
  * @see http://code.google.com/p/cityhash/
- *
  */
-
 /**
  * NOTE: The code is modified to be compatible with CityHash128 used in
  * ClickHouse
@@ -46,19 +43,19 @@ package com.clickhouse.data;
 public class ClickHouseCityHash {
 
     private static final long k0 = 0xc3a5c85c97cb3127L;
+
     private static final long k1 = 0xb492b66fbe98f273L;
+
     private static final long k2 = 0x9ae16a3b2f90404fL;
+
     private static final long k3 = 0xc949d7c7509e6557L;
 
     private static long toLongLE(byte[] b, int i) {
-        return 0xffffffffffffffffL & (((long) b[i + 7] << 56) + ((long) (b[i + 6] & 255) << 48)
-                + ((long) (b[i + 5] & 255) << 40) + ((long) (b[i + 4] & 255) << 32) + ((long) (b[i + 3] & 255) << 24)
-                + ((b[i + 2] & 255) << 16) + ((b[i + 1] & 255) << 8) + ((b[i + 0] & 255)));
+        return 0xffffffffffffffffL & (((long) b[i + 7] << 56) + ((long) (b[i + 6] & 255) << 48) + ((long) (b[i + 5] & 255) << 40) + ((long) (b[i + 4] & 255) << 32) + ((long) (b[i + 3] & 255) << 24) + ((b[i + 2] & 255) << 16) + ((b[i + 1] & 255) << 8) + ((b[i + 0] & 255)));
     }
 
     private static long toIntLE(byte[] b, int i) {
-        return 0xffffffffL & (((b[i + 3] & 255) << 24) + ((b[i + 2] & 255) << 16) + ((b[i + 1] & 255) << 8)
-                + ((b[i + 0] & 255)));
+        return 0xffffffffL & (((b[i + 3] & 255) << 24) + ((b[i + 2] & 255) << 16) + ((b[i + 1] & 255) << 8) + ((b[i + 0] & 255)));
     }
 
     private static long fetch64(byte[] s, int pos) {
@@ -122,7 +119,6 @@ public class ClickHouseCityHash {
     }
 
     private static long[] weakHashLen32WithSeeds(long w, long x, long y, long z, long a, long b) {
-
         a += w;
         b = rotate(b + a + z, 21);
         long c = a;
@@ -133,28 +129,23 @@ public class ClickHouseCityHash {
     }
 
     private static long[] weakHashLen32WithSeeds(byte[] s, int pos, long a, long b) {
-        return weakHashLen32WithSeeds(fetch64(s, pos + 0), fetch64(s, pos + 8), fetch64(s, pos + 16),
-                fetch64(s, pos + 24), a, b);
+        return weakHashLen32WithSeeds(fetch64(s, pos + 0), fetch64(s, pos + 8), fetch64(s, pos + 16), fetch64(s, pos + 24), a, b);
     }
 
     private static long[] cityMurmur(byte[] s, int pos, int len, long seed0, long seed1) {
-
         long a = seed0;
         long b = seed1;
         long c = 0;
         long d = 0;
-
         int l = len - 16;
         if (l <= 0) {
             a = shiftMix(a * k1) * k1;
             c = b * k1 + hashLen0to16(s, pos, len);
             d = shiftMix(a + (len >= 8 ? fetch64(s, pos + 0) : c));
         } else {
-
             c = hashLen16(fetch64(s, pos + len - 8) + k1, a);
             d = hashLen16(b + len, c + fetch64(s, pos + len - 16));
             a += d;
-
             do {
                 a ^= shiftMix(fetch64(s, pos + 0) * k1) * k1;
                 a *= k1;
@@ -166,10 +157,8 @@ public class ClickHouseCityHash {
                 l -= 16;
             } while (l > 0);
         }
-
         a = hashLen16(a, c);
         b = hashLen16(d, b);
-
         return new long[] { a ^ b, hashLen16(b, a) };
     }
 
@@ -177,7 +166,6 @@ public class ClickHouseCityHash {
         if (len < 128) {
             return cityMurmur(s, pos, len, seed0, seed1);
         }
-
         long[] v = new long[2], w = new long[2];
         long x = seed0;
         long y = seed1;
@@ -186,19 +174,15 @@ public class ClickHouseCityHash {
         v[1] = rotate(v[0], 42) * k1 + fetch64(s, pos + 8);
         w[0] = rotate(y + z, 35) * k1 + x;
         w[1] = rotate(x + fetch64(s, pos + 88), 53) * k1;
-
         // This is the same inner loop as CityHash64(), manually unrolled.
         do {
             x = rotate(x + y + v[0] + fetch64(s, pos + 16), 37) * k1;
             y = rotate(y + v[1] + fetch64(s, pos + 48), 42) * k1;
-
             x ^= w[1];
             y ^= v[0];
-
             z = rotate(z ^ w[0], 33);
             v = weakHashLen32WithSeeds(s, pos, v[1] * k1, x + w[0]);
             w = weakHashLen32WithSeeds(s, pos + 32, z + w[1], y);
-
             {
                 long swap = z;
                 z = x;
@@ -220,12 +204,10 @@ public class ClickHouseCityHash {
             pos += 64;
             len -= 128;
         } while (len >= 128);
-
         y += rotate(w[0], 37) * k0 + z;
         x += rotate(v[0] + z, 49) * k0;
-
         // If 0 < len < 128, hash up to 4 chunks of 32 bytes each from the end of s.
-        for (int tail_done = 0; tail_done < len;) {
+        for (int tail_done = 0; tail_done < len; ) {
             tail_done += 32;
             y = rotate(y - x, 42) * k0 + v[1];
             w[0] += fetch64(s, pos + len - tail_done + 16);
@@ -233,24 +215,15 @@ public class ClickHouseCityHash {
             w[0] += v[0];
             v = weakHashLen32WithSeeds(s, pos + len - tail_done, v[0], v[1]);
         }
-
         // At this point our 48 bytes of state should contain more than
         // enough information for a strong 128-bit hash. We use two
         // different 48-byte-to-8-byte hashes to get a 16-byte final result.
-
         x = hashLen16(x, v[0]);
         y = hashLen16(y, w[0]);
-
         return new long[] { hashLen16(x + v[1], w[1]) + y, hashLen16(x + w[1], y + v[1]) };
     }
 
     public static long[] cityHash128(byte[] s, int pos, int len) {
-        if (len >= 16) {
-            return cityHash128WithSeed(s, pos + 16, len - 16, fetch64(s, pos) ^ k3, fetch64(s, pos + 8));
-        } else if (len >= 8) {
-            return cityHash128WithSeed(new byte[0], 0, 0, fetch64(s, pos) ^ (len * k0), fetch64(s, pos + len - 8) ^ k1);
-        } else {
-            return cityHash128WithSeed(s, pos, len, k0, k1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

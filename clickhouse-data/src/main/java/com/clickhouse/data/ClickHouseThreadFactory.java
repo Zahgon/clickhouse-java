@@ -3,22 +3,25 @@ package com.clickhouse.data;
 import java.lang.Thread.UncaughtExceptionHandler;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import com.clickhouse.logging.Logger;
 import com.clickhouse.logging.LoggerFactory;
 
 @Deprecated
 public class ClickHouseThreadFactory implements ThreadFactory {
+
     private static final Logger log = LoggerFactory.getLogger(ClickHouseThreadFactory.class);
 
-    private static final UncaughtExceptionHandler hanlder = (t, e) -> log.warn("Uncaught exception from thread: " + t,
-            e);
+    private static final UncaughtExceptionHandler hanlder = (t, e) -> log.warn("Uncaught exception from thread: " + t, e);
 
     private final boolean daemon;
+
     private final int priority;
 
-    private final ThreadGroup group; // NOSONAR
+    // NOSONAR
+    private final ThreadGroup group;
+
     private final String namePrefix;
+
     private final AtomicInteger threadNumber;
 
     public ClickHouseThreadFactory(Object owner) {
@@ -30,30 +33,18 @@ public class ClickHouseThreadFactory implements ThreadFactory {
         if (owner instanceof String) {
             prefix = ((String) owner).trim();
         } else if (owner != null) {
-            prefix = new StringBuilder().append(owner.getClass().getSimpleName()).append('@').append(owner.hashCode())
-                    .toString();
+            prefix = new StringBuilder().append(owner.getClass().getSimpleName()).append('@').append(owner.hashCode()).toString();
         }
         this.daemon = daemon;
         this.priority = ClickHouseChecker.between(priority, "Priority", Thread.MIN_PRIORITY, Thread.MAX_PRIORITY);
-
         SecurityManager s = System.getSecurityManager();
         group = s != null ? s.getThreadGroup() : Thread.currentThread().getThreadGroup();
-        namePrefix = !ClickHouseChecker.isNullOrBlank(prefix) ? prefix
-                : new StringBuilder().append(getClass().getSimpleName()).append('@').append(hashCode())
-                        .append('-').toString();
+        namePrefix = !ClickHouseChecker.isNullOrBlank(prefix) ? prefix : new StringBuilder().append(getClass().getSimpleName()).append('@').append(hashCode()).append('-').toString();
         threadNumber = new AtomicInteger(1);
     }
 
     @Override
     public Thread newThread(Runnable r) {
-        Thread t = new Thread(group, r, namePrefix + threadNumber.getAndIncrement(), 0);
-        if (daemon != t.isDaemon()) {
-            t.setDaemon(daemon);
-        }
-        if (priority != t.getPriority()) {
-            t.setPriority(priority);
-        }
-        t.setUncaughtExceptionHandler(hanlder);
-        return t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

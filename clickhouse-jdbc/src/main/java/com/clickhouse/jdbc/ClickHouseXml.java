@@ -6,7 +6,6 @@ import java.io.Reader;
 import java.io.Writer;
 import java.sql.SQLException;
 import java.sql.SQLXML;
-
 import javax.xml.transform.Result;
 import javax.xml.transform.Source;
 
@@ -15,56 +14,46 @@ public class ClickHouseXml implements SQLXML {
 
     @Override
     public void free() throws SQLException {
-        // TODO Auto-generated method stub
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getBinaryStream() throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OutputStream setBinaryStream() throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader getCharacterStream() throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Writer setCharacterStream() throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getString() throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setString(String value) throws SQLException {
-        // TODO Auto-generated method stub
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Source> T getSource(Class<T> sourceClass) throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Result> T setResult(Class<T> resultClass) throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

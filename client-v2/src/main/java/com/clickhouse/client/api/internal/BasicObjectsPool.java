@@ -2,7 +2,6 @@ package com.clickhouse.client.api.internal;
 
 import java.util.Deque;
 
-
 /**
  * Objects pool.
  * Can be used to reuse object to reduce GC pressure.
@@ -35,12 +34,11 @@ public abstract class BasicObjectsPool<T> {
     }
 
     public T lease() {
-        T obj = objects.poll();
-        return obj != null ? obj : create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void release(T obj) {
-        objects.addFirst(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract T create();

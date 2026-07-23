@@ -6,7 +6,6 @@ import org.apache.commons.compress.compressors.lz4.FramedLZ4CompressorOutputStre
 import org.apache.hc.core5.function.Supplier;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpEntity;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -29,8 +28,7 @@ class LZ4Entity implements HttpEntity {
 
     private LZ4Factory lz4Factory = null;
 
-    LZ4Entity(HttpEntity httpEntity, boolean useHttpCompression, boolean serverCompression, boolean clientCompression,
-              int bufferSize, boolean isResponse, LZ4Factory lz4Factory) {
+    LZ4Entity(HttpEntity httpEntity, boolean useHttpCompression, boolean serverCompression, boolean clientCompression, int bufferSize, boolean isResponse, LZ4Factory lz4Factory) {
         this.httpEntity = httpEntity;
         this.useHttpCompression = useHttpCompression;
         this.bufferSize = bufferSize;
@@ -42,96 +40,56 @@ class LZ4Entity implements HttpEntity {
 
     @Override
     public boolean isRepeatable() {
-        return httpEntity.isRepeatable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getContent() throws IOException, UnsupportedOperationException {
-        if (!isResponse && serverCompression) {
-            throw new UnsupportedOperationException("Unsupported: getting compressed content of request");
-        } else if (serverCompression) {
-            if (useHttpCompression) {
-                InputStream content = httpEntity.getContent();
-                try {
-                    return new FramedLZ4CompressorInputStream(content);
-                } catch (IOException e) {
-                    // This is the easiest way to handle empty content because
-                    // - streams at this point wrapped with something else and we can't check content length
-                    // - exception is thrown with no details
-                    // So we just return original content and if there is a real data in it we will get error later
-                    return content;
-                }
-            } else  {
-                return new ClickHouseLZ4InputStream(httpEntity.getContent(), lz4Factory.fastDecompressor(),
-                        bufferSize);
-            }
-        } else {
-            return httpEntity.getContent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(OutputStream outStream) throws IOException {
-        if (isResponse && serverCompression) {
-            // called by us to get compressed response
-            throw new UnsupportedOperationException("Unsupported: writing compressed response to elsewhere");
-        } else if (clientCompression) {
-            // called by client to send data
-            OutputStream compressingStream;
-            if (useHttpCompression) {
-                compressingStream = new FramedLZ4CompressorOutputStream(outStream);
-            } else {
-                compressingStream = new ClickHouseLZ4OutputStream(outStream, lz4Factory.fastCompressor(), bufferSize);
-            }
-
-            try {
-                httpEntity.writeTo(compressingStream);
-            } finally {
-                compressingStream.close();
-            }
-        } else {
-            httpEntity.writeTo(outStream);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStreaming() {
-        return httpEntity.isStreaming();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Supplier<List<? extends Header>> getTrailers() {
-        return httpEntity.getTrailers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        httpEntity.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getContentLength() {
-        // compressed request length is unknown event if it is a byte[]
-        return isResponse ? httpEntity.getContentLength() : -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentType() {
-        return httpEntity.getContentType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentEncoding() {
-        return httpEntity.getContentEncoding();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isChunked() {
-        return httpEntity.isChunked();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> getTrailerNames() {
-        return httpEntity.getTrailerNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,8 @@
 package com.clickhouse.client.api;
 
 public class ClickHouseException extends RuntimeException {
-    protected boolean isRetryable  = false;
+
+    protected boolean isRetryable = false;
 
     protected String queryId;
 
@@ -21,13 +22,16 @@ public class ClickHouseException extends RuntimeException {
     public ClickHouseException(Throwable cause) {
         super(cause);
     }
-    public boolean isRetryable() { return isRetryable; }
+
+    public boolean isRetryable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     public void setQueryId(String queryId) {
-        this.queryId = queryId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getQueryId() {
-        return queryId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

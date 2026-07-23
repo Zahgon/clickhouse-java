@@ -19,6 +19,7 @@ import com.clickhouse.data.ClickHouseValues;
  */
 @Deprecated
 public class ClickHouseIpv6Value extends ClickHouseObjectValue<Inet6Address> {
+
     public static final Inet6Address DEFAULT;
 
     static {
@@ -30,47 +31,20 @@ public class ClickHouseIpv6Value extends ClickHouseObjectValue<Inet6Address> {
         }
     }
 
-    /**
-     * Create a new instance representing null value.
-     *
-     * @return new instance representing null value
-     */
     public static ClickHouseIpv6Value ofNull() {
-        return ofNull(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update given value to null or create a new instance if {@code ref} is null.
-     * 
-     * @param ref object to update, could be null
-     * @return same object as {@code ref} or a new instance if it's null
-     */
     public static ClickHouseIpv6Value ofNull(ClickHouseValue ref) {
-        return ref instanceof ClickHouseIpv6Value ? (ClickHouseIpv6Value) ((ClickHouseIpv6Value) ref).set(null)
-                : new ClickHouseIpv6Value(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wrap the given value.
-     *
-     * @param value value
-     * @return object representing the value
-     */
     public static ClickHouseIpv6Value of(Inet6Address value) {
-        return of(null, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update value of the given object or create a new instance if {@code ref} is
-     * null.
-     *
-     * @param ref   object to update, could be null
-     * @param value value
-     * @return same object as {@code ref} or a new instance if it's null
-     */
     public static ClickHouseIpv6Value of(ClickHouseValue ref, Inet6Address value) {
-        return ref instanceof ClickHouseIpv6Value ? (ClickHouseIpv6Value) ((ClickHouseIpv6Value) ref).set(value)
-                : new ClickHouseIpv6Value(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ClickHouseIpv6Value(Inet6Address value) {
@@ -79,228 +53,166 @@ public class ClickHouseIpv6Value extends ClickHouseObjectValue<Inet6Address> {
 
     @Override
     public ClickHouseIpv6Value copy(boolean deep) {
-        return new ClickHouseIpv6Value(getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte asByte() {
-        BigInteger bigInt = asBigInteger();
-        return bigInt == null ? (byte) 0 : bigInt.byteValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short asShort() {
-        BigInteger bigInt = asBigInteger();
-        return bigInt == null ? (short) 0 : bigInt.shortValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int asInteger() {
-        BigInteger bigInt = asBigInteger();
-        return bigInt == null ? 0 : bigInt.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long asLong() {
-        BigInteger bigInt = asBigInteger();
-        return bigInt == null ? 0L : bigInt.longValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger asBigInteger() {
-        return isNullOrEmpty() ? null : new BigInteger(1, getValue().getAddress());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float asFloat() {
-        BigInteger bigInt = asBigInteger();
-        return bigInt == null ? 0F : bigInt.floatValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double asDouble() {
-        BigInteger bigInt = asBigInteger();
-        return bigInt == null ? 0D : bigInt.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal asBigDecimal(int scale) {
-        BigInteger bigInt = asBigInteger();
-        return bigInt == null ? null : new BigDecimal(bigInt, scale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet4Address asInet4Address() {
-        return ClickHouseValues.convertToIpv4(getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet6Address asInet6Address() {
-        return getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object asObject() {
-        return getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        if (isNullOrEmpty()) {
-            return null;
-        }
-
-        return String.valueOf(getValue().getHostAddress());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value resetToDefault() {
-        set(DEFAULT);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toSqlExpression() {
-        if (isNullOrEmpty()) {
-            return ClickHouseValues.NULL_EXPR;
-        }
-        return new StringBuilder().append('\'').append(getValue().getHostAddress()).append('\'').toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(byte value) {
-        return update(BigInteger.valueOf(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(short value) {
-        return update(BigInteger.valueOf(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(int value) {
-        return update(BigInteger.valueOf(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(long value) {
-        return update(BigInteger.valueOf(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(float value) {
-        return update(BigDecimal.valueOf(value).toBigInteger());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(double value) {
-        return update(BigDecimal.valueOf(value).toBigInteger());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(BigInteger value) {
-        set(ClickHouseValues.convertToIpv6(value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(BigDecimal value) {
-        if (value == null) {
-            resetToNullOrEmpty();
-        } else {
-            update(value.toBigIntegerExact());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(Enum<?> value) {
-        if (value == null) {
-            resetToNullOrEmpty();
-        } else {
-            update(BigInteger.valueOf(value.ordinal()));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(Inet4Address value) {
-        set(ClickHouseValues.convertToIpv6(value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(Inet6Address value) {
-        set(value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(LocalDate value) {
-        if (value == null) {
-            resetToNullOrEmpty();
-        } else {
-            update(BigInteger.valueOf(value.toEpochDay()));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(LocalTime value) {
-        if (value == null) {
-            resetToNullOrEmpty();
-        } else {
-            update(BigInteger.valueOf(value.toSecondOfDay()));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(LocalDateTime value) {
-        if (value == null) {
-            resetToNullOrEmpty();
-        } else {
-            update(BigInteger.valueOf(value.toEpochSecond(ZoneOffset.UTC)));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(String value) {
-        set(ClickHouseValues.convertToIpv6(value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(UUID value) {
-        BigInteger v = ClickHouseValues.convertToBigInteger(value);
-        if (v == null) {
-            resetToNullOrEmpty();
-        } else {
-            update(v);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(ClickHouseValue value) {
-        if (value == null || value.isNullOrEmpty()) {
-            resetToNullOrEmpty();
-        } else {
-            set(value.asInet6Address());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIpv6Value update(Object value) {
-        if (value instanceof Inet6Address) {
-            set((Inet6Address) value);
-        } else if (value instanceof Inet4Address) {
-            set(ClickHouseValues.convertToIpv6((Inet4Address) value));
-        } else {
-            super.update(value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

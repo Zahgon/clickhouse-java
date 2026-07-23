@@ -7,7 +7,8 @@ import java.util.function.Supplier;
 public abstract class CachingObjectsSupplier<T> implements Supplier<T> {
 
     private Iterator<T> iterator;
-    private Deque<T> cache;;
+
+    private Deque<T> cache;
 
     /**
      * Constructs caching object supplier that uses Deque as cache. Deque may be a thread safe implementation.
@@ -22,22 +23,11 @@ public abstract class CachingObjectsSupplier<T> implements Supplier<T> {
 
     @Override
     public T get() {
-        T obj;
-        if (iterator.hasNext()) {
-            obj = iterator.next();
-        } else {
-            obj = create();
-            cache.addFirst(obj);
-        }
-
-        return obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resets internal iterator to begin with the first object in the cache.
-     */
     public void reset() {
-        iterator = cache.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract T create();

@@ -6,7 +6,6 @@ import com.clickhouse.jdbc.JdbcV2Wrapper;
 import com.clickhouse.jdbc.internal.ExceptionUtils;
 import com.clickhouse.jdbc.internal.JdbcUtils;
 import com.google.common.collect.ImmutableList;
-
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +22,7 @@ public class ResultSetMetaDataImpl implements java.sql.ResultSetMetaData, JdbcV2
 
     private final Map<ClickHouseDataType, Class<?>> typeClassMap;
 
-    public ResultSetMetaDataImpl(List<ClickHouseColumn> columns, String schema, String catalog, String tableName,
-                                 Map<ClickHouseDataType, Class<?>> typeClassMap) {
+    public ResultSetMetaDataImpl(List<ClickHouseColumn> columns, String schema, String catalog, String tableName, Map<ClickHouseDataType, Class<?>> typeClassMap) {
         this.columns = ImmutableList.copyOf(columns);
         this.schema = schema;
         this.catalog = catalog;
@@ -48,124 +46,106 @@ public class ResultSetMetaDataImpl implements java.sql.ResultSetMetaData, JdbcV2
 
     @Override
     public int getColumnCount() throws SQLException {
-        return columns.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAutoIncrement(int column) throws SQLException {
-        checkColumnIndex(column);
-        return false; // no auto-incremental types
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCaseSensitive(int column) throws SQLException {
-        // TODO: should be in sync with DatabaseMetadata
-        return getColumn(column).getDataType().isCaseSensitive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSearchable(int column) throws SQLException {
-        checkColumnIndex(column);
-        return true; // all columns are considered as searchable
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCurrency(int column) throws SQLException {
-        checkColumnIndex(column);
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int isNullable(int column) throws SQLException {
-        return getColumn(column).isNullable() ? columnNullable : columnNoNulls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSigned(int column) throws SQLException {
-        return getColumn(column).getDataType().isSigned();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getColumnDisplaySize(int column) throws SQLException {
-        checkColumnIndex(column);
-        return 80;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getColumnLabel(int column) throws SQLException {
-        return getColumn(column).getColumnName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getColumnName(int column) throws SQLException {
-        return getColumn(column).getColumnName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSchemaName(int column) throws SQLException {
-        return schema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPrecision(int column) throws SQLException {
-        return getColumn(column).getPrecision();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getScale(int column) throws SQLException {
-        return getColumn(column).getScale();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTableName(int column) throws SQLException {
-        checkColumnIndex(column);
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCatalogName(int column) throws SQLException {
-        checkColumnIndex(column);
-        return catalog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getColumnType(int column) throws SQLException {
-        return JdbcUtils.convertToSqlType(getColumn(column).getDataType()).getVendorTypeNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getColumnTypeName(int column) throws SQLException {
-        return getColumn(column).getOriginalTypeName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly(int column) throws SQLException {
-        checkColumnIndex(column);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWritable(int column) throws SQLException {
-        checkColumnIndex(column);
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDefinitelyWritable(int column) throws SQLException {
-        checkColumnIndex(column);
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getColumnClassName(int column) throws SQLException {
-        try {
-            Class<?> columnClassType = typeClassMap.get(getColumn(column).getDataType());
-            if (columnClassType == null) {
-                columnClassType = Object.class;
-            }
-            return columnClassType.getName();
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

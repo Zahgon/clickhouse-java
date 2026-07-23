@@ -10,7 +10,6 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -29,21 +28,25 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class JdbcConfiguration {
+
     public static final Logger LOG = LoggerFactory.getLogger(JdbcConfiguration.class);
 
     private static final String PREFIX_CLICKHOUSE = "jdbc:clickhouse:";
+
     private static final String PREFIX_CLICKHOUSE_SHORT = "jdbc:ch:";
+
     static final String USE_SSL_PROP = "ssl";
 
     private static final String PARSE_URL_CONN_URL_PROP = "connection_url";
-    private static final Pattern PATTERN_HTTP_TOKEN = Pattern.compile(
-        "[A-Za-z0-9!#$%&'*+\\.\\^_`\\|~-]+");
+
+    private static final Pattern PATTERN_HTTP_TOKEN = Pattern.compile("[A-Za-z0-9!#$%&'*+\\.\\^_`\\|~-]+");
 
     private final boolean disableFrameworkDetection;
 
     final Map<String, String> clientProperties;
+
     public Map<String, String> getClientProperties() {
-        return ImmutableMap.copyOf(clientProperties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Map<String, String> driverProperties;
@@ -51,22 +54,22 @@ public class JdbcConfiguration {
     private final String connectionUrl;
 
     public boolean isDisableFrameworkDetection() {
-        return disableFrameworkDetection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isIgnoreUnsupportedRequests;
 
     public boolean isIgnoreUnsupportedRequests() {
-        return isIgnoreUnsupportedRequests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final Set<String> DRIVER_PROP_KEYS;
+
     static {
         ImmutableSet.Builder<String> driverPropertiesMapBuilder = ImmutableSet.builder();
         for (DriverProperties prop : DriverProperties.values()) {
             driverPropertiesMapBuilder.add(prop.getKey());
         }
-
         DRIVER_PROP_KEYS = driverPropertiesMapBuilder.build();
     }
 
@@ -83,14 +86,12 @@ public class JdbcConfiguration {
         this.disableFrameworkDetection = Boolean.parseBoolean(props.getProperty("disable_frameworks_detection", "false"));
         this.clientProperties = new HashMap<>();
         this.driverProperties = new HashMap<>();
-
         // queryID generator should not be set in client because query ID is used in StatementImpl to know the last one
-        this.queryIdGenerator = (Supplier<String>) props.remove(DriverProperties.QUERY_ID_GENERATOR.getKey());;
-
+        this.queryIdGenerator = (Supplier<String>) props.remove(DriverProperties.QUERY_ID_GENERATOR.getKey());
+        ;
         Map<String, String> urlProperties = parseUrl(url);
         String tmpConnectionUrl = urlProperties.remove(PARSE_URL_CONN_URL_PROP);
         initProperties(urlProperties, props);
-
         // after initializing all properties - set final connection URL
         boolean useSSLInfo = Boolean.parseBoolean(props.getProperty(DriverProperties.SECURE_CONNECTION.getKey(), "false"));
         boolean useSSLUrlProperties = Boolean.parseBoolean(urlProperties.getOrDefault(DriverProperties.SECURE_CONNECTION.getKey(), "false"));
@@ -99,44 +100,16 @@ public class JdbcConfiguration {
         if (bearerToken != null) {
             clientProperties.put(ClientConfigProperties.BEARERTOKEN_AUTH.getKey(), bearerToken);
         }
-
         this.connectionUrl = createConnectionURL(tmpConnectionUrl, useSSL);
         this.isIgnoreUnsupportedRequests = Boolean.parseBoolean(getDriverProperty(DriverProperties.IGNORE_UNSUPPORTED_VALUES.getKey(), "false"));
     }
 
-    /**
-     * This method (only) checks if this driver is probably responsible for the
-     * connection as given in {@code url}, no further sanity checks are
-     * performed.
-     *
-     * @param url
-     *            the JDBC connection URL
-     * @return {@link true} if ClickHouse JDBC driver is responsible for
-     *         connection, {@code false} else
-     * @throws SQLException
-     *             if there is a technical error parsing the {@code url}
-     */
     public static boolean acceptsURL(String url) throws SQLException {
-        if (url == null) {
-            throw new SQLException("URL is null");
-        }
-        if (!url.startsWith(PREFIX_CLICKHOUSE)
-            && !url.startsWith(PREFIX_CLICKHOUSE_SHORT))
-        {
-            return false;
-        }
-        try {
-            URI uri = new URI(url);
-            // make sure uri is used
-            return "jdbc".equals(uri.getScheme());
-        } catch (URISyntaxException urise) {
-            throw new SQLException(
-                "Not a valid URL '" + url + "'. ", urise);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConnectionUrl() {
-        return connectionUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,16 +122,12 @@ public class JdbcConfiguration {
      * @return URL without JDBC prefix
      */
     private static String createConnectionURL(String url, boolean ssl) throws SQLException {
-        String adjustedURL = ssl && url.startsWith("http://")
-            ? "https://" + url.substring(7)
-            : url;
+        String adjustedURL = ssl && url.startsWith("http://") ? "https://" + url.substring(7) : url;
         try {
             URI tmp = URI.create(adjustedURL);
             String asciiString = tmp.toASCIIString();
             if (tmp.getPort() < 0) {
-                String port = ssl || adjustedURL.startsWith("https")
-                    ? ":" + ClickHouseHttpProto.DEFAULT_HTTPS_PORT
-                    : ":" + ClickHouseHttpProto.DEFAULT_HTTP_PORT;
+                String port = ssl || adjustedURL.startsWith("https") ? ":" + ClickHouseHttpProto.DEFAULT_HTTPS_PORT : ":" + ClickHouseHttpProto.DEFAULT_HTTP_PORT;
                 asciiString += port;
             }
             return asciiString;
@@ -173,8 +142,7 @@ public class JdbcConfiguration {
         } else if (url.startsWith(PREFIX_CLICKHOUSE_SHORT)) {
             return url.substring(PREFIX_CLICKHOUSE_SHORT.length());
         } else {
-            throw new IllegalArgumentException("Specified JDBC URL doesn't have any of prefixes: [ "
-                + PREFIX_CLICKHOUSE + ", " + PREFIX_CLICKHOUSE_SHORT + " ]");
+            throw new IllegalArgumentException("Specified JDBC URL doesn't have any of prefixes: [ " + PREFIX_CLICKHOUSE + ", " + PREFIX_CLICKHOUSE_SHORT + " ]");
         }
     }
 
@@ -186,8 +154,7 @@ public class JdbcConfiguration {
         try {
             myURL = stripJDBCPrefix(url);
         } catch (Exception e) {
-            throw new SQLException(
-                "Error determining JDBC prefix from URL '" + url + "'", e);
+            throw new SQLException("Error determining JDBC prefix from URL '" + url + "'", e);
         }
         if (myURL.startsWith("//")) {
             myURL = "http://" + myURL.substring(2);
@@ -196,27 +163,21 @@ public class JdbcConfiguration {
         try {
             uri = new URI(myURL);
         } catch (URISyntaxException urise) {
-            throw new SQLException(
-                "Invalid JDBC URL '" + url + "'", urise);
+            throw new SQLException("Invalid JDBC URL '" + url + "'", urise);
         }
         if (uri.getAuthority() == null) {
-            throw new SQLException(
-                "Invalid authority part JDBC URL '" + url + "'");
+            throw new SQLException("Invalid authority part JDBC URL '" + url + "'");
         }
         if (uri.getAuthority().contains(",")) {
             throw new SQLException("Multiple endpoints not supported");
         }
-
-
         String rawPath = uri.getRawPath();
         String httpPath = "";
         String database = null;
-
         if (rawPath != null && !rawPath.trim().isEmpty() && !"/".equals(rawPath)) {
             // Remove leading slash for processing
             String pathWithoutLeadingSlash = rawPath.startsWith("/") ? rawPath.substring(1) : rawPath;
             int lastSlashIndex = pathWithoutLeadingSlash.lastIndexOf('/');
-
             if (lastSlashIndex > 0) {
                 httpPath = "/" + pathWithoutLeadingSlash.substring(0, lastSlashIndex);
                 database = URLDecoder.decode(pathWithoutLeadingSlash.substring(lastSlashIndex + 1), StandardCharsets.UTF_8);
@@ -226,7 +187,6 @@ public class JdbcConfiguration {
                 database = URLDecoder.decode(pathWithoutLeadingSlash, StandardCharsets.UTF_8);
             }
         }
-
         // Build connection URL with HTTP path preserved
         StringBuilder connectionUrl = new StringBuilder();
         connectionUrl.append(uri.getScheme()).append("://").append(uri.getRawAuthority());
@@ -234,11 +194,9 @@ public class JdbcConfiguration {
             connectionUrl.append(httpPath);
         }
         properties.put(PARSE_URL_CONN_URL_PROP, connectionUrl.toString());
-
         if (database != null && !database.trim().isEmpty()) {
             properties.put(ClientConfigProperties.DATABASE.getKey(), database);
         }
-
         if (uri.getQuery() != null && !uri.getQuery().trim().isEmpty()) {
             for (String pair : uri.getRawQuery().split("&")) {
                 try {
@@ -264,7 +222,6 @@ public class JdbcConfiguration {
     }
 
     private void initProperties(Map<String, String> urlProperties, Properties providedProperties) {
-
         // Copy provided properties
         Map<String, String> props = new HashMap<>();
         // Set driver properties defaults (client will do the same)
@@ -280,36 +237,28 @@ public class JdbcConfiguration {
                 throw new IllegalArgumentException("Property key and value should be a string");
             }
         }
-
         props.putAll(urlProperties);
-
         if (props.containsKey(ClientConfigProperties.USE_TIMEZONE.getKey())) {
             if (!props.containsKey(ClientConfigProperties.USE_SERVER_TIMEZONE.getKey())) {
                 props.put(ClientConfigProperties.USE_SERVER_TIMEZONE.getKey(), String.valueOf(Boolean.FALSE));
             }
         }
-
         // Process all properties
         Map<String, DriverPropertyInfo> propertyInfos = new HashMap<>();
-
         // create initial list of properties that will be passed to a client
         for (Map.Entry<String, String> prop : props.entrySet()) {
             DriverPropertyInfo propertyInfo = new DriverPropertyInfo(prop.getKey(), prop.getValue());
             propertyInfo.description = "(User Defined)";
             propertyInfos.put(prop.getKey(), propertyInfo);
-
             if (DRIVER_PROP_KEYS.contains(prop.getKey())) {
-                if (prop.getKey().equalsIgnoreCase(DriverProperties.CUSTOM_HTTP_PARAMS.getKey()) ||
-                    prop.getKey().equalsIgnoreCase(DriverProperties.CUSTOM_SETTINGS.getKey())) {
-                    ClientConfigProperties.toKeyValuePairs(prop.getValue())
-                            .forEach((k, v) -> clientProperties.put(ClientConfigProperties.serverSetting(k), v));
+                if (prop.getKey().equalsIgnoreCase(DriverProperties.CUSTOM_HTTP_PARAMS.getKey()) || prop.getKey().equalsIgnoreCase(DriverProperties.CUSTOM_SETTINGS.getKey())) {
+                    ClientConfigProperties.toKeyValuePairs(prop.getValue()).forEach((k, v) -> clientProperties.put(ClientConfigProperties.serverSetting(k), v));
                 }
                 driverProperties.put(prop.getKey(), prop.getValue());
             } else {
                 clientProperties.put(prop.getKey(), prop.getValue());
             }
         }
-
         // Fill list of client properties information, add not specified properties (doesn't affect client properties)
         for (ClientConfigProperties clientProp : ClientConfigProperties.values()) {
             DriverPropertyInfo propertyInfo = propertyInfos.get(clientProp.getKey());
@@ -319,7 +268,6 @@ public class JdbcConfiguration {
                 propertyInfos.put(clientProp.getKey(), propertyInfo);
             }
         }
-
         // Fill list of driver properties information, add not specified properties,
         // copy know driver properties from client properties
         for (DriverProperties driverProp : DriverProperties.values()) {
@@ -329,57 +277,43 @@ public class JdbcConfiguration {
                 propertyInfos.put(driverProp.getKey(), propertyInfo);
             }
         }
-
         listOfProperties = propertyInfos.values().stream().sorted(Comparator.comparing(o -> o.name)).collect(Collectors.toList());
     }
 
-    /**
-     * Returns a list of driver property information.
-     * @return a list of driver property information for the driver
-     */
     public List<DriverPropertyInfo> getDriverPropertyInfo() {
-        return listOfProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDriverProperty(String key, String defaultValue) {
-        return driverProperties.getOrDefault(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Supplier<String> getQueryIdGenerator() {
-        return queryIdGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean isSet(DriverProperties driverProp) {
-        String v = driverProperties.getOrDefault(driverProp.getKey(), driverProp.getDefaultValue());
-        return Boolean.parseBoolean(v);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Client.Builder applyClientProperties(Client.Builder builder) {
-        builder.addEndpoint(connectionUrl)
-                .setOptions(clientProperties)
-                .typeHintMapping(defaultTypeHintMapping());
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateUserClient(String clientName, Client client) {
-        client.updateClientName((clientName == null || clientName.isEmpty() ? "" : clientName) + ' ' + getDefaultClientName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getDefaultClientName() {
-        StringBuilder jdbcName = new StringBuilder();
-        jdbcName.append(Driver.DRIVER_CLIENT_NAME)
-                        .append(Driver.getLibraryVersion());
-
-        return jdbcName.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBetaFeatureEnabled(DriverProperties prop) {
-        return isFlagSet(prop);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFlagSet(DriverProperties prop) {
-        String value = driverProperties.getOrDefault(prop.getKey(), prop.getDefaultValue());
-        return Boolean.parseBoolean(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<ClickHouseDataType, Class<?>> defaultTypeHintMapping() {
@@ -389,6 +323,6 @@ public class JdbcConfiguration {
     }
 
     public boolean useMaxResultRows() {
-        return isFlagSet(DriverProperties.USE_MAX_RESULT_ROWS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

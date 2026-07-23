@@ -8,7 +8,6 @@ import com.clickhouse.data.ClickHouseDataType;
 import com.clickhouse.data.Tuple;
 import com.clickhouse.jdbc.types.Array;
 import com.google.common.collect.ImmutableMap;
-
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -38,18 +37,15 @@ import java.util.UUID;
 import java.util.function.Function;
 
 public class JdbcUtils {
+
     //Define a map to store the mapping between ClickHouse data types and SQL data types
     public static final Map<ClickHouseDataType, SQLType> CLICKHOUSE_TO_SQL_TYPE_MAP = generateTypeMap();
 
-    public static final Map<String, SQLType> CLICKHOUSE_TYPE_NAME_TO_SQL_TYPE_MAP = Collections.unmodifiableMap(generateTypeMap().entrySet()
-            .stream().collect(
-                    HashMap::new,
-                    (map, entry) -> map.put(entry.getKey().name(), entry.getValue()),
-                    HashMap::putAll
-            ));
+    public static final Map<String, SQLType> CLICKHOUSE_TYPE_NAME_TO_SQL_TYPE_MAP = Collections.unmodifiableMap(generateTypeMap().entrySet().stream().collect(HashMap::new, (map, entry) -> map.put(entry.getKey().name(), entry.getValue()), HashMap::putAll));
 
     private static Map<ClickHouseDataType, SQLType> generateTypeMap() {
-        Map<ClickHouseDataType, SQLType> map = new TreeMap<>(); // TreeMap is used to sort the keys in natural order so FixedString will be before String :-) (type match should be more accurate)
+        // TreeMap is used to sort the keys in natural order so FixedString will be before String :-) (type match should be more accurate)
+        Map<ClickHouseDataType, SQLType> map = new TreeMap<>();
         map.put(ClickHouseDataType.Int8, JDBCType.TINYINT);
         map.put(ClickHouseDataType.Int16, JDBCType.SMALLINT);
         map.put(ClickHouseDataType.Int32, JDBCType.INTEGER);
@@ -118,12 +114,11 @@ public class JdbcUtils {
         map.put(ClickHouseDataType.Variant, JDBCType.OTHER);
         map.put(ClickHouseDataType.Dynamic, JDBCType.OTHER);
         map.put(ClickHouseDataType.QBit, JDBCType.OTHER);
-
-
         return ImmutableMap.copyOf(map);
     }
 
     public static final Map<SQLType, Class<?>> SQL_TYPE_TO_CLASS_MAP = generateClassMap();
+
     private static Map<SQLType, Class<?>> generateClassMap() {
         Map<SQLType, Class<?>> map = new HashMap<>();
         map.put(JDBCType.CHAR, String.class);
@@ -163,15 +158,15 @@ public class JdbcUtils {
         return ImmutableMap.copyOf(map);
     }
 
-    public static final Set<ClickHouseDataType> INVALID_TARGET_TYPES = EnumSet.of(ClickHouseDataType.Nested, ClickHouseDataType.Enum8, ClickHouseDataType.Enum16, ClickHouseDataType.Enum,
-            ClickHouseDataType.Tuple, ClickHouseDataType.Map, ClickHouseDataType.Nothing, ClickHouseDataType.Nullable, ClickHouseDataType.Variant);
+    public static final Set<ClickHouseDataType> INVALID_TARGET_TYPES = EnumSet.of(ClickHouseDataType.Nested, ClickHouseDataType.Enum8, ClickHouseDataType.Enum16, ClickHouseDataType.Enum, ClickHouseDataType.Tuple, ClickHouseDataType.Map, ClickHouseDataType.Nothing, ClickHouseDataType.Nullable, ClickHouseDataType.Variant);
 
     public static final Map<ClickHouseDataType, Class<?>> DATA_TYPE_CLASS_MAP = getDataTypeClassMap();
+
     private static Map<ClickHouseDataType, Class<?>> getDataTypeClassMap() {
         Map<ClickHouseDataType, Class<?>> map = new HashMap<>();
         for (Map.Entry<ClickHouseDataType, SQLType> e : CLICKHOUSE_TO_SQL_TYPE_MAP.entrySet()) {
             if (e.getValue().equals(JDBCType.OTHER)) {
-                switch (e.getKey()) {
+                switch(e.getKey()) {
                     case Point:
                         map.put(e.getKey(), double[].class);
                         break;
@@ -191,7 +186,7 @@ public class JdbcUtils {
                         break;
                     case IPv4:
                     case IPv6:
-                        // should be mapped to Object because require conversion.
+                    // should be mapped to Object because require conversion.
                     default:
                         map.put(e.getKey(), Object.class);
                 }
@@ -234,15 +229,11 @@ public class JdbcUtils {
     }
 
     public static SQLType convertToSqlType(ClickHouseDataType clickhouseType) {
-        if (clickhouseType == null) {
-            return JDBCType.OTHER;
-        }
-
-        return CLICKHOUSE_TO_SQL_TYPE_MAP.getOrDefault(clickhouseType, JDBCType.OTHER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Class<?> convertToJavaClass(ClickHouseDataType clickhouseType) {
-        return DATA_TYPE_CLASS_MAP.get(clickhouseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Class<?> unwrapPrimitiveType(Class<?> type) {
@@ -267,231 +258,41 @@ public class JdbcUtils {
     }
 
     public static Object convert(Object value, Class<?> type) throws SQLException {
-        return convert(value, type, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object convert(Object value, Class<?> type, ClickHouseColumn column) throws SQLException {
-        if (value == null || type == null) {
-            return value;
-        }
-
-        type = unwrapPrimitiveType(type);
-        if (type.isInstance(value)) {
-            return value;
-        }
-
-        if (value instanceof List<?>) {
-            List<?> listValue = (List<?>) value;
-            if (type != java.sql.Array.class) {
-                return convertList(listValue, type, column.getArrayNestedLevel());
-            }
-
-            if (column != null && column.getArrayBaseColumn() != null) {
-                ClickHouseDataType baseType = column.getArrayBaseColumn().getDataType();
-                Object[] convertedValues = convertList(listValue, convertToJavaClass(baseType),
-                        column.getArrayNestedLevel());
-                return new Array(column, convertedValues);
-            }
-
-            // base type is unknown. all objects should be converted
-            return new Array(column, listValue.toArray());
-        }
-
-        if (value.getClass().isArray()) {
-            if (type == java.sql.Array.class) {
-                return new Array(column, arrayToObjectArray(value));
-            } else if (type == Tuple.class) {
-                return new Tuple(true, value);
-            }
-        }
-
-        if (type == java.sql.Array.class && value instanceof BinaryStreamReader.ArrayValue) {
-            BinaryStreamReader.ArrayValue arrayValue = (BinaryStreamReader.ArrayValue) value;
-
-            if (column != null && column.getArrayBaseColumn() != null) {
-                ClickHouseDataType baseType = column.getArrayBaseColumn().getDataType();
-                Object[] convertedValues = convertArray(arrayValue.getArray(), convertToJavaClass(baseType),
-                        column.getArrayNestedLevel());
-                return new Array(column, convertedValues);
-            }
-
-            return new Array(column, arrayValue.getArrayOfObjects());
-        }
-
-        return convertObject(value, type, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Object convertObject(Object value, Class<?> type, ClickHouseColumn column) throws SQLException {
-        if (value == null || type == null) {
-            return value;
-        }
-        try {
-            if (type == String.class) {
-                return value.toString();
-            } else if (type == Boolean.class) {
-                String str = value.toString();
-                return !("false".equalsIgnoreCase(str) || "0".equalsIgnoreCase(str));
-            } else if (type == Byte.class) {
-                return Byte.parseByte(value.toString());
-            } else if (type == Short.class) {
-                return Short.parseShort(value.toString());
-            } else if (type == Integer.class) {
-                return Integer.parseInt(value.toString());
-            } else if (type == Long.class) {
-                return Long.parseLong(value.toString());
-            } else if (type == Float.class) {
-                return Float.parseFloat(value.toString());
-            } else if (type == Double.class) {
-                return Double.parseDouble(value.toString());
-            } else if (type == java.math.BigDecimal.class) {
-                return new java.math.BigDecimal(value.toString());
-            } else if (type == java.math.BigInteger.class) {
-                return new java.math.BigInteger(value.toString());
-            } else if (type == Duration.class && value instanceof LocalDateTime) {
-                return DataTypeUtils.localDateTimeToDuration((LocalDateTime) value);
-            } else if (value instanceof TemporalAccessor) {
-                TemporalAccessor temporalValue = (TemporalAccessor) value;
-                if (type == LocalDate.class) {
-                    return LocalDate.from(temporalValue);
-                } else if (type == LocalDateTime.class) {
-                    return LocalDateTime.from(temporalValue);
-                } else if (type == OffsetDateTime.class) {
-                    return OffsetDateTime.from(temporalValue);
-                } else if (type == LocalTime.class) {
-                    return LocalTime.from(temporalValue);
-                } else if (type == ZonedDateTime.class) {
-                    return ZonedDateTime.from(temporalValue);
-                } else if (type == Instant.class) {
-                    return Instant.from(temporalValue);
-                } else if (type == Date.class) {
-                    return Date.valueOf(LocalDate.from(temporalValue));
-                } else if (type == java.sql.Timestamp.class) {
-                    return java.sql.Timestamp.valueOf(LocalDateTime.from(temporalValue));
-                } else if (type == java.sql.Time.class) {
-                    return java.sql.Time.valueOf(LocalTime.from(temporalValue));
-                }
-            } else if (type == Time.class && value instanceof Integer) { // Time
-                return new Time((Integer) value * 1000L);
-            } else if (type == Time.class && value instanceof Long) { // Time64
-                Instant instant = DataTypeUtils.instantFromTime64Integer(column.getScale(), (Long) value);
-                return new Time(instant.getEpochSecond() * 1000L + instant.getNano() / 1_000_000);
-            } else if (type == Inet4Address.class && value instanceof Inet6Address) {
-                // Convert Inet6Address to Inet4Address
-                return InetAddressConverter.convertToIpv4((InetAddress) value);
-            } else if (type == Inet6Address.class && value instanceof Inet4Address) {
-                // Convert Inet4Address to Inet6Address
-                return InetAddressConverter.convertToIpv6((InetAddress) value);
-            }
-        } catch (Exception e) {
-            throw new SQLException("Failed to convert from " + value.getClass().getName() + " to " + type.getName(), ExceptionUtils.SQL_STATE_DATA_EXCEPTION, e);
-        }
-
-        throw new SQLException("Unsupported conversion from " + value.getClass().getName() + " to " + type.getName(), ExceptionUtils.SQL_STATE_DATA_EXCEPTION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T[] convertList(List<?> values, Class<T> type, int dimensions) throws SQLException {
-        if (values == null) {
-            return null;
-        }
-
-        if (dimensions <= 0) {
-            throw new IllegalArgumentException("Cannot convert list to array with less then 1D");
-        }
-
-        int[] arrayDimensions = new int[dimensions];
-        arrayDimensions[0] = values.size();
-        T[] convertedValues = (T[]) java.lang.reflect.Array.newInstance(type, arrayDimensions);
-        Stack<ArrayProcessingCursor> stack = new Stack<>();
-        stack.push(new ArrayProcessingCursor(convertedValues, values,  values.size(), dimensions));
-        while (!stack.isEmpty()) {
-            ArrayProcessingCursor cursor = stack.pop();
-
-            for (int i = 0; i < cursor.size; i++) {
-                Object value = cursor.getValue(i);
-                if (value == null) {
-                    continue; // no need to set null value
-                } else  if (value instanceof List<?>) {
-                    List<?> srcList = (List<?>) value;
-                    int depth = cursor.depth - 1;
-                    if (depth <= 0) {
-                        throw new IllegalStateException("There is a child array at depth 0 where it is not expected");
-                    }
-                    arrayDimensions = new int[depth];
-                    arrayDimensions[0] = srcList.size();
-                    T[] targetArray = (T[]) java.lang.reflect.Array.newInstance(type, arrayDimensions);
-                    stack.push(new ArrayProcessingCursor(targetArray, value,  srcList.size(), depth));
-                    java.lang.reflect.Array.set(cursor.targetArray, i, targetArray);
-                } else {
-                    java.lang.reflect.Array.set(cursor.targetArray, i, convert(value, type));
-                }
-            }
-        }
-
-        return convertedValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert array to java array and all its elements
-     * @param values
-     * @param type
-     * @param dimensions
-     * @return
-     * @param <T>
-     * @throws SQLException
-     */
     public static <T> T[] convertArray(Object values, Class<T> type, int dimensions) throws SQLException {
-        if (values == null) {
-            return null;
-        }
-
-        if (dimensions <= 0) {
-            throw new IllegalArgumentException("Cannot convert list to array with less then 1D");
-        }
-
-        int[] arrayDimensions = new int[dimensions];
-        arrayDimensions[0] = java.lang.reflect.Array.getLength(values);
-        T[] convertedValues = (T[]) java.lang.reflect.Array.newInstance(type, arrayDimensions);
-        Stack<ArrayProcessingCursor> stack = new Stack<>();
-        stack.push(new ArrayProcessingCursor(convertedValues, values,  arrayDimensions[0], dimensions));
-
-        while (!stack.isEmpty()) {
-            ArrayProcessingCursor cursor = stack.pop();
-
-            for (int i = 0; i < cursor.size; i++) {
-                Object value = cursor.getValue(i);
-                if (value == null) {
-                    continue; // no need to set null value
-                } else  if (value.getClass().isArray()) {
-                    int depth = cursor.depth - 1;
-                    if (depth <= 0) {
-                        throw new IllegalStateException("There is a child array at depth 0 where it is not expected");
-                    }
-                    arrayDimensions = new int[depth];
-                    arrayDimensions[0] = java.lang.reflect.Array.getLength(value);
-                    T[] targetArray = (T[]) java.lang.reflect.Array.newInstance(type, arrayDimensions);
-                    stack.push(new ArrayProcessingCursor(targetArray, value,  arrayDimensions[0], depth));
-                    java.lang.reflect.Array.set(cursor.targetArray, i, targetArray);
-                } else {
-                    java.lang.reflect.Array.set(cursor.targetArray, i, convert(value, type));
-                }
-            }
-        }
-
-        return convertedValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class ArrayProcessingCursor {
+
         private final Object targetArray;
+
         private final int size;
+
         private final Function<Integer, Object> valueGetter;
+
         private final int depth;
 
-        public  ArrayProcessingCursor(Object targetArray, Object srcArray, int size, int depth) {
+        public ArrayProcessingCursor(Object targetArray, Object srcArray, int size, int depth) {
             this.targetArray = targetArray;
             this.size = size;
             this.depth = depth;
             if (srcArray instanceof List<?>) {
-                List<?> list = (List<?>)  srcArray;
+                List<?> list = (List<?>) srcArray;
                 this.valueGetter = list::get;
             } else {
                 this.valueGetter = (i) -> java.lang.reflect.Array.get(srcArray, i);
@@ -499,140 +300,33 @@ public class JdbcUtils {
         }
 
         public Object getValue(int i) {
-            return valueGetter.apply(i);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static Object[] arrayToObjectArray(Object array) {
-        if (array == null) {
-            return null;
-        }
-        if (array instanceof Object[]) {
-            return (Object[]) array;
-        }
-        if (!array.getClass().isArray()) {
-            throw new IllegalArgumentException("Not an array: " + array.getClass().getName());
-        }
-
-        if (array instanceof byte[]) {
-            byte[] src = (byte[]) array;
-            Byte[] dst = new Byte[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        } else if (array instanceof short[]) {
-            short[] src = (short[]) array;
-            Short[] dst = new Short[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        } else if (array instanceof int[]) {
-            int[] src = (int[]) array;
-            Integer[] dst = new Integer[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        } else if (array instanceof long[]) {
-            long[] src = (long[]) array;
-            Long[] dst = new Long[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        } else if (array instanceof float[]) {
-            float[] src = (float[]) array;
-            Float[] dst = new Float[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        } else if (array instanceof double[]) {
-            double[] src = (double[]) array;
-            Double[] dst = new Double[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        } else if (array instanceof char[]) {
-            char[] src = (char[]) array;
-            Character[] dst = new Character[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        } else if (array instanceof boolean[]) {
-            boolean[] src = (boolean[]) array;
-            Boolean[] dst = new Boolean[src.length];
-            for (int i = 0; i < src.length; i++) {
-                dst[i] = src[i];
-            }
-            return dst;
-        }
-        throw new IllegalArgumentException("Cannot convert " + array.getClass().getName() + " to an Object[]");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final String EMPTY_ARRAY_EXPR = "[]";
+
     public static final String EMPTY_MAP_EXPR = "{}";
+
     public static final String EMPTY_STRING_EXPR = "''";
+
     public static final String EMPTY_TUPLE_EXPR = "()";
 
     private static final byte[] UNHEX_PREFIX = "unhex('".getBytes(StandardCharsets.US_ASCII);
+
     private static final byte[] UNHEX_SUFFIX = "')".getBytes(StandardCharsets.US_ASCII);
+
     private static final byte[] HEX_ARRAY = "0123456789ABCDEF".getBytes(StandardCharsets.US_ASCII);
 
-
-    /**
-     * Converts given byte array to unhex() expression.
-     *
-     * @param bytes byte array
-     * @return non-null expression
-     */
     public static String convertToUnhexExpression(byte[] bytes) {
-        int len = bytes != null ? bytes.length : 0;
-        if (len == 0) {
-            return EMPTY_STRING_EXPR;
-        }
-
-        int offset = UNHEX_PREFIX.length;
-        byte[] hexChars = new byte[len * 2 + offset + UNHEX_SUFFIX.length];
-        System.arraycopy(UNHEX_PREFIX, 0, hexChars, 0, offset);
-        System.arraycopy(UNHEX_SUFFIX, 0, hexChars, hexChars.length - UNHEX_SUFFIX.length, UNHEX_SUFFIX.length);
-        for (int i = 0; i < len; i++) {
-            int v = bytes[i] & 0xFF;
-            hexChars[offset++] = HEX_ARRAY[v >>> 4];
-            hexChars[offset++] = HEX_ARRAY[v & 0x0F];
-        }
-        return new String(hexChars, StandardCharsets.US_ASCII);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decodes a hex string into a byte array.
-     * Each pair of characters in the input is interpreted as a hexadecimal byte value.
-     *
-     * @param hexString hex-encoded string (must have even length)
-     * @return decoded byte array, or empty array if input is null or empty
-     * @throws IllegalArgumentException if the string has odd length or contains non-hex characters
-     */
     public static byte[] decodeHexString(String hexString) {
-        if (hexString == null || hexString.isEmpty()) {
-            return new byte[0];
-        }
-        int len = hexString.length();
-        if (len % 2 != 0) {
-            throw new IllegalArgumentException("Hex string must have even length, got " + len);
-        }
-        byte[] result = new byte[len / 2];
-        for (int i = 0; i < result.length; i++) {
-            int hi = Character.digit(hexString.charAt(i * 2), 16);
-            int lo = Character.digit(hexString.charAt(i * 2 + 1), 16);
-            if (hi == -1 || lo == -1) {
-                throw new IllegalArgumentException("Invalid hex character at index " + (hi == -1 ? i * 2 : i * 2 + 1));
-            }
-            result[i] = (byte) ((hi << 4) | lo);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

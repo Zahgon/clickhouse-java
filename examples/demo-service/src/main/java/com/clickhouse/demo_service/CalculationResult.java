@@ -9,10 +9,10 @@ public class CalculationResult {
     }
 
     public long getP1() {
-        return p1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setP1(long p1) {
-        this.p1 = p1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,198 +10,125 @@ import com.clickhouse.data.ClickHouseValues;
  */
 @Deprecated
 public class ClickHouseIntegerValue implements ClickHouseValue {
+
     /**
      * Unsigned version of {@code ClickHouseIntegerValue}.
      */
     static final class UnsignedIntegerValue extends ClickHouseIntegerValue {
+
         protected UnsignedIntegerValue(boolean isNull, int value) {
             super(isNull, value);
         }
 
         @Override
         public long asLong() {
-            return 0xFFFFFFFFL & getValue();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BigInteger asBigInteger() {
-            return isNullOrEmpty() ? null : BigInteger.valueOf(asLong());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public float asFloat() {
-            return asLong();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public double asDouble() {
-            return asLong();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BigDecimal asBigDecimal(int scale) {
-            return isNullOrEmpty() ? null : BigDecimal.valueOf(asLong(), scale);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object asObject() {
-            return isNullOrEmpty() ? null : UnsignedInteger.valueOf(getValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String asString() {
-            return isNullOrEmpty() ? null : Integer.toUnsignedString(getValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseIntegerValue copy(boolean deep) {
-            return new UnsignedIntegerValue(isNullOrEmpty(), getValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toSqlExpression() {
-            return isNullOrEmpty() ? ClickHouseValues.NULL_EXPR : Integer.toUnsignedString(getValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseIntegerValue update(byte value) {
-            return set(false, 0xFF & value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseIntegerValue update(short value) {
-            return set(false, 0xFFFF & value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseIntegerValue update(BigInteger value) {
-            return value == null ? resetToNullOrEmpty() : set(false, value.intValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseIntegerValue update(BigDecimal value) {
-            return value == null ? resetToNullOrEmpty() : set(false, value.intValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseIntegerValue update(String value) {
-            if (value == null) {
-                resetToNullOrEmpty();
-            } else if (value.isEmpty()) {
-                resetToDefault();
-            } else {
-                set(false, Integer.parseUnsignedInt(value));
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /**
-     * Creates a new instance representing null {@code Int32} value.
-     *
-     * @return new instance representing null value
-     */
     public static ClickHouseIntegerValue ofNull() {
-        return ofNull(null, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new instance representing null {@code UInt32} value.
-     *
-     * @return new instance representing null value
-     */
     public static ClickHouseIntegerValue ofUnsignedNull() {
-        return ofNull(null, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new instance representing null value.
-     *
-     * @param unsigned true if the value is unsigned; false otherwise
-     * @return new instance representing null value
-     */
     public static ClickHouseIntegerValue ofNull(boolean unsigned) {
-        return ofNull(null, unsigned);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Updates the given value to null or creates a new instance when {@code ref} is
-     * null.
-     * 
-     * @param ref      object to update, could be null
-     * @param unsigned true if the value is unsigned; false otherwise
-     * @return same object as {@code ref} or a new instance if it's null
-     */
     public static ClickHouseIntegerValue ofNull(ClickHouseValue ref, boolean unsigned) {
-        if (unsigned) {
-            return ref instanceof UnsignedIntegerValue ? ((UnsignedIntegerValue) ref).set(true, 0)
-                    : new UnsignedIntegerValue(true, 0);
-        }
-        return ref instanceof ClickHouseIntegerValue ? ((ClickHouseIntegerValue) ref).set(true, 0)
-                : new ClickHouseIntegerValue(true, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps the given {@code Int32} value.
-     *
-     * @param value value
-     * @return object representing the value
-     */
     public static ClickHouseIntegerValue of(int value) {
-        return of(null, value, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps the given {@code UInt32} value.
-     *
-     * @param value value
-     * @return object representing the value
-     */
     public static ClickHouseIntegerValue ofUnsigned(int value) {
-        return of(null, value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps the given value.
-     *
-     * @param value    value
-     * @param unsigned true if {@code value} is unsigned; false otherwise
-     * @return object representing the value
-     */
     public static ClickHouseIntegerValue of(int value, boolean unsigned) {
-        return of(null, value, unsigned);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps the given value.
-     *
-     * @param value    value
-     * @param unsigned true if {@code value} is unsigned; false otherwise
-     * @return object representing the value
-     */
     public static ClickHouseIntegerValue of(Number value, boolean unsigned) {
-        return value == null ? ofNull(null, unsigned) : of(null, value.intValue(), unsigned);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Updates value of the given object or create a new instance when {@code ref}
-     * is null.
-     *
-     * @param ref      object to update, could be null
-     * @param value    value
-     * @param unsigned true if {@code value} is unsigned; false otherwise
-     * @return same object as {@code ref} or a new instance if it's null
-     */
     public static ClickHouseIntegerValue of(ClickHouseValue ref, int value, boolean unsigned) {
-        if (unsigned) {
-            return ref instanceof UnsignedIntegerValue ? ((UnsignedIntegerValue) ref).set(false, value)
-                    : new UnsignedIntegerValue(false, value);
-        }
-        return ref instanceof ClickHouseIntegerValue ? ((ClickHouseIntegerValue) ref).set(false, value)
-                : new ClickHouseIntegerValue(false, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isNull;
+
     private int value;
 
     protected ClickHouseIntegerValue(boolean isNull, int value) {
@@ -209,200 +136,170 @@ public class ClickHouseIntegerValue implements ClickHouseValue {
     }
 
     protected final ClickHouseIntegerValue set(boolean isNull, int value) {
-        this.isNull = isNull;
-        this.value = isNull ? 0 : value;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets value.
-     *
-     * @return value
-     */
     public final int getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue copy(boolean deep) {
-        return new ClickHouseIntegerValue(isNull, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isNullOrEmpty() {
-        return isNull;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte asByte() {
-        return (byte) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short asShort() {
-        return (short) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int asInteger() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long asLong() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger asBigInteger() {
-        return isNull ? null : BigInteger.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float asFloat() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double asDouble() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal asBigDecimal(int scale) {
-        return isNull ? null : BigDecimal.valueOf(value, scale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object asObject() {
-        return isNull ? null : getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        return isNull ? null : Integer.toString(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue resetToDefault() {
-        return set(false, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue resetToNullOrEmpty() {
-        return set(true, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toSqlExpression() {
-        return isNullOrEmpty() ? ClickHouseValues.NULL_EXPR : Integer.toString(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(boolean value) {
-        return set(false, value ? 1 : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(char value) {
-        return set(false, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(byte value) {
-        return set(false, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(short value) {
-        return set(false, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(int value) {
-        return set(false, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(long value) {
-        return set(false, (int) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(float value) {
-        return set(false, (int) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(double value) {
-        return set(false, (int) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(BigInteger value) {
-        return value == null ? resetToNullOrEmpty() : set(false, value.intValueExact());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(BigDecimal value) {
-        return value == null ? resetToNullOrEmpty() : set(false, value.intValueExact());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(Enum<?> value) {
-        return value == null ? resetToNullOrEmpty() : set(false, value.ordinal());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(String value) {
-        if (value == null) {
-            resetToNullOrEmpty();
-        } else if (value.isEmpty()) {
-            resetToDefault();
-        } else {
-            set(false, Integer.parseInt(value));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(ClickHouseValue value) {
-        return value == null || value.isNullOrEmpty() ? resetToNullOrEmpty() : set(false, value.asInteger());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseIntegerValue update(Object value) {
-        if (value instanceof Number) {
-            return set(false, ((Number) value).intValue());
-        } else if (value instanceof ClickHouseValue) {
-            return set(false, ((ClickHouseValue) value).asInteger());
-        }
-
-        ClickHouseValue.super.update(value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) { // too bad this is a mutable class :<
-            return true;
-        } else if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-
-        ClickHouseIntegerValue v = (ClickHouseIntegerValue) obj;
-        return isNull == v.isNull && value == v.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        // not going to use Objects.hash(isNull, value) due to autoboxing
-        return (31 + (isNull ? 1231 : 1237)) * 31 + value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return ClickHouseValues.convertToString(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

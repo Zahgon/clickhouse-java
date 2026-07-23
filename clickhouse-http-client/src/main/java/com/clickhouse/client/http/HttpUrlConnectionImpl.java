@@ -16,7 +16,6 @@ import com.clickhouse.data.ClickHouseOutputStream;
 import com.clickhouse.data.ClickHouseUtils;
 import com.clickhouse.logging.Logger;
 import com.clickhouse.logging.LoggerFactory;
-
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
@@ -45,14 +44,14 @@ import java.util.concurrent.ExecutorService;
 
 @Deprecated
 public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
+
     private static final Logger log = LoggerFactory.getLogger(HttpUrlConnectionImpl.class);
 
     private static final String USER_AGENT = ClickHouseClientOption.buildUserAgent(null, "HttpURLConnection");
 
     private final HttpURLConnection conn;
 
-    private ClickHouseHttpResponse buildResponse(ClickHouseOutputStream output, Runnable postCloseAction)
-            throws IOException {
+    private ClickHouseHttpResponse buildResponse(ClickHouseOutputStream output, Runnable postCloseAction) throws IOException {
         // X-ClickHouse-Server-Display-Name: xxx
         // X-ClickHouse-Query-Id: xxx
         // X-ClickHouse-Format: RowBinaryWithNamesAndTypes
@@ -62,7 +61,6 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
         String displayName = getResponseHeader("X-ClickHouse-Server-Display-Name", server.getHost());
         String queryId = getResponseHeader("X-ClickHouse-Query-Id", "");
         String summary = getResponseHeader("X-ClickHouse-Summary", "{}");
-
         ClickHouseConfig c = config;
         ClickHouseFormat format = c.getFormat();
         TimeZone timeZone = c.getServerTimeZone();
@@ -76,10 +74,8 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
                 hasQueryResult = true;
             }
             value = getResponseHeader("X-ClickHouse-Timezone", "");
-            timeZone = !ClickHouseChecker.isNullOrEmpty(value) ? TimeZone.getTimeZone(value)
-                    : timeZone;
+            timeZone = !ClickHouseChecker.isNullOrEmpty(value) ? TimeZone.getTimeZone(value) : timeZone;
         }
-
         final InputStream source;
         final Runnable action;
         if (output != null) {
@@ -98,11 +94,7 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
             source = conn.getInputStream();
             action = postCloseAction;
         }
-        return new ClickHouseHttpResponse(this,
-                hasCustomOutput ? ClickHouseInputStream.of(source, c.getReadBufferSize(), action)
-                        : (hasQueryResult ? ClickHouseClient.getAsyncResponseInputStream(c, source, action)
-                                : ClickHouseClient.getResponseInputStream(c, source, action)),
-                displayName, queryId, summary, format, timeZone);
+        return new ClickHouseHttpResponse(this, hasCustomOutput ? ClickHouseInputStream.of(source, c.getReadBufferSize(), action) : (hasQueryResult ? ClickHouseClient.getAsyncResponseInputStream(c, source, action) : ClickHouseClient.getResponseInputStream(c, source, action)), displayName, queryId, summary, format, timeZone);
     }
 
     private HttpURLConnection newConnection(String url, boolean post) throws IOException {
@@ -119,21 +111,16 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
         } else {
             newConn = (HttpURLConnection) new URL(url).openConnection();
         }
-
         if ((newConn instanceof HttpsURLConnection) && c.isSsl()) {
             HttpsURLConnection secureConn = (HttpsURLConnection) newConn;
-            SSLContext sslContext = ClickHouseSslContextProvider.getProvider().getSslContext(SSLContext.class, c)
-                    .orElse(null);
-            HostnameVerifier verifier = c.getSslMode() == ClickHouseSslMode.STRICT
-                    ? HttpsURLConnection.getDefaultHostnameVerifier()
-                    : (hostname, session) -> true; // NOSONAR
-
+            SSLContext sslContext = ClickHouseSslContextProvider.getProvider().getSslContext(SSLContext.class, c).orElse(null);
+            HostnameVerifier verifier = c.getSslMode() == ClickHouseSslMode.STRICT ? HttpsURLConnection.getDefaultHostnameVerifier() : // NOSONAR
+            (hostname, session) -> true;
             secureConn.setHostnameVerifier(verifier);
             if (sslContext != null) {
                 secureConn.setSSLSocketFactory(sslContext.getSocketFactory());
             }
         }
-
         if (post) {
             newConn.setInstanceFollowRedirects(true);
             newConn.setRequestMethod("POST");
@@ -144,7 +131,6 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
         newConn.setDoOutput(true);
         newConn.setConnectTimeout(c.getConnectionTimeout());
         newConn.setReadTimeout(c.getSocketTimeout());
-
         return newConn;
     }
 
@@ -153,12 +139,10 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
         return value != null ? value : defaultValue;
     }
 
-    private static final Set<String> maskedHeaders = new HashSet<>(Arrays.asList("authorization",
-            "proxy-authorization","x-clickhouse-key"));
+    private static final Set<String> maskedHeaders = new HashSet<>(Arrays.asList("authorization", "proxy-authorization", "x-clickhouse-key"));
 
     private void setHeaders(HttpURLConnection conn, Map<String, String> headers) {
         headers = mergeHeaders(headers);
-
         if (headers != null && !headers.isEmpty()) {
             for (Entry<String, String> header : headers.entrySet()) {
                 if (log.isDebugEnabled()) {
@@ -179,24 +163,17 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
             String errorCode = conn.getHeaderField("X-ClickHouse-Exception-Code");
             // String encoding = conn.getHeaderField("Content-Encoding");
             String serverName = conn.getHeaderField("X-ClickHouse-Server-Display-Name");
-
             InputStream errorInput = conn.getErrorStream();
             if (errorInput == null) {
                 // TODO follow redirects?
-                throw new ConnectException(ClickHouseUtils.format(
-                        "HTTP response %d %s (ClickHouse error %s returned from %s)", conn.getResponseCode(),
-                        conn.getResponseMessage(), errorCode, serverName));
+                throw new ConnectException(ClickHouseUtils.format("HTTP response %d %s (ClickHouse error %s returned from %s)", conn.getResponseCode(), conn.getResponseMessage(), errorCode, serverName));
             }
-
             String errorMsg;
             int bufferSize = (int) ClickHouseClientOption.BUFFER_SIZE.getDefaultValue();
             ByteArrayOutputStream output = new ByteArrayOutputStream(bufferSize);
             ClickHouseInputStream.pipe(errorInput, output, bufferSize);
             byte[] bytes = output.toByteArray();
-
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-                    ClickHouseClient.getResponseInputStream(config, new ByteArrayInputStream(bytes), null),
-                    StandardCharsets.UTF_8))) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(ClickHouseClient.getResponseInputStream(config, new ByteArrayInputStream(bytes), null), StandardCharsets.UTF_8))) {
                 StringBuilder builder = new StringBuilder();
                 while ((errorMsg = reader.readLine()) != null) {
                     builder.append(errorMsg).append('\n');
@@ -209,84 +186,33 @@ public class HttpUrlConnectionImpl extends ClickHouseHttpConnection {
         }
     }
 
-    protected HttpUrlConnectionImpl(ClickHouseNode server, ClickHouseRequest<?> request, ExecutorService executor,
-                                    Map<String, Serializable> additionalParams) throws IOException {
+    protected HttpUrlConnectionImpl(ClickHouseNode server, ClickHouseRequest<?> request, ExecutorService executor, Map<String, Serializable> additionalParams) throws IOException {
         super(server, request, additionalParams);
-
         conn = newConnection(url, true);
     }
 
     @Override
     protected final String getDefaultUserAgent() {
-        return USER_AGENT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isReusable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected ClickHouseHttpResponse post(ClickHouseConfig config, String sql, ClickHouseInputStream data,
-            List<ClickHouseExternalTable> tables, ClickHouseOutputStream output, String url,
-            Map<String, String> headers, Runnable postCloseAction) throws IOException {
-        byte[] boundary = null;
-        if (tables != null && !tables.isEmpty()) {
-            String uuid = rm.createUniqueId();
-            conn.setRequestProperty("content-type", "multipart/form-data; boundary=".concat(uuid));
-            boundary = uuid.getBytes(StandardCharsets.US_ASCII);
-        } else {
-            conn.setRequestProperty("content-type", "text/plain; charset=UTF-8");
-        }
-        setHeaders(conn, headers);
-
-        if (data != null || boundary != null) {
-            conn.setChunkedStreamingMode(config.getRequestChunkSize());
-        } else {
-            // TODO conn.setFixedLengthStreamingMode(contentLength);
-        }
-
-        postData(config, boundary, sql, data, tables, conn.getOutputStream());
-
-        checkResponse(conn);
-
-        return buildResponse(output, postCloseAction);
+    protected ClickHouseHttpResponse post(ClickHouseConfig config, String sql, ClickHouseInputStream data, List<ClickHouseExternalTable> tables, ClickHouseOutputStream output, String url, Map<String, String> headers, Runnable postCloseAction) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean ping(int timeout) {
-        String response = config.getStrOption(ClickHouseHttpOption.DEFAULT_RESPONSE);
-        String url = null;
-        HttpURLConnection c = null;
-        try {
-            url = getBaseUrl().concat("ping");
-            c = newConnection(url, false);
-            c.setConnectTimeout(timeout);
-            c.setReadTimeout(timeout);
-
-            checkResponse(c);
-
-            int size = 12;
-            try (ByteArrayOutputStream out = new ByteArrayOutputStream(size)) {
-                ClickHouseInputStream.pipe(c.getInputStream(), out, size);
-
-                c.disconnect();
-                c = null;
-                return response.equals(new String(out.toByteArray(), StandardCharsets.UTF_8));
-            }
-        } catch (IOException e) {
-            log.debug("Failed to ping url %s due to: %s", url, e.getMessage());
-        } finally {
-            if (c != null) {
-                c.disconnect();
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        conn.disconnect();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

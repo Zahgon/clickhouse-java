@@ -8,20 +8,22 @@ import io.r2dbc.spi.Type;
 public class ClickHouseColumnMetadata implements ColumnMetadata {
 
     final Type type;
+
     final String name;
 
     ClickHouseColumnMetadata(ClickHouseColumn col) {
-        this.name = col.getColumnName(); // TODO :check alias handling.
+        // TODO :check alias handling.
+        this.name = col.getColumnName();
         this.type = ClickHouseDataTypeWrapper.of(col.getDataType());
     }
 
     @Override
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

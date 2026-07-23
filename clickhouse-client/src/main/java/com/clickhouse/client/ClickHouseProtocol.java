@@ -8,6 +8,7 @@ import java.util.List;
  * This defines protocols can be used to connect to ClickHouse.
  */
 public enum ClickHouseProtocol {
+
     /**
      * Protocol detection is needed when establishing connection.
      */
@@ -27,7 +28,8 @@ public enum ClickHouseProtocol {
     /**
      * MySQL interface.
      */
-    MYSQL(9004, "mysql"), // ClickHouse does not support secured MySQL interface
+    // ClickHouse does not support secured MySQL interface
+    MYSQL(9004, "mysql"),
     /**
      * PostgreSQL interface.
      */
@@ -41,29 +43,14 @@ public enum ClickHouseProtocol {
      */
     GRPC(9100, "grpc", "grpcs");
 
-    /**
-     * Gets most suitable protocol according to given URI scheme.
-     *
-     * @param scheme case insensitive URI scheme
-     * @return suitable protocol, {@link #ANY} if not found
-     */
     public static ClickHouseProtocol fromUriScheme(String scheme) {
-        ClickHouseProtocol protocol = ANY;
-
-        for (ClickHouseProtocol p : values()) {
-            for (String s : p.getUriSchemes()) {
-                if (s.equalsIgnoreCase(scheme)) {
-                    protocol = p;
-                    break;
-                }
-            }
-        }
-
-        return protocol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final int defaultPort;
+
     private final int defaultSecurePort;
+
     private final List<String> schemes;
 
     ClickHouseProtocol(int defaultPort, String... schemes) {
@@ -73,7 +60,6 @@ public enum ClickHouseProtocol {
     ClickHouseProtocol(int defaultPort, int defaultSecurePort, String... schemes) {
         this.defaultPort = defaultPort;
         this.defaultSecurePort = defaultSecurePort;
-
         int len = schemes != null ? schemes.length : 0;
         if (len > 0) {
             List<String> list = new ArrayList<>(len);
@@ -88,30 +74,15 @@ public enum ClickHouseProtocol {
         }
     }
 
-    /**
-     * Get default port used by the protocol.
-     *
-     * @return default port used by the protocol
-     */
     public int getDefaultPort() {
-        return this.defaultPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get default secure port used by the protocol.
-     *
-     * @return default secure port used by the protocol
-     */
     public int getDefaultSecurePort() {
-        return this.defaultSecurePort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets supported URI schemes.
-     *
-     * @return URI schemes
-     */
     public List<String> getUriSchemes() {
-        return this.schemes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

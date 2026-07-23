@@ -3,7 +3,6 @@ package com.clickhouse.data.compress;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-
 import com.clickhouse.data.ClickHouseCompression;
 import com.clickhouse.data.ClickHouseCompressionAlgorithm;
 import com.clickhouse.data.ClickHouseInputStream;
@@ -14,30 +13,31 @@ import com.clickhouse.data.stream.Lz4OutputStream;
 
 @Deprecated
 public final class Lz4Support {
+
     public static class DefaultImpl implements ClickHouseCompressionAlgorithm {
+
         protected int normalize(int level) {
-            return level < 0 ? -1 : level;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new Lz4OutputStream(output, normalize(level), bufferSize, null);
+        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new Lz4InputStream(input);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.LZ4;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class Factory {
+
         private static final ClickHouseCompressionAlgorithm instance = new DefaultImpl();
 
         private Factory() {
@@ -45,7 +45,7 @@ public final class Lz4Support {
     }
 
     public static ClickHouseCompressionAlgorithm getInstance() {
-        return Factory.instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Lz4Support() {

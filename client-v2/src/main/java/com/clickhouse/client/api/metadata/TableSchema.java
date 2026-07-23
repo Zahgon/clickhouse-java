@@ -3,7 +3,6 @@ package com.clickhouse.client.api.metadata;
 import com.clickhouse.data.ClickHouseColumn;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +24,7 @@ public class TableSchema {
     public TableSchema(Collection<ClickHouseColumn> columns) {
         this("", "", "", columns);
     }
+
     public TableSchema(String tableName, String query, String databaseName, Collection<ClickHouseColumn> columns) {
         this.tableName = tableName;
         this.databaseName = databaseName;
@@ -41,121 +41,60 @@ public class TableSchema {
         this.colIndex = colIndexMapBuilder.buildKeepingLast();
     }
 
-    /**
-     * Returns unmodifiable collection of columns.
-     *
-     * @return - collection of columns in the table
-     */
     public List<ClickHouseColumn> getColumns() {
-        return columns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseName() {
-        return databaseName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasDefaults() {
-        return hasDefaults;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getQuery() {
-        return query;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClickHouseColumn getColumnByName(String name) {
-        return columns.get(nameToIndex(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns column by index. Index starts with 1.
-     * @param colIndex - column index;
-     * @return
-     */
     public ClickHouseColumn getColumnByIndex(int colIndex) {
-        return columns.get(colIndex - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Takes absolute index (starting from 0) and returns corresponding column.
-     *
-     * @param index - column index starting from 0
-     * @return - column name
-     */
     public String indexToName(int index) {
-        if (index < 0 || index >= columns.size()) {
-            throw new NoSuchColumnException("Result has no column with index = " + index);
-        }
-        return columns.get(index).getColumnName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Takes absolute index (starting from 1) and return corresponding column.
-     * Equals to {@code indexToName(index - 1}.
-     *
-     * @param index - column index starting from 1
-     * @return - column name.
-     */
     public String columnIndexToName(int index) {
-        return indexToName(index - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Takes column name and return corresponding index (starting from 1).
-     * Equals to {@code nameToIndex(name) + 1}.
-     *
-     * @param name - column name
-     * @return - column index starting from 1
-     */
     public int nameToColumnIndex(String name) {
-        return nameToIndex(name) + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Takes column name and return corresponding index (starting from 0).
-     *
-     * @param name - column name
-     * @return - column index starting from 0
-     */
     public int nameToIndex(String name) {
-        Integer index = colIndex.get(name);
-        if (index == null) {
-            throw new NoSuchColumnException("Result has no column with name '" + name + "'");
-        }
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Looks up for column 1-based index for a column name.
-     * @param columnName - name of column to search
-     * @return column 1-based index of column or -1 if not found
-     */
     public int findColumnIndex(String columnName) {
-        Integer index = colIndex.get(columnName);
-        return index == null ? -1 : index + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String findColumnName(int colIndex) {
-        int lookupIndex = colIndex - 1;
-        if (lookupIndex < 0 || lookupIndex >= columns.size()) {
-            return null;
-        }
-
-        return columns.get(lookupIndex).getColumnName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "TableSchema{" +
-                "tableName='" + tableName + '\'' +
-                ", databaseName='" + databaseName + '\'' +
-                ", columns=" + columns +
-                ", colIndex=" + colIndex +
-                ", hasDefaults=" + hasDefaults +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

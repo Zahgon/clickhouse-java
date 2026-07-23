@@ -17,11 +17,7 @@ public interface DataStreamWriter {
      */
     void onOutput(OutputStream out) throws IOException;
 
-    /**
-     * Is called when client is going to perform a retry.
-     * It is optional to implement this method because most cases there is nothing to reset.
-     * Useful to reset wrapped stream or throw exception to indicate that retry is not supported for a data source.
-     * @throws IOException - when any IO exception happens.
-     */
-    default void onRetry() throws IOException {}
+    default void onRetry() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

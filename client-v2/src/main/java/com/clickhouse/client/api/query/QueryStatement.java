@@ -1,9 +1,7 @@
 package com.clickhouse.client.api.query;
 
-
 /**
  * QueryStatement class is responsible for constructing SQL query statements.
- *
  */
 public class QueryStatement {
 
@@ -14,6 +12,6 @@ public class QueryStatement {
     }
 
     public String getQuery() {
-        return query;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

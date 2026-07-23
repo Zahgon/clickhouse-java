@@ -5,7 +5,6 @@ import com.clickhouse.client.api.data_formats.internal.BinaryStreamReader;
 import com.clickhouse.client.api.metadata.TableSchema;
 import com.clickhouse.client.api.query.QuerySettings;
 import com.clickhouse.data.ClickHouseDataType;
-
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,12 +17,8 @@ public class RowBinaryWithNamesFormatReader extends AbstractBinaryFormatReader {
 
     private List<String> columns = null;
 
-    public RowBinaryWithNamesFormatReader(InputStream inputStream,
-                                          QuerySettings querySettings,
-                                          TableSchema schema,
-                                          BinaryStreamReader.ByteBufferAllocator byteBufferAllocator,
-                                          Map<ClickHouseDataType, Class<?>> typeHintMapping) {
-        super(inputStream, querySettings, schema, byteBufferAllocator,  typeHintMapping);
+    public RowBinaryWithNamesFormatReader(InputStream inputStream, QuerySettings querySettings, TableSchema schema, BinaryStreamReader.ByteBufferAllocator byteBufferAllocator, Map<ClickHouseDataType, Class<?>> typeHintMapping) {
+        super(inputStream, querySettings, schema, byteBufferAllocator, typeHintMapping);
         int nCol = 0;
         try {
             nCol = BinaryStreamReader.readVarInt(input);
@@ -33,7 +28,6 @@ public class RowBinaryWithNamesFormatReader extends AbstractBinaryFormatReader {
         } catch (IOException e) {
             throw new RuntimeException("Failed to read header", e);
         }
-
         if (nCol > 0) {
             columns = new ArrayList<>(nCol);
             try {
@@ -43,20 +37,16 @@ public class RowBinaryWithNamesFormatReader extends AbstractBinaryFormatReader {
             } catch (IOException e) {
                 throw new RuntimeException("Failed to read header", e);
             }
-
             columns = Collections.unmodifiableList(columns);
         }
         readNextRecord();
     }
 
-    public RowBinaryWithNamesFormatReader(InputStream inputStream,
-                                          QuerySettings querySettings,
-                                          TableSchema schema,
-                                          BinaryStreamReader.ByteBufferAllocator byteBufferAllocator) {
+    public RowBinaryWithNamesFormatReader(InputStream inputStream, QuerySettings querySettings, TableSchema schema, BinaryStreamReader.ByteBufferAllocator byteBufferAllocator) {
         this(inputStream, querySettings, schema, byteBufferAllocator, NO_TYPE_HINT_MAPPING);
     }
 
     public List<String> getColumns() {
-        return columns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

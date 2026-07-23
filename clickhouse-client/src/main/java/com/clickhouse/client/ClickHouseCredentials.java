@@ -2,7 +2,6 @@ package com.clickhouse.client;
 
 import java.io.Serializable;
 import java.util.Objects;
-
 import com.clickhouse.data.ClickHouseChecker;
 
 /**
@@ -11,33 +10,22 @@ import com.clickhouse.data.ClickHouseChecker;
  */
 @Deprecated
 public class ClickHouseCredentials implements Serializable {
+
     private static final long serialVersionUID = -8883041793709590486L;
 
     private final String accessToken;
 
     private final String userName;
-    private final String password;
-    // TODO sslCert
 
-    /**
-     * Create credentials from access token.
-     *
-     * @param accessToken access token
-     * @return credentials object for authentication
-     */
+    private final String password;
+
+    // TODO sslCert
     public static ClickHouseCredentials fromAccessToken(String accessToken) {
-        return new ClickHouseCredentials(accessToken);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create credentials from user name and password.
-     *
-     * @param userName user name
-     * @param password password
-     * @return credentials object for authentication
-     */
     public static ClickHouseCredentials fromUserAndPassword(String userName, String password) {
-        return new ClickHouseCredentials(userName, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,68 +47,33 @@ public class ClickHouseCredentials implements Serializable {
      */
     protected ClickHouseCredentials(String userName, String password) {
         this.accessToken = null;
-
         this.userName = ClickHouseChecker.nonBlank(userName, "userName");
         this.password = password != null ? password : "";
     }
 
     public boolean useAccessToken() {
-        return accessToken != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get access token.
-     *
-     * @return access token
-     */
     public String getAccessToken() {
-        if (!useAccessToken()) {
-            throw new IllegalStateException("No access token specified, please use user name and password instead.");
-        }
-        return this.accessToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get user name.
-     *
-     * @return user name
-     */
     public String getUserName() {
-        if (useAccessToken()) {
-            throw new IllegalStateException("No user name and password specified, please use access token instead.");
-        }
-        return this.userName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get password.
-     *
-     * @return password
-     */
     public String getPassword() {
-        if (useAccessToken()) {
-            throw new IllegalStateException("No user name and password specified, please use access token instead.");
-        }
-        return this.password;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(accessToken, userName, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null || obj.getClass() != getClass()) {
-            return false;
-        }
-
-        if (this == obj) {
-            return true;
-        }
-
-        ClickHouseCredentials c = (ClickHouseCredentials) obj;
-        return Objects.equals(accessToken, c.accessToken) && Objects.equals(userName, c.userName)
-                && Objects.equals(password, c.password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

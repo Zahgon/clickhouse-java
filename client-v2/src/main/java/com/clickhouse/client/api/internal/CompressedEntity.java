@@ -5,7 +5,6 @@ import org.apache.commons.compress.compressors.CompressorStreamFactory;
 import org.apache.hc.core5.function.Supplier;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpEntity;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -15,8 +14,11 @@ import java.util.Set;
 public class CompressedEntity implements HttpEntity {
 
     private HttpEntity httpEntity;
+
     private final boolean isResponse;
+
     private final CompressorStreamFactory compressorStreamFactory;
+
     private final String compressionAlgo;
 
     CompressedEntity(HttpEntity httpEntity, boolean isResponse, CompressorStreamFactory compressorStreamFactory) {
@@ -28,75 +30,57 @@ public class CompressedEntity implements HttpEntity {
 
     @Override
     public boolean isRepeatable() {
-        return httpEntity.isRepeatable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getContent() throws IOException, UnsupportedOperationException {
-        if (!isResponse) {
-            throw new UnsupportedOperationException("Unsupported: getting compressed content of request");
-        }
-
-        try {
-            return compressorStreamFactory.createCompressorInputStream(compressionAlgo, httpEntity.getContent());
-        } catch (CompressorException e) {
-            throw new IOException("Failed to create decompressing input stream", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(OutputStream outStream) throws IOException {
-        if (isResponse) {
-            // called by us to get compressed response
-            throw new UnsupportedOperationException("Unsupported: writing compressed response to elsewhere");
-        }
-
-        try (OutputStream compressingStream = compressorStreamFactory.createCompressorOutputStream(compressionAlgo, outStream)){
-            httpEntity.writeTo(compressingStream);
-        } catch (CompressorException e) {
-            throw new IOException("Failed to create compressing output stream", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStreaming() {
-        return httpEntity.isStreaming();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Supplier<List<? extends Header>> getTrailers() {
-        return httpEntity.getTrailers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        httpEntity.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getContentLength() {
-        // compressed request length is unknown even if it is a byte[]
-        return isResponse ? httpEntity.getContentLength() : -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentType() {
-        return httpEntity.getContentType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentEncoding() {
-        return httpEntity.getContentEncoding();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isChunked() {
-        return httpEntity.isChunked();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> getTrailerNames() {
-        return httpEntity.getTrailerNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getCompressionAlgoName(String contentEncoding) {

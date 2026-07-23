@@ -14,7 +14,6 @@ import com.clickhouse.data.value.ClickHouseGeoPointValue;
 import com.clickhouse.data.value.ClickHouseGeoPolygonValue;
 import com.clickhouse.data.value.ClickHouseGeoRingValue;
 import com.google.common.collect.ImmutableList;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.Inet4Address;
@@ -53,30 +52,25 @@ public class MapBackedRecord implements GenericRecord {
     }
 
     public <T> T readValue(int colIndex) {
-        if (colIndex < 1 || colIndex > schema.getColumns().size()) {
-            throw new ClientException("Column index out of bounds: " + colIndex);
-        }
-
-        return (T) record.get(schema.columnIndexToName(colIndex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T readValue(String colName) {
-        return (T) record.get(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getString(String colName) {
-        return dataTypeConverter.convertToString(readValue(colName), schema.getColumnByName(colName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getString(int index) {
-        return getString(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> T readNumberValue(String colName, NumberConverter.NumberType targetType) {
         int colIndex = schema.nameToIndex(colName);
-
         Function<Object, Object> converter = (Function<Object, Object>) columnConverters[colIndex].get(targetType);
         if (converter != null) {
             Object value = readValue(colName);
@@ -84,183 +78,119 @@ public class MapBackedRecord implements GenericRecord {
                 if (targetType == NumberConverter.NumberType.BigInteger || targetType == NumberConverter.NumberType.BigDecimal) {
                     return null;
                 }
-                throw new NullValueException("Column " + colName + " has null value and it cannot be cast to " +
-                        targetType.getTypeName());
+                throw new NullValueException("Column " + colName + " has null value and it cannot be cast to " + targetType.getTypeName());
             }
             return (T) converter.apply(value);
         } else {
             String columnTypeName = schema.getColumnByName(colName).getDataType().name();
-            throw new ClientException("Column '" + colName + "' of type " + columnTypeName +
-                    " cannot be converted to '" + targetType.getTypeName() + "' value");
+            throw new ClientException("Column '" + colName + "' of type " + columnTypeName + " cannot be converted to '" + targetType.getTypeName() + "' value");
         }
     }
 
     @Override
     public byte getByte(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.Byte);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShort(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.Short);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInteger(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.Int);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.Long);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getFloat(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.Float);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getDouble(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.Double);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBoolean(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.Boolean);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger getBigInteger(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.BigInteger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(String colName) {
-        return readNumberValue(colName, NumberConverter.NumberType.BigDecimal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getInstant(String colName) {
-        ClickHouseColumn column =  schema.getColumnByName(colName);
-        int colIndex = column.getColumnIndex();
-        switch (column.getValueDataType()) {
-            case Date:
-            case Date32:
-                LocalDate date = getLocalDate(colIndex);
-                return date == null ? null : Instant.from(date);
-            case Time:
-            case Time64:
-                LocalDateTime time = getLocalDateTime(colName);
-                return time == null ? null : time.toInstant(ZoneOffset.UTC);
-            case DateTime:
-            case DateTime64:
-            case DateTime32:
-                ZonedDateTime zdt = getZonedDateTime(colName);
-                return zdt == null ? null : zdt.toInstant();
-            case Dynamic:
-            case Variant:
-                Object value = readValue(colName);
-                Instant instant = AbstractBinaryFormatReader.objectToInstant(value);
-                if (value == null || instant != null) {
-                    return instant;
-                }
-                break;
-        }
-        throw new ClientException("Column of type " + column.getDataType() + " cannot be converted to Instant");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ZonedDateTime getZonedDateTime(String colName) {
-        return getZonedDateTime(schema.nameToColumnIndex(colName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Duration getDuration(String colName) {
-        Object value = readValue(colName);
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof LocalDateTime) {
-            return DataTypeUtils.localDateTimeToDuration((LocalDateTime) value);
-        } else if (value instanceof TemporalAmount) {
-            return Duration.from((TemporalAmount)value);
-        }
-        throw new ClientException("Column " + colName + " cannot be converted to Duration");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TemporalAmount getTemporalAmount(String colName) {
-        Object value = readValue(colName);
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof LocalDateTime) {
-            return DataTypeUtils.localDateTimeToDuration((LocalDateTime) value);
-        } else if (value instanceof TemporalAmount) {
-            return (TemporalAmount) value;
-        }
-
-        throw new ClientException("Column " + colName + " cannot be converted to TemporalAmount");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet4Address getInet4Address(String colName) {
-        Object val = readValue(colName);
-        return val == null ? null : InetAddressConverter.convertToIpv4((java.net.InetAddress) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet6Address getInet6Address(String colName) {
-        Object val = readValue(colName);
-        return val == null ? null : InetAddressConverter.convertToIpv6((java.net.InetAddress) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UUID getUUID(String colName) {
-        return readValue(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPointValue getGeoPoint(String colName) {
-        Object val = readValue(colName);
-        return val == null ? null : ClickHouseGeoPointValue.of((double[]) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoRingValue getGeoRing(String colName) {
-        Object val = readValue(colName);
-        return val == null ? null : ClickHouseGeoRingValue.of((double[][]) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPolygonValue getGeoPolygon(String colName) {
-        Object val = readValue(colName);
-        return val == null ? null : ClickHouseGeoPolygonValue.of((double[][][]) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoMultiPolygonValue getGeoMultiPolygon(String colName) {
-        Object val = readValue(colName);
-        return val == null ? null : ClickHouseGeoMultiPolygonValue.of((double[][][][]) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public <T> List<T> getList(String colName) {
-        Object value = readValue(colName);
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BinaryStreamReader.ArrayValue) {
-            return ((BinaryStreamReader.ArrayValue) value).asList();
-        } else if (value instanceof List<?>) {
-            return (List<T>) value;
-        } else {
-            throw new ClientException("Column is not of array type");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private <T> T getPrimitiveArray(String colName) {
         BinaryStreamReader.ArrayValue array = readValue(colName);
@@ -276,433 +206,306 @@ public class MapBackedRecord implements GenericRecord {
 
     @Override
     public byte[] getByteArray(String colName) {
-        return getPrimitiveArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] getIntArray(String colName) {
-        return getPrimitiveArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] getLongArray(String colName) {
-        return getPrimitiveArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float[] getFloatArray(String colName) {
-        return getPrimitiveArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double[] getDoubleArray(String colName) {
-        return getPrimitiveArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean[] getBooleanArray(String colName) {
-        return getPrimitiveArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short[] getShortArray(String colName) {
-        return getPrimitiveArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getStringArray(String colName) {
-        Object value = readValue(colName);
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BinaryStreamReader.ArrayValue) {
-            BinaryStreamReader.ArrayValue array = (BinaryStreamReader.ArrayValue) value;
-            if (array.itemType == String.class) {
-                return (String[]) array.getArray();
-            } else if (array.itemType == BinaryStreamReader.EnumValue.class) {
-                BinaryStreamReader.EnumValue[] enumValues = (BinaryStreamReader.EnumValue[]) array.getArray();
-                return Arrays.stream(enumValues).map(BinaryStreamReader.EnumValue::getName).toArray(String[]::new);
-            } else {
-                throw new ClientException("Not an array of strings");
-            }
-        }
-        throw new ClientException("Column is not of array type");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasValue(int colIndex) {
-        String columnName = schema.findColumnName(colIndex);
-        return columnName != null && hasValue(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasValue(String colName) {
-        return record.containsKey(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByte(int index) {
-        return getByte(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShort(int index) {
-        return getShort(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInteger(int index) {
-        return getInteger(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong(int index) {
-        return getLong(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getFloat(int index) {
-        return getFloat(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getDouble(int index) {
-        return getDouble(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBoolean(int index) {
-        return getBoolean(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger getBigInteger(int index) {
-        return getBigInteger(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(int index) {
-        return getBigDecimal(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getInstant(int index) {
-        return getInstant(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ZonedDateTime getZonedDateTime(int index) {
-        ClickHouseColumn column = schema.getColumnByIndex(index);
-        switch (column.getValueDataType()) {
-            case DateTime:
-            case DateTime64:
-            case DateTime32:
-                return readValue(index);
-            case Dynamic:
-            case Variant:
-                Object value = readValue(index);
-                if (value == null) {
-                    return null;
-                } else if (value instanceof ZonedDateTime) {
-                    return (ZonedDateTime) value;
-                }
-                break;
-        }
-        throw new ClientException("Column of type " + column.getDataType() + " cannot be converted to ZonedDateTime");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Duration getDuration(int index) {
-        return getDuration(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TemporalAmount getTemporalAmount(int index) {
-        return readValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet4Address getInet4Address(int index) {
-        Object val = readValue(index);
-        return val == null ? null : InetAddressConverter.convertToIpv4((java.net.InetAddress) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet6Address getInet6Address(int index) {
-        Object val = readValue(index);
-        return val == null ? null : InetAddressConverter.convertToIpv6((java.net.InetAddress) val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UUID getUUID(int index) {
-        return readValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPointValue getGeoPoint(int index) {
-        return getGeoPoint(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoRingValue getGeoRing(int index) {
-        return getGeoRing(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPolygonValue getGeoPolygon(int index) {
-        return getGeoPolygon(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoMultiPolygonValue getGeoMultiPolygon(int index) {
-        return getGeoMultiPolygon(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> List<T> getList(int index) {
-        return getList(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getByteArray(int index) {
-        return getPrimitiveArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] getIntArray(int index) {
-        return getPrimitiveArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] getLongArray(int index) {
-        return getPrimitiveArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float[] getFloatArray(int index) {
-        return getPrimitiveArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double[] getDoubleArray(int index) {
-        return getPrimitiveArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean[] getBooleanArray(int index) {
-        return getPrimitiveArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short[] getShortArray(int index) {
-        return getPrimitiveArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getStringArray(int index) {
-        return getStringArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getObjectArray(String colName) {
-        Object value = readValue(colName);
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BinaryStreamReader.ArrayValue) {
-            return ((BinaryStreamReader.ArrayValue) value).toObjectArray();
-        } else if (value instanceof List<?>) {
-            return ((List<?>) value).toArray(new Object[0]);
-        }
-        throw new ClientException("Column is not of array type");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getObjectArray(int index) {
-        return getObjectArray(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getTuple(int index) {
-        return readValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getTuple(String colName) {
-        return readValue(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getEnum8(String colName) {
-        Object val = readValue(colName);
-        if (val == null) {
-            throw new NullValueException("Column " + colName + " has null value and it cannot be cast to byte");
-        }
-        if (val instanceof BinaryStreamReader.EnumValue) {
-            return ((BinaryStreamReader.EnumValue) val).byteValue();
-        }
-        return (byte) val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getEnum8(int index) {
-        return getEnum8(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getEnum16(String colName) {
-        Object val = readValue(colName);
-        if (val == null) {
-            throw new NullValueException("Column " + colName + " has null value and it cannot be cast to short");
-        }
-        if (val instanceof BinaryStreamReader.EnumValue) {
-            return ((BinaryStreamReader.EnumValue) val).shortValue();
-        }
-        return (short) val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getEnum16(int index) {
-        return getEnum16(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDate getLocalDate(int index) {
-        return getLocalDate(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDate getLocalDate(String colName) {
-        ClickHouseColumn column = schema.getColumnByName(colName);
-        switch(column.getValueDataType()) {
-            case Date:
-            case Date32:
-                return (LocalDate) getObject(colName);
-            case DateTime:
-            case DateTime32:
-            case DateTime64:
-                LocalDateTime dt = getLocalDateTime(colName);
-                return dt == null ? null : dt.toLocalDate();
-            case Dynamic:
-            case Variant:
-                Object value = getObject(colName);
-                LocalDate localDate = AbstractBinaryFormatReader.objectToLocalDate(value);
-                if (value == null || localDate != null) {
-                    return localDate;
-                }
-                break;
-        }
-        throw new ClientException("Column of type " + column.getDataType() + " cannot be converted to LocalDate");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalTime getLocalTime(String colName) {
-        ClickHouseColumn column = schema.getColumnByName(colName);
-        switch(column.getValueDataType()) {
-            case Time:
-            case Time64:
-                LocalDateTime val = (LocalDateTime) getObject(colName);
-                return val == null ? null : val.toLocalTime();
-            case DateTime:
-            case DateTime32:
-            case DateTime64:
-                LocalDateTime dt = getLocalDateTime(colName);
-                return dt == null ? null : dt.toLocalTime();
-            case Dynamic:
-            case Variant:
-                Object value = getObject(colName);
-                LocalTime localTime = AbstractBinaryFormatReader.objectToLocalTime(value);
-                if (value == null || localTime != null) {
-                    return localTime;
-                }
-                break;
-        }
-        throw new ClientException("Column of type " + column.getDataType() + " cannot be converted to LocalTime");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalTime getLocalTime(int index) {
-        return getLocalTime(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDateTime getLocalDateTime(String colName) {
-        ClickHouseColumn column = schema.getColumnByName(colName);
-        switch(column.getValueDataType()) {
-            case Time:
-            case Time64:
-                // Types present wide range of value so LocalDateTime let to access to actual value
-                return (LocalDateTime) getObject(colName);
-            case DateTime:
-            case DateTime32:
-            case DateTime64:
-                ZonedDateTime val = (ZonedDateTime) readValue(colName);
-                return val == null ? null : val.toLocalDateTime();
-            case Dynamic:
-            case Variant:
-                Object value = getObject(colName);
-                LocalDateTime localDateTime = AbstractBinaryFormatReader.objectToLocalDateTime(value);
-                if (value == null || localDateTime != null) {
-                    return localDateTime;
-                }
-                break;
-        }
-        throw new ClientException("Column of type " + column.getDataType() + " cannot be converted to LocalDateTime");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDateTime getLocalDateTime(int index) {
-       return getLocalDateTime(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OffsetDateTime getOffsetDateTime(String colName) {
-        ClickHouseColumn column = schema.getColumnByName(colName);
-        switch(column.getValueDataType()) {
-            case DateTime:
-            case DateTime32:
-            case DateTime64:
-            case Dynamic:
-            case Variant:
-                ZonedDateTime val = getZonedDateTime(colName);
-                return val == null ? null : val.toOffsetDateTime();
-            default:
-                throw new ClientException("Column of type " + column.getDataType() + " cannot be converted to OffsetDataTime");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OffsetDateTime getOffsetDateTime(int index) {
-        return getOffsetDateTime(schema.columnIndexToName(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseBitmap getClickHouseBitmap(String colName) {
-        return readValue(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseBitmap getClickHouseBitmap(int index) {
-        return readValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TableSchema getSchema() {
-        return this.schema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(String colName) {
-        return readValue(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(int index) {
-        return readValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getValues() {
-        return this.record;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

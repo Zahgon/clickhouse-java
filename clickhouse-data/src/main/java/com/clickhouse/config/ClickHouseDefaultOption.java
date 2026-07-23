@@ -2,15 +2,19 @@ package com.clickhouse.config;
 
 import java.io.Serializable;
 import java.util.Locale;
-
 import com.clickhouse.data.ClickHouseChecker;
 
 @Deprecated
 public final class ClickHouseDefaultOption implements ClickHouseOption {
+
     private final String name;
+
     private final String key;
+
     private final Serializable defaultValue;
+
     private final Class<? extends Serializable> clazz;
+
     private final boolean sensitive;
 
     public <T extends Serializable> ClickHouseDefaultOption(String name, T defaultValue) {
@@ -27,31 +31,31 @@ public final class ClickHouseDefaultOption implements ClickHouseOption {
 
     @Override
     public Serializable getDefaultValue() {
-        return defaultValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Serializable> getValueType() {
-        return clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSensitive() {
-        return sensitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String name() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

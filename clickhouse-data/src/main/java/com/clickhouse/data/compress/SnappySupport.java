@@ -3,7 +3,6 @@ package com.clickhouse.data.compress;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-
 import com.clickhouse.data.ClickHouseCompression;
 import com.clickhouse.data.ClickHouseCompressionAlgorithm;
 import com.clickhouse.data.ClickHouseInputStream;
@@ -14,65 +13,58 @@ import com.clickhouse.data.stream.WrappedOutputStream;
 
 @Deprecated
 public final class SnappySupport {
+
     public static class DefaultImpl implements ClickHouseCompressionAlgorithm {
+
         @Override
-        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedOutputStream(stream,
-                    new org.apache.commons.compress.compressors.snappy.SnappyCompressorOutputStream(output, bufferSize),
-                    bufferSize, postCloseAction);
+        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedInputStream(stream,
-                    new org.apache.commons.compress.compressors.snappy.SnappyCompressorInputStream(input,
-                            normalize(level)),
-                    bufferSize, postCloseAction);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.SNAPPY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class PreferredImpl implements ClickHouseCompressionAlgorithm {
+
         public PreferredImpl() {
-            new org.xerial.snappy.Snappy(); // NOSONAR
+            // NOSONAR
+            new org.xerial.snappy.Snappy();
         }
 
         @Override
-        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedOutputStream(stream, new org.xerial.snappy.SnappyOutputStream(output, normalize(level)),
-                    bufferSize, postCloseAction);
+        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            // https://github.com/ClickHouse/ClickHouse/issues/44885
-            return new WrappedInputStream(stream, new org.xerial.snappy.SnappyInputStream(input), bufferSize,
-                    postCloseAction);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.SNAPPY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class Factory {
-        private static final ClickHouseCompressionAlgorithm instance = ClickHouseCompressionAlgorithm
-                .createInstance("snappy_lib_detection", PreferredImpl.class, DefaultImpl.class);
+
+        private static final ClickHouseCompressionAlgorithm instance = ClickHouseCompressionAlgorithm.createInstance("snappy_lib_detection", PreferredImpl.class, DefaultImpl.class);
 
         private Factory() {
         }
     }
 
     static final int MIN_BLOCK_SIZE = 1024;
+
     static final int DEFAULT_BLOCK_SIZE = 32 * 1024;
 
     private static int normalize(int level) {
@@ -80,7 +72,7 @@ public final class SnappySupport {
     }
 
     public static ClickHouseCompressionAlgorithm getInstance() {
-        return Factory.instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SnappySupport() {

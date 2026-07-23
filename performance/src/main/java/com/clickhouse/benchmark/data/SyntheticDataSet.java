@@ -1,7 +1,6 @@
 package com.clickhouse.benchmark.data;
 
 import com.clickhouse.data.format.BinaryStreamUtils;
-
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDateTime;
 import java.util.TimeZone;
@@ -23,12 +22,10 @@ public class SyntheticDataSet {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         dateTimeValues = new LocalDateTime[capacity];
         TimeZone tz = TimeZone.getTimeZone("UTC");
-
         try {
             for (int i = 0; i < capacity; i++) {
                 dateTimeValues[i] = LocalDateTime.now().plusSeconds(i);
                 BinaryStreamUtils.writeDateTime64(out, dateTimeValues[i], 3, tz);
-
             }
         } catch (Exception e) {
             throw new RuntimeException("Failed to generate date time values", e);
@@ -41,10 +38,10 @@ public class SyntheticDataSet {
     private byte[] dateTimeValuesRowBinary;
 
     public LocalDateTime[] getDateTimeValues() {
-        return dateTimeValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getDateTimeValuesRowBinaryStream() {
-        return dateTimeValuesRowBinary;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

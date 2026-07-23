@@ -4,7 +4,6 @@ import com.clickhouse.data.ClickHouseCityHash;
 import net.jpountz.lz4.LZ4Compressor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
@@ -12,7 +11,9 @@ import java.nio.ByteBuffer;
 public class ClickHouseLZ4OutputStream extends OutputStream {
 
     private static Logger LOG = LoggerFactory.getLogger(ClickHouseLZ4OutputStream.class);
-    public static final int UNCOMPRESSED_BUFF_SIZE = 64 * 1024; // 64K is most optimal for LZ4 compression
+
+    // 64K is most optimal for LZ4 compression
+    public static final int UNCOMPRESSED_BUFF_SIZE = 64 * 1024;
 
     private final ByteBuffer inBuffer;
 
@@ -20,12 +21,12 @@ public class ClickHouseLZ4OutputStream extends OutputStream {
 
     private final LZ4Compressor compressor;
 
-    private byte tmpBuffer[] = new byte[1];
+    private byte[] tmpBuffer = new byte[1];
 
     private final ByteBuffer compressedBuffer;
 
-    private static int HEADER_LEN = 15; // 9 bytes for header, 6 bytes for checksum
-
+    // 9 bytes for header, 6 bytes for checksum
+    private static int HEADER_LEN = 15;
 
     public ClickHouseLZ4OutputStream(OutputStream out, LZ4Compressor compressor, int bufferSize) {
         super();
@@ -38,81 +39,30 @@ public class ClickHouseLZ4OutputStream extends OutputStream {
 
     @Override
     public void write(int b) throws IOException {
-        if (inBuffer.remaining() == 0) {
-            flush();
-        }
-        inBuffer.put((byte) b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(byte[] b) throws IOException {
-        if (b.length == 1) {
-            write(b[0]);
-        } else {
-            write(b, 0, b.length);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void write( byte[] b, int off, int len) throws IOException {
-        if (b == null) {
-            throw new NullPointerException("b is null");
-        } else if (off < 0) {
-            throw new IndexOutOfBoundsException("off is negative");
-        } else if (len < 0) {
-            throw new IndexOutOfBoundsException("len is negative");
-        } else if (off + len > b.length) {
-            throw new IndexOutOfBoundsException("off + len is greater than b.length");
-        } else if (len == 0) {
-            return;
-        }
-
-        int writtenBytes = 0;
-        do {
-            if (inBuffer.remaining() == 0) {
-                flush(); // flush will make inBuffer clear
-            }
-            int remaining = Math.min(len - writtenBytes, inBuffer.remaining());
-            inBuffer.put(b, off + writtenBytes, remaining);
-            writtenBytes += remaining;
-        } while (writtenBytes < len);
+    public void write(byte[] b, int off, int len) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flush() throws IOException {
-        if (inBuffer.position() > 0) {
-            compressedBuffer.clear();
-            compressedBuffer.put(16, ClickHouseLZ4InputStream.MAGIC);
-            int uncompressedLen = inBuffer.position();
-            inBuffer.flip();
-            int compressed = compressor.compress(inBuffer, 0, uncompressedLen, compressedBuffer, 25,
-                    compressedBuffer.remaining() - 25);
-            int compressedSizeWithHeader = compressed + 9;
-            ClickHouseLZ4InputStream.setInt32(compressedBuffer.array(), 17, compressedSizeWithHeader); // compressed size with header
-            ClickHouseLZ4InputStream.setInt32(compressedBuffer.array(), 21, uncompressedLen); // uncompressed size
-            long[] hash = ClickHouseCityHash.cityHash128(compressedBuffer.array(), 16, compressedSizeWithHeader);
-            setInt64(compressedBuffer.array(), 0, hash[0]);
-            setInt64(compressedBuffer.array(), 8, hash[1]);
-            compressedBuffer.flip();
-            out.write(compressedBuffer.array(), 0, compressed + 25);
-            inBuffer.clear();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     static void setInt64(byte[] bytes, int offset, long value) {
-        bytes[offset] = (byte) (0xFF & value);
-        bytes[offset + 1] = (byte) (0xFF & (value >> 8));
-        bytes[offset + 2] = (byte) (0xFF & (value >> 16));
-        bytes[offset + 3] = (byte) (0xFF & (value >> 24));
-        bytes[offset + 4] = (byte) (0xFF & (value >> 32));
-        bytes[offset + 5] = (byte) (0xFF & (value >> 40));
-        bytes[offset + 6] = (byte) (0xFF & (value >> 48));
-        bytes[offset + 7] = (byte) (0xFF & (value >> 56));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     @Override
     public void close() throws IOException {
-        flush();
-        out.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

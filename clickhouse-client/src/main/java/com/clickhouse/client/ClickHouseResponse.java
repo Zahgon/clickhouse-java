@@ -12,7 +12,6 @@ import java.util.Spliterators;
 import java.util.TimeZone;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import com.clickhouse.client.config.ClickHouseClientOption;
 import com.clickhouse.data.ClickHouseChecker;
 import com.clickhouse.data.ClickHouseColumn;
@@ -38,49 +37,50 @@ import com.clickhouse.data.ClickHouseRecord;
  */
 @Deprecated
 public interface ClickHouseResponse extends AutoCloseable, Serializable {
+
     /**
      * Empty response that can never be closed.
      */
     ClickHouseResponse EMPTY = new ClickHouseResponse() {
+
         @Override
         public List<ClickHouseColumn> getColumns() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseResponseSummary getSummary() {
-            return ClickHouseResponseSummary.EMPTY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseInputStream getInputStream() {
-            return ClickHouseInputStream.empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterable<ClickHouseRecord> records() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <T> Iterable<T> records(Class<T> objClass) {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void close() {
-            // do nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isClosed() {
-            // ensure the instance is "stateless"
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public TimeZone getTimeZone() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -109,39 +109,16 @@ public interface ClickHouseResponse extends AutoCloseable, Serializable {
      */
     ClickHouseInputStream getInputStream();
 
-    /**
-     * Returns a server timezone if it is returned by server in a header {@code X-ClickHouse-Timezone } or
-     * other way. If not, it returns null
-     * @return server timezone from server response or null
-     */
     default TimeZone getTimeZone() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the first record only. Please use {@link #records()} instead if you need
-     * to access the rest of records.
-     *
-     * @return the first record
-     * @throws NoSuchElementException when there's no record at all
-     * @throws UncheckedIOException   when failed to read data(e.g. deserialization)
-     */
     default ClickHouseRecord firstRecord() {
-        return records().iterator().next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the first record as mapped object. Please use {@link #records(Class)}
-     * instead if you need to access the rest of records.
-     * 
-     * @param <T>      type of the mapped object
-     * @param objClass non-null class of the mapped object
-     * @return mapped object of the first record
-     * @throws NoSuchElementException when there's no record at all
-     * @throws UncheckedIOException   when failed to read data(e.g. deserialization)
-     */
     default <T> T firstRecord(Class<T> objClass) {
-        return records(objClass).iterator().next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,40 +144,16 @@ public interface ClickHouseResponse extends AutoCloseable, Serializable {
      */
     <T> Iterable<T> records(Class<T> objClass);
 
-    /**
-     * Pipes the contents of this response into the given output stream. Keep in
-     * mind that it's caller's responsibility to flush and close the output stream.
-     *
-     * @param output     non-null output stream, which will remain open
-     * @param bufferSize buffer size, 0 or negative value will be treated as
-     *                   {@link ClickHouseClientOption#BUFFER_SIZE}
-     * @throws IOException when error occurred reading or writing data
-     */
     default void pipe(OutputStream output, int bufferSize) throws IOException {
-        ClickHouseInputStream.pipe(getInputStream(), ClickHouseChecker.nonNull(output, "output"),
-                ClickHouseDataConfig.getBufferSize(bufferSize,
-                        (int) ClickHouseClientOption.BUFFER_SIZE.getDefaultValue(),
-                        (int) ClickHouseClientOption.MAX_BUFFER_SIZE.getDefaultValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets stream of records to process.
-     *
-     * @return stream of records
-     */
     default Stream<ClickHouseRecord> stream() {
-        return StreamSupport.stream(Spliterators.spliteratorUnknownSize(records().iterator(),
-                Spliterator.IMMUTABLE | Spliterator.NONNULL | Spliterator.ORDERED), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets stream of mapped objects to process.
-     *
-     * @return stream of mapped objects
-     */
     default <T> Stream<T> stream(Class<T> objClass) {
-        return StreamSupport.stream(Spliterators.spliteratorUnknownSize(records(objClass).iterator(),
-                Spliterator.IMMUTABLE | Spliterator.NONNULL | Spliterator.ORDERED), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override

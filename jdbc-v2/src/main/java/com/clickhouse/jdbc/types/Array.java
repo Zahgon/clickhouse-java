@@ -6,7 +6,6 @@ import com.clickhouse.jdbc.internal.ExceptionUtils;
 import com.clickhouse.jdbc.internal.JdbcUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.sql.JDBCType;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -14,14 +13,22 @@ import java.sql.SQLFeatureNotSupportedException;
 import java.util.Map;
 
 public class Array implements java.sql.Array {
+
     private static final Logger log = LoggerFactory.getLogger(Array.class);
 
     private final ClickHouseColumn column;
+
     private Object[] array;
-    private final int type; //java.sql.Types
+
+    //java.sql.Types
+    private final int type;
+
     private final String elementTypeName;
+
     private boolean valid;
+
     private final ClickHouseDataType baseDataType;
+
     private ArrayResultSet arrayResultSet;
 
     public Array(ClickHouseColumn column, Object[] elements) throws SQLException {
@@ -35,88 +42,66 @@ public class Array implements java.sql.Array {
     }
 
     public ClickHouseDataType getBaseDataType() {
-        return baseDataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNestedLevel() {
-        return column.getArrayNestedLevel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBaseTypeName() throws SQLException {
-        ensureValid();
-        return elementTypeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getBaseType() throws SQLException {
-        ensureValid();
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getArray() throws SQLException {
-        ensureValid();
-        return array;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getArray(Map<String, Class<?>> map) throws SQLException {
-        throw new SQLFeatureNotSupportedException("getArray(Map<String, Class<?>>) is not supported", ExceptionUtils.SQL_STATE_FEATURE_NOT_SUPPORTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getArray(long index, int count) throws SQLException {
-        ensureValid();
-        if (index < 0) {
-            throw new SQLException("Index cannot be negative");
-        }
-        if (count < 0) {
-            throw new SQLException("Count cannot be negative");
-        }
-        if (array == null || count > (array.length - index)) {
-            throw new SQLException("Not enough elements after index " + index);
-        }
-
-        Object[] smallerArray = new Object[count];
-        System.arraycopy(array, (int) index, smallerArray, 0, count);
-        return smallerArray;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getArray(long index, int count, Map<String, Class<?>> map) throws SQLException {
-        throw new SQLFeatureNotSupportedException("getArray(long, int, Map<String, Class<?>>) is not supported", ExceptionUtils.SQL_STATE_FEATURE_NOT_SUPPORTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized ResultSet getResultSet() throws SQLException {
-        ensureValid();
-        if (arrayResultSet == null) {
-            arrayResultSet = new ArrayResultSet(array, column);
-        }
-        return arrayResultSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getResultSet(Map<String, Class<?>> map) throws SQLException {
-        throw new SQLFeatureNotSupportedException("getResultSet(Map<String, Class<?>>) is not supported", ExceptionUtils.SQL_STATE_FEATURE_NOT_SUPPORTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getResultSet(long index, int count) throws SQLException {
-        ensureValid();
-        return new ArrayResultSet(getArray(index, count), column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getResultSet(long index, int count, Map<String, Class<?>> map) throws SQLException {
-        throw new SQLFeatureNotSupportedException("getResultSet(long, int, Map<String, Class<?>>) is not supported", ExceptionUtils.SQL_STATE_FEATURE_NOT_SUPPORTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void free() throws SQLException {
-        valid = false;
-        array = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void ensureValid() throws SQLException {
@@ -127,13 +112,6 @@ public class Array implements java.sql.Array {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        Array other = (Array) obj;
-        return type == other.type && java.util.Arrays.equals(array, other.array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

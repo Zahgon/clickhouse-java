@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-
 import com.clickhouse.data.value.ClickHouseEmptyValue;
 
 /**
@@ -13,7 +12,9 @@ import com.clickhouse.data.value.ClickHouseEmptyValue;
 @Deprecated
 @FunctionalInterface
 public interface ClickHouseDeserializer {
+
     static class CompositeDeserializer implements ClickHouseDeserializer {
+
         protected final ClickHouseDeserializer[] deserializers;
 
         protected CompositeDeserializer(ClickHouseDeserializer[] deserializers) {
@@ -22,14 +23,7 @@ public interface ClickHouseDeserializer {
 
         @Override
         public ClickHouseValue deserialize(ClickHouseValue ref, ClickHouseInputStream input) throws IOException {
-            ClickHouseValue v = null;
-            for (int i = 0, len = deserializers.length; i < len; i++) {
-                v = deserializers[i].deserialize(ref, input);
-                if (v != null) {
-                    break;
-                }
-            }
-            return v;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -48,47 +42,12 @@ public interface ClickHouseDeserializer {
 
     static String TYPE_NAME = "Deserializer";
 
-    /**
-     * Creates composite deserializer.
-     *
-     * @param first first deserializer
-     * @param more  other deserializers
-     * @return composite deserializer
-     */
     static ClickHouseDeserializer of(ClickHouseDeserializer first, ClickHouseDeserializer... more) {
-        List<ClickHouseDeserializer> list = new LinkedList<>();
-        if (first != null) {
-            list.add(first);
-        }
-
-        if (more != null) {
-            for (int i = 0, len = more.length; i < len; i++) {
-                ClickHouseDeserializer d = more[i];
-                if (d != null) {
-                    list.add(d);
-                }
-            }
-        }
-        if (list.isEmpty()) {
-            return EMPTY_VALUE;
-        }
-
-        return new CompositeDeserializer(list.toArray(new ClickHouseDeserializer[0]));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ClickHouseDeserializer of(List<ClickHouseDeserializer> list) {
-        if (list == null) {
-            return EMPTY_VALUE;
-        }
-
-        for (Iterator<ClickHouseDeserializer> it = list.iterator(); it.hasNext();) {
-            ClickHouseDeserializer d = it.next();
-            if (d == null) {
-                it.remove();
-            }
-        }
-
-        return list.isEmpty() ? EMPTY_VALUE : new CompositeDeserializer(list.toArray(new ClickHouseDeserializer[0]));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

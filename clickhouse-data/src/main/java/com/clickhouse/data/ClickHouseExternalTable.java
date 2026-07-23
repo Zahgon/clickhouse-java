@@ -15,160 +15,103 @@ import java.util.List;
  */
 @Deprecated
 public class ClickHouseExternalTable implements Serializable {
+
     public static class Builder {
+
         private String name;
+
         private ClickHouseDeferredValue<InputStream> content;
+
         private ClickHouseCompression compression;
+
         private int compressionLevel;
+
         private ClickHouseFormat format;
+
         private List<ClickHouseColumn> columns;
+
         private boolean asTempTable;
 
         protected Builder() {
             columns = new LinkedList<>();
-
             compressionLevel = ClickHouseDataConfig.DEFAULT_WRITE_COMPRESS_LEVEL;
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder compression(ClickHouseCompression compression) {
-            return compression(compression, ClickHouseDataConfig.DEFAULT_WRITE_COMPRESS_LEVEL);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder compression(ClickHouseCompression compression, int compressionLevel) {
-            this.compression = compression;
-            this.compressionLevel = compressionLevel;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(ClickHousePassThruStream stream) {
-            if (stream == null || !stream.hasInput()) {
-                throw new IllegalArgumentException("Non-null pass-thru stream with input is required");
-            }
-
-            this.compression = ClickHouseCompression.NONE;
-            this.compressionLevel = ClickHouseDataConfig.DEFAULT_WRITE_COMPRESS_LEVEL;
-            this.content = ClickHouseDeferredValue.of(stream.getInputStream(), InputStream.class);
-            if (stream.hasFormat()) {
-                this.format = stream.getFormat();
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(InputStream content) {
-            if (ClickHouseChecker.nonNull(content, "content") instanceof ClickHouseInputStream) {
-                return content((ClickHouseInputStream) content);
-            }
-
-            this.content = ClickHouseDeferredValue.of(content, InputStream.class);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(ClickHouseInputStream input) {
-            if (ClickHouseChecker.nonNull(input, ClickHouseInputStream.TYPE_NAME).hasUnderlyingStream()) {
-                ClickHousePassThruStream stream = input.getUnderlyingStream();
-                this.compression = ClickHouseCompression.NONE;
-                this.compressionLevel = ClickHouseDataConfig.DEFAULT_WRITE_COMPRESS_LEVEL;
-                this.content = ClickHouseDeferredValue.of(stream.getInputStream(), InputStream.class);
-            } else {
-                this.content = ClickHouseDeferredValue.of(input, InputStream.class);
-            }
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets deferred content.
-         *
-         * @param content non-null deferred content
-         * @return this builder
-         */
         public Builder content(ClickHouseDeferredValue<InputStream> content) {
-            this.content = ClickHouseChecker.nonNull(content, "Content");
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(String file) {
-            final String fileName = ClickHouseChecker.nonEmpty(file, "File");
-            this.content = ClickHouseDeferredValue.of(() -> {
-                try {
-                    return ClickHouseUtils.getFileInputStream(fileName);
-                } catch (FileNotFoundException e) {
-                    throw new IllegalArgumentException(e.getMessage());
-                }
-            });
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder format(String format) {
-            if (!ClickHouseChecker.isNullOrBlank(format)) {
-                this.format = ClickHouseFormat.valueOf(format);
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder format(ClickHouseFormat format) {
-            this.format = format;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addColumn(String name, String type) {
-            this.columns.add(ClickHouseColumn.of(name, type));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder removeColumn(String name) {
-            Iterator<ClickHouseColumn> iterator = columns.iterator();
-            while (iterator.hasNext()) {
-                ClickHouseColumn c = iterator.next();
-                if (c.getColumnName().equals(name)) {
-                    iterator.remove();
-                }
-            }
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder removeColumn(ClickHouseColumn column) {
-            this.columns.remove(column);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder columns(String columns) {
-            return !ClickHouseChecker.isNullOrBlank(columns) ? columns(ClickHouseColumn.parse(columns)) : this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder columns(Collection<ClickHouseColumn> columns) {
-            if (columns != null) {
-                for (ClickHouseColumn c : columns) {
-                    this.columns.add(c);
-                }
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder asTempTable() {
-            asTempTable = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder asExternalTable() {
-            asTempTable = false;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ClickHouseExternalTable build() {
-            return new ClickHouseExternalTable(name, content, compression, compressionLevel, format, columns,
-                    asTempTable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long serialVersionUID = -5395148151046691946L;
@@ -176,20 +119,23 @@ public class ClickHouseExternalTable implements Serializable {
     public static final String TYPE_NAME = "ExternalTable";
 
     private final String name;
+
     private final ClickHouseDeferredValue<InputStream> content;
+
     private final ClickHouseCompression compression;
+
     private final int compressionLevel;
+
     private final ClickHouseFormat format;
+
     private final List<ClickHouseColumn> columns;
+
     private final boolean asTempTable;
 
     private final String structure;
 
-    protected ClickHouseExternalTable(String name, ClickHouseDeferredValue<InputStream> content,
-            ClickHouseCompression compression, int compressionLevel, ClickHouseFormat format,
-            Collection<ClickHouseColumn> columns, boolean asTempTable) {
+    protected ClickHouseExternalTable(String name, ClickHouseDeferredValue<InputStream> content, ClickHouseCompression compression, int compressionLevel, ClickHouseFormat format, Collection<ClickHouseColumn> columns, boolean asTempTable) {
         this.name = name == null ? "" : name.trim();
-
         if (compression == null) {
             compression = ClickHouseCompression.fromFileName(this.name);
             this.compression = compression == null ? ClickHouseCompression.NONE : compression;
@@ -198,17 +144,11 @@ public class ClickHouseExternalTable implements Serializable {
         }
         this.compressionLevel = compressionLevel;
         this.format = format == null ? ClickHouseFormat.TabSeparated : format;
-
         if (content == null) {
             throw new IllegalArgumentException("Non-null content is required");
         }
-        this.content = compression == ClickHouseCompression.NONE ? content
-                // unfortunately ClickHouse does not support compressed external data
-                : ClickHouseDeferredValue
-                        .of(() -> ClickHouseInputStream.of(content.get(),
-                                ClickHouseDataConfig.getDefaultReadBufferSize(), this.compression,
-                                this.compressionLevel, null));
-
+        this.content = compression == ClickHouseCompression.NONE ? content : // unfortunately ClickHouse does not support compressed external data
+        ClickHouseDeferredValue.of(() -> ClickHouseInputStream.of(content.get(), ClickHouseDataConfig.getDefaultReadBufferSize(), this.compression, this.compressionLevel, null));
         int size = columns == null ? 0 : columns.size();
         if (size == 0) {
             this.columns = Collections.emptyList();
@@ -223,43 +163,42 @@ public class ClickHouseExternalTable implements Serializable {
             this.columns = Collections.unmodifiableList(list);
             this.structure = builder.deleteCharAt(builder.length() - 1).toString();
         }
-
         this.asTempTable = asTempTable;
     }
 
     public boolean hasName() {
-        return !name.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InputStream getContent() {
-        return content.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClickHouseCompression getCompression() {
-        return compression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCompressionLevel() {
-        return compressionLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClickHouseFormat getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ClickHouseColumn> getColumns() {
-        return columns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTempTable() {
-        return asTempTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStructure() {
-        return structure;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

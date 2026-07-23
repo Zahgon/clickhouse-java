@@ -8,34 +8,29 @@ public class PojoWithJSON {
     private String eventPayload;
 
     public String getEventPayload() {
-        return eventPayload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventPayload(String eventPayload) {
-        this.eventPayload = eventPayload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        PojoWithJSON that = (PojoWithJSON) o;
-        return Objects.equals(eventPayload, that.eventPayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(eventPayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "PojoWithJSON{" +
-                "eventPayload='" + eventPayload + '\'' +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String createTable(String tableName) {
-        return "CREATE TABLE " + tableName + " (eventPayload JSON) ENGINE = MergeTree() ORDER BY tuple()";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

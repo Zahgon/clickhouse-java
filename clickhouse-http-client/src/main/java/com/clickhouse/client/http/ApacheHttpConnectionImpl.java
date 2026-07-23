@@ -54,7 +54,6 @@ import org.apache.hc.core5.ssl.SSLContexts;
 import org.apache.hc.core5.util.TimeValue;
 import org.apache.hc.core5.util.Timeout;
 import org.apache.hc.core5.util.VersionInfo;
-
 import javax.net.ssl.SNIHostName;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLException;
@@ -86,27 +85,22 @@ import java.util.concurrent.TimeUnit;
  */
 @Deprecated
 public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
+
     private static final Logger log = LoggerFactory.getLogger(ApacheHttpConnectionImpl.class);
 
     private final CloseableHttpClient client;
 
-    protected ApacheHttpConnectionImpl(ClickHouseNode server, ClickHouseRequest<?> request, ExecutorService executor)
-            throws IOException {
+    protected ApacheHttpConnectionImpl(ClickHouseNode server, ClickHouseRequest<?> request, ExecutorService executor) throws IOException {
         super(server, request, Collections.emptyMap());
-
         client = newConnection(config);
     }
 
     private CloseableHttpClient newConnection(ClickHouseConfig c) throws IOException {
-        final ClickHouseSocketFactory socketFactory = AbstractSocketClient.getCustomSocketFactory(
-                c.getCustomSocketFactory(), ApacheHttpClientSocketFactory.instance, PlainConnectionSocketFactory.class);
-
-        RegistryBuilder<ConnectionSocketFactory> r = RegistryBuilder.<ConnectionSocketFactory>create()
-                .register("http", socketFactory.create(c, PlainConnectionSocketFactory.class));
+        final ClickHouseSocketFactory socketFactory = AbstractSocketClient.getCustomSocketFactory(c.getCustomSocketFactory(), ApacheHttpClientSocketFactory.instance, PlainConnectionSocketFactory.class);
+        RegistryBuilder<ConnectionSocketFactory> r = RegistryBuilder.<ConnectionSocketFactory>create().register("http", socketFactory.create(c, PlainConnectionSocketFactory.class));
         if (c.isSsl()) {
             r.register("https", socketFactory.create(c, SSLConnectionSocketFactory.class));
         }
-
         long connectionTTL = config.getLongOption(ClickHouseClientOption.CONNECTION_TTL);
         log.debug("Connection TTL: %d ms", connectionTTL);
         String poolReuseStrategy = c.getStrOption(ClickHouseHttpOption.CONNECTION_REUSE_STRATEGY);
@@ -119,22 +113,18 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
             }
         }
         log.debug("Connection reuse strategy: %s", poolReusePolicy.name());
-        HttpConnectionManager connManager = new HttpConnectionManager(r.build(), c, PoolConcurrencyPolicy.LAX,
-                poolReusePolicy, TimeValue.ofMilliseconds(connectionTTL), c.getReadBufferSize());
+        HttpConnectionManager connManager = new HttpConnectionManager(r.build(), c, PoolConcurrencyPolicy.LAX, poolReusePolicy, TimeValue.ofMilliseconds(connectionTTL), c.getReadBufferSize());
         int maxConnection = config.getIntOption(ClickHouseHttpOption.MAX_OPEN_CONNECTIONS);
-
-        connManager.setMaxTotal(Integer.MAX_VALUE); // unlimited on global level
+        // unlimited on global level
+        connManager.setMaxTotal(Integer.MAX_VALUE);
         connManager.setDefaultMaxPerRoute(maxConnection);
-
-        HttpClientBuilder builder = HttpClientBuilder.create().setConnectionManager(connManager)
-                .disableContentCompression();
+        HttpClientBuilder builder = HttpClientBuilder.create().setConnectionManager(connManager).disableContentCompression();
         long timeout = c.getLongOption(ClickHouseHttpOption.KEEP_ALIVE_TIMEOUT);
         if (timeout > 0) {
             builder.setKeepAliveStrategy((response, context) -> TimeValue.ofMilliseconds(timeout));
         }
         if (c.getProxyType() == ClickHouseProxyType.HTTP) {
             builder.setProxy(new HttpHost(c.getProxyHost(), c.getProxyPort()));
-
             if (c.getProxyUserName() != null && c.getProxyUserName() != "") {
                 AuthScope authScope = new AuthScope(c.getProxyHost(), c.getProxyPort());
                 UsernamePasswordCredentials credentials = new UsernamePasswordCredentials(c.getProxyUserName(), c.getProxyPassword());
@@ -146,8 +136,7 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
         return builder.build();
     }
 
-    private ClickHouseHttpResponse buildResponse(ClickHouseConfig config, CloseableHttpResponse response,
-            ClickHouseOutputStream output, Runnable postCloseAction) throws IOException {
+    private ClickHouseHttpResponse buildResponse(ClickHouseConfig config, CloseableHttpResponse response, ClickHouseOutputStream output, Runnable postCloseAction) throws IOException {
         // X-ClickHouse-Server-Display-Name: xxx
         // X-ClickHouse-Query-Id: xxx
         // X-ClickHouse-Format: RowBinaryWithNamesAndTypes
@@ -156,8 +145,7 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
         // {"read_rows":"0","read_bytes":"0","written_rows":"0","written_bytes":"0","total_rows_to_read":"0"}
         String displayName = getResponseHeader(response, ClickHouseHttpProto.HEADER_SRV_DISPLAY_NAME, server.getHost());
         String queryId = getResponseHeader(response, ClickHouseHttpProto.HEADER_QUERY_ID, "");
-        String summary= getResponseHeader(response, ClickHouseHttpProto.HEADER_SRV_SUMMARY, "{}");
-
+        String summary = getResponseHeader(response, ClickHouseHttpProto.HEADER_SRV_SUMMARY, "{}");
         ClickHouseFormat format = config.getFormat();
         TimeZone timeZone = config.getServerTimeZone();
         boolean hasCustomOutput = output != null && output.getUnderlyingStream().hasOutput();
@@ -170,10 +158,8 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
                 hasQueryResult = true;
             }
             String tzValue = getResponseHeader(response, ClickHouseHttpProto.HEADER_TIMEZONE, "");
-            timeZone = !ClickHouseChecker.isNullOrEmpty(tzValue) ? TimeZone.getTimeZone(tzValue)
-                    : timeZone;
+            timeZone = !ClickHouseChecker.isNullOrEmpty(tzValue) ? TimeZone.getTimeZone(tzValue) : timeZone;
         }
-
         final InputStream source;
         final Runnable action;
         if (output != null) {
@@ -192,11 +178,7 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
             source = response.getEntity().getContent();
             action = postCloseAction;
         }
-        return new ClickHouseHttpResponse(this,
-                hasCustomOutput ? ClickHouseInputStream.of(source, config.getReadBufferSize(), action)
-                        : (hasQueryResult ? ClickHouseClient.getAsyncResponseInputStream(config, source, action)
-                                : ClickHouseClient.getResponseInputStream(config, source, action)),
-                displayName, queryId, summary, format, timeZone);
+        return new ClickHouseHttpResponse(this, hasCustomOutput ? ClickHouseInputStream.of(source, config.getReadBufferSize(), action) : (hasQueryResult ? ClickHouseClient.getAsyncResponseInputStream(config, source, action) : ClickHouseClient.getResponseInputStream(config, source, action)), displayName, queryId, summary, format, timeZone);
     }
 
     private String getResponseHeader(CloseableHttpResponse response, String header, String defaultValue) {
@@ -206,7 +188,6 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
 
     private void setHeaders(HttpRequest request, Map<String, String> headers) {
         headers = mergeHeaders(headers);
-
         if (headers != null && !headers.isEmpty()) {
             for (Map.Entry<String, String> header : headers.entrySet()) {
                 request.setHeader(header.getKey(), header.getValue());
@@ -219,43 +200,31 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
         if (response.getCode() == HttpURLConnection.HTTP_OK && errorCode == null) {
             return;
         }
-
         final Header serverName = response.getFirstHeader(ClickHouseHttpProto.HEADER_SRV_DISPLAY_NAME);
         if (response.getEntity() == null) {
-            throw new ConnectException(
-                    ClickHouseUtils.format("HTTP response %d %s(code %s returned from server %s)",
-                            response.getCode(), response.getReasonPhrase(),
-                            errorCode == null ? null : errorCode.getValue(),
-                            serverName == null ? null : serverName.getValue()));
+            throw new ConnectException(ClickHouseUtils.format("HTTP response %d %s(code %s returned from server %s)", response.getCode(), response.getReasonPhrase(), errorCode == null ? null : errorCode.getValue(), serverName == null ? null : serverName.getValue()));
         }
-
         String errorMsg;
-
         int bufferSize = config.getReadBufferSize();
         ByteArrayOutputStream output = new ByteArrayOutputStream(bufferSize);
         ClickHouseInputStream.pipe(response.getEntity().getContent(), output, bufferSize);
         byte[] bytes = output.toByteArray();
-
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-                ClickHouseClient.getResponseInputStream(config, new ByteArrayInputStream(bytes), null),
-                StandardCharsets.UTF_8))) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(ClickHouseClient.getResponseInputStream(config, new ByteArrayInputStream(bytes), null), StandardCharsets.UTF_8))) {
             StringBuilder builder = new StringBuilder();
             while ((errorMsg = reader.readLine()) != null) {
                 builder.append(errorMsg).append('\n');
             }
             errorMsg = builder.toString();
         } catch (IOException e) {
-            errorMsg = parseErrorFromException(errorCode != null ? errorCode.getValue() : null,
-                    serverName != null ? serverName.getValue() : null, e, bytes);
+            errorMsg = parseErrorFromException(errorCode != null ? errorCode.getValue() : null, serverName != null ? serverName.getValue() : null, e, bytes);
         }
         if (errorMsg != null && errorMsg.isEmpty()) {
             // if we have both errorCode and serverName, we can wrap them into the exception message ????
-            if (errorCode != null && serverName != null ) {
+            if (errorCode != null && serverName != null) {
                 String errorCodeValue = errorCode.getValue();
                 String serverNameValue = serverName.getValue();
                 if (errorCodeValue != null && serverNameValue != null) {
-                    throw new IOException(
-                            ClickHouseUtils.format("Code: %s, server: %s, %s", errorCodeValue, serverNameValue, response.toString()));
+                    throw new IOException(ClickHouseUtils.format("Code: %s, server: %s, %s", errorCodeValue, serverNameValue, response.toString()));
                 }
             }
         }
@@ -264,114 +233,41 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
 
     @Override
     protected final String getDefaultUserAgent() {
-        return HttpConnectionManager.USER_AGENT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isReusable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected ClickHouseHttpResponse post(ClickHouseConfig config, String sql, ClickHouseInputStream data,
-            List<ClickHouseExternalTable> tables, ClickHouseOutputStream output, String url,
-            Map<String, String> headers, Runnable postCloseAction) throws IOException {
-        HttpPost post = new HttpPost(url == null ? this.url : url);
-        setHeaders(post, headers);
-        byte[] boundary = null;
-        String contentType = "text/plain; charset=UTF-8";
-        if (tables != null && !tables.isEmpty()) {
-            String uuid = rm.createUniqueId();
-            contentType = "multipart/form-data; boundary=".concat(uuid);
-            boundary = uuid.getBytes(StandardCharsets.US_ASCII);
-        }
-        post.setHeader("Content-Type", contentType);
-
-        String contentEncoding = headers == null ? null : headers.getOrDefault("content-encoding", null);
-        ClickHouseHttpEntity postBody = new ClickHouseHttpEntity(config, contentType, contentEncoding, boundary,
-                sql, data, tables);
-        post.setEntity(postBody);
-        CloseableHttpResponse response = null;
-
-        int retryAttempts = config.getBoolOption(ClickHouseHttpOption.AHC_RETRY_ON_FAILURE) ? 2 : 1;
-        for (int attempt = 0; attempt < retryAttempts; attempt++) {
-            boolean isLastAttempt = attempt == retryAttempts - 1;
-            log.debug("HTTP request attempt " + attempt);
-            try {
-                response = client.execute(post);
-
-                if (!isLastAttempt && (response.getCode() == HttpURLConnection.HTTP_UNAVAILABLE)) {
-                    log.debug("HTTP request failed with status code 503, retrying...");
-                    continue;
-                }
-
-                break;
-            } catch (NoHttpResponseException | ConnectionClosedException e) {
-                if (isLastAttempt) {
-                    throw new ConnectException(e.getMessage());
-                } else {
-                    continue;
-                }
-            } catch (IOException e) {
-                log.error("HTTP request failed", e);
-                throw new ConnectException(e.getMessage());
-            }
-        }
-        if (response == null) {
-            // Should not happen but needed for compiler
-            throw new ConnectException("HTTP request failed");
-        }
-
-        checkResponse(config, response);
-        // buildResponse should use the config of current request in case of reusable
-        // connection.
-        return buildResponse(config, response, output, postCloseAction);
+    protected ClickHouseHttpResponse post(ClickHouseConfig config, String sql, ClickHouseInputStream data, List<ClickHouseExternalTable> tables, ClickHouseOutputStream output, String url, Map<String, String> headers, Runnable postCloseAction) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean ping(int timeout) {
-        String url = getBaseUrl().concat("ping");
-        HttpGet ping = new HttpGet(url);
-
-        ClickHouseConfig c = config;
-        try (CloseableHttpClient httpClient = newConnection(c);
-                CloseableHttpResponse response = httpClient.execute(ping)) {
-            // TODO set timeout
-            checkResponse(c, response);
-            String ok = c.getStrOption(ClickHouseHttpOption.DEFAULT_RESPONSE);
-            return ok.equals(EntityUtils.toString(response.getEntity()));
-
-        } catch (Exception e) {
-            log.debug("Failed to ping url %s due to: %s", url, e.getMessage());
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        client.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class ApacheHttpClientSocketFactory implements ClickHouseSocketFactory {
+
         static final ApacheHttpClientSocketFactory instance = new ApacheHttpClientSocketFactory();
 
         @Override
         public <T> T create(ClickHouseConfig config, Class<T> clazz) throws IOException, UnsupportedOperationException {
-            if (config == null || clazz == null) {
-                throw new IllegalArgumentException("Non-null configuration and class are required");
-            } else if (SSLConnectionSocketFactory.class.equals(clazz)) {
-                return clazz.cast(new SSLSocketFactory(config));
-            } else if (PlainConnectionSocketFactory.class.equals(clazz)) {
-                return clazz.cast(new SocketFactory(config));
-            }
-
-            throw new UnsupportedOperationException(ClickHouseUtils.format("Class %s is not supported", clazz));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean supports(Class<?> clazz) {
-            return PlainConnectionSocketFactory.class.equals(clazz) || SSLConnectionSocketFactory.class.equals(clazz);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ApacheHttpClientSocketFactory() {
@@ -379,6 +275,7 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
     }
 
     static class SocketFactory extends PlainConnectionSocketFactory {
+
         private final ClickHouseConfig config;
 
         private SocketFactory(ClickHouseConfig config) {
@@ -387,24 +284,23 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
 
         @Override
         public Socket createSocket(final HttpContext context) throws IOException {
-            return AbstractSocketClient.setSocketOptions(config, new Socket());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static SocketFactory create(ClickHouseConfig config) {
-            return new SocketFactory(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static class SSLSocketFactory extends SSLConnectionSocketFactory {
+
         private final ClickHouseConfig config;
+
         private final SNIHostName defaultSNI;
 
         private SSLSocketFactory(ClickHouseConfig config) throws SSLException {
-            super(ClickHouseSslContextProvider.getProvider().getSslContext(SSLContext.class, config)
-                    .orElse(SSLContexts.createDefault()),
-                    config.getSslMode() == ClickHouseSslMode.STRICT
-                            ? new DefaultHostnameVerifier()
-                            : (hostname, session) -> true); // NOSONAR
+            super(ClickHouseSslContextProvider.getProvider().getSslContext(SSLContext.class, config).orElse(SSLContexts.createDefault()), config.getSslMode() == ClickHouseSslMode.STRICT ? new DefaultHostnameVerifier() : // NOSONAR
+            (hostname, session) -> true);
             this.config = config;
             String sni = config.getStrOption(ClickHouseClientOption.SSL_SOCKET_SNI);
             defaultSNI = sni == null || sni.trim().isEmpty() ? null : new SNIHostName(sni);
@@ -412,26 +308,23 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
 
         @Override
         public Socket createSocket(HttpContext context) throws IOException {
-            return AbstractSocketClient.setSocketOptions(config, new Socket());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void prepareSocket(SSLSocket socket, HttpContext context) throws IOException {
-            super.prepareSocket(socket, context);
-            if (defaultSNI != null) {
-                SSLParameters sslParams = socket.getSSLParameters();
-                sslParams.setServerNames(Collections.singletonList(defaultSNI));
-                socket.setSSLParameters(sslParams);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static SSLSocketFactory create(ClickHouseConfig config) throws SSLException {
-            return new SSLSocketFactory(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static class HttpConnectionManager extends PoolingHttpClientConnectionManager {
+
         private static final String PROVIDER = "Apache-HttpClient";
+
         private static final String USER_AGENT;
 
         private static final Logger log = LoggerFactory.getLogger(HttpConnectionManager.class);
@@ -442,13 +335,11 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
                 String pkg = VersionInfo.class.getPackage().getName();
                 pkg = pkg.substring(0, pkg.lastIndexOf('.'));
                 versionInfo = VersionInfo.getSoftwareInfo(PROVIDER, pkg, HttpClientBuilder.class).split("\\s")[0];
-            } catch (Throwable e) { // NOSONAR
+            } catch (Throwable e) {
+                // NOSONAR
                 // ignore
             }
-
-            USER_AGENT = ClickHouseClientOption.buildUserAgent(null,
-                    versionInfo != null && !versionInfo.isEmpty() ? versionInfo : PROVIDER);
-
+            USER_AGENT = ClickHouseClientOption.buildUserAgent(null, versionInfo != null && !versionInfo.isEmpty() ? versionInfo : PROVIDER);
             try (Socket s = new Socket()) {
                 int defaultSoRcvBuf = s.getReceiveBufferSize();
                 int defaultSoSndBuf = s.getSendBufferSize();
@@ -456,33 +347,19 @@ public class ApacheHttpConnectionImpl extends ClickHouseHttpConnection {
                 s.setSendBufferSize(Integer.MAX_VALUE);
                 int maxSoRcvBuf = s.getReceiveBufferSize();
                 int maxSoSndBuf = s.getSendBufferSize();
-
-                log.info("Default socket buffer (rcv/snd) size: %d/%d, max socket buffer (rcv/snd) size: %d/%d",
-                        defaultSoRcvBuf, defaultSoSndBuf, maxSoRcvBuf, maxSoSndBuf);
-            } catch (Exception e) { // NOSONAR
+                log.info("Default socket buffer (rcv/snd) size: %d/%d, max socket buffer (rcv/snd) size: %d/%d", defaultSoRcvBuf, defaultSoSndBuf, maxSoRcvBuf, maxSoSndBuf);
+            } catch (Exception e) {
+                // NOSONAR
                 // ignore
                 log.warn("Failed to get default socket buffer size", e);
             }
         }
 
-        public HttpConnectionManager(Registry<ConnectionSocketFactory> socketFactory, ClickHouseConfig config,
-                                     PoolConcurrencyPolicy poolConcurrentcyPolicy, PoolReusePolicy poolReusePolicy,
-                                     TimeValue ttl, int networkBufferSize) {
-            super(socketFactory, poolConcurrentcyPolicy, poolReusePolicy, ttl,
-                    new ManagedHttpClientConnectionFactory(Http1Config.custom()
-                            .setBufferSize(Math.min(1_000_000, networkBufferSize)).build(),
-                            CharCodingConfig.DEFAULT,
-                            DefaultHttpResponseParserFactory.INSTANCE));
-            ConnectionConfig connConfig = ConnectionConfig.custom()
-                    .setConnectTimeout(Timeout.of(config.getConnectionTimeout(), TimeUnit.MILLISECONDS))
-                    .setValidateAfterInactivity(config.getLongOption(ClickHouseHttpOption.AHC_VALIDATE_AFTER_INACTIVITY), TimeUnit.MILLISECONDS)
-                    .build();
+        public HttpConnectionManager(Registry<ConnectionSocketFactory> socketFactory, ClickHouseConfig config, PoolConcurrencyPolicy poolConcurrentcyPolicy, PoolReusePolicy poolReusePolicy, TimeValue ttl, int networkBufferSize) {
+            super(socketFactory, poolConcurrentcyPolicy, poolReusePolicy, ttl, new ManagedHttpClientConnectionFactory(Http1Config.custom().setBufferSize(Math.min(1_000_000, networkBufferSize)).build(), CharCodingConfig.DEFAULT, DefaultHttpResponseParserFactory.INSTANCE));
+            ConnectionConfig connConfig = ConnectionConfig.custom().setConnectTimeout(Timeout.of(config.getConnectionTimeout(), TimeUnit.MILLISECONDS)).setValidateAfterInactivity(config.getLongOption(ClickHouseHttpOption.AHC_VALIDATE_AFTER_INACTIVITY), TimeUnit.MILLISECONDS).build();
             setDefaultConnectionConfig(connConfig);
-
-            SocketConfig.Builder builder = SocketConfig.custom()
-                    .setSoTimeout(Timeout.of(config.getSocketTimeout(), TimeUnit.MILLISECONDS))
-                    .setRcvBufSize(config.getReadBufferSize())
-                    .setSndBufSize(config.getWriteBufferSize());
+            SocketConfig.Builder builder = SocketConfig.custom().setSoTimeout(Timeout.of(config.getSocketTimeout(), TimeUnit.MILLISECONDS)).setRcvBufSize(config.getReadBufferSize()).setSndBufSize(config.getWriteBufferSize());
             if (config.hasOption(ClickHouseClientOption.SOCKET_KEEPALIVE)) {
                 builder.setSoKeepAlive(config.getBoolOption(ClickHouseClientOption.SOCKET_KEEPALIVE));
             }

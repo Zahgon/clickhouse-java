@@ -5,7 +5,6 @@ import com.clickhouse.client.api.metadata.TableSchema;
 import com.clickhouse.client.api.query.GenericRecord;
 import com.clickhouse.data.ClickHouseColumn;
 import com.clickhouse.data.value.*;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.Inet4Address;
@@ -27,423 +26,421 @@ public class BinaryReaderBackedRecord implements GenericRecord {
 
     @Override
     public String getString(String colName) {
-        return reader.getString(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByte(String colName) {
-        return reader.getByte(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShort(String colName) {
-        return reader.getShort(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInteger(String colName) {
-        return reader.getInteger(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong(String colName) {
-        return reader.getLong(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getFloat(String colName) {
-        return reader.getFloat(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getDouble(String colName) {
-        return reader.getDouble(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBoolean(String colName) {
-        return reader.getBoolean(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger getBigInteger(String colName) {
-        return reader.getBigInteger(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(String colName) {
-        return reader.getBigDecimal(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getInstant(String colName) {
-        return reader.getInstant(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ZonedDateTime getZonedDateTime(String colName) {
-        return reader.getZonedDateTime(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Duration getDuration(String colName) {
-        return reader.getDuration(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TemporalAmount getTemporalAmount(String colName) {
-        return reader.getTemporalAmount(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet4Address getInet4Address(String colName) {
-        return reader.getInet4Address(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet6Address getInet6Address(String colName) {
-        return reader.getInet6Address(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UUID getUUID(String colName) {
-        return reader.getUUID(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPointValue getGeoPoint(String colName) {
-        return reader.getGeoPoint(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoRingValue getGeoRing(String colName) {
-        return reader.getGeoRing(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPolygonValue getGeoPolygon(String colName) {
-        return reader.getGeoPolygon(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoMultiPolygonValue getGeoMultiPolygon(String colName) {
-        return reader.getGeoMultiPolygon(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> List<T> getList(String colName) {
-        return reader.getList(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getByteArray(String colName) {
-        return reader.getByteArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] getIntArray(String colName) {
-        return reader.getIntArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] getLongArray(String colName) {
-        return reader.getLongArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float[] getFloatArray(String colName) {
-        return reader.getFloatArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double[] getDoubleArray(String colName) {
-        return reader.getDoubleArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean[] getBooleanArray(String colName) {
-        return reader.getBooleanArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short[] getShortArray(String colName) {
-        return reader.getShortArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getStringArray(String colName) {
-        return reader.getStringArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getObjectArray(String colName) {
-        return reader.getObjectArray(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getString(int index) {
-        return reader.getString(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasValue(int colIndex) {
-        return reader.hasValue(colIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasValue(String colName) {
-        return reader.hasValue(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByte(int index) {
-        return reader.getByte(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShort(int index) {
-        return reader.getShort(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInteger(int index) {
-        return reader.getInteger(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLong(int index) {
-        return reader.getLong(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getFloat(int index) {
-        return reader.getFloat(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getDouble(int index) {
-        return reader.getDouble(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBoolean(int index) {
-        return reader.getBoolean(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger getBigInteger(int index) {
-        return reader.getBigInteger(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigDecimal getBigDecimal(int index) {
-        return reader.getBigDecimal(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Instant getInstant(int index) {
-        return reader.getInstant(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ZonedDateTime getZonedDateTime(int index) {
-        return reader.getZonedDateTime(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Duration getDuration(int index) {
-        return reader.getDuration(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TemporalAmount getTemporalAmount(int index) {
-        return reader.getTemporalAmount(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet4Address getInet4Address(int index) {
-        return reader.getInet4Address(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Inet6Address getInet6Address(int index) {
-        return reader.getInet6Address(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UUID getUUID(int index) {
-        return reader.getUUID(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPointValue getGeoPoint(int index) {
-        return reader.getGeoPoint(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoRingValue getGeoRing(int index) {
-        return reader.getGeoRing(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoPolygonValue getGeoPolygon(int index) {
-        return reader.getGeoPolygon(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseGeoMultiPolygonValue getGeoMultiPolygon(int index) {
-        return reader.getGeoMultiPolygon(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> List<T> getList(int index) {
-        return reader.getList(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getByteArray(int index) {
-        return reader.getByteArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] getIntArray(int index) {
-        return reader.getIntArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] getLongArray(int index) {
-        return reader.getLongArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float[] getFloatArray(int index) {
-        return reader.getFloatArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double[] getDoubleArray(int index) {
-        return reader.getDoubleArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean[] getBooleanArray(int index) {
-        return reader.getBooleanArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short[] getShortArray(int index) {
-        return reader.getShortArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getStringArray(int index) {
-        return reader.getStringArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getObjectArray(int index) {
-        return reader.getObjectArray(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getTuple(int index) {
-        return reader.getTuple(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getTuple(String colName) {
-        return reader.getTuple(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getEnum8(String colName) {
-        return reader.getEnum8(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getEnum8(int index) {
-        return reader.getEnum8(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getEnum16(String colName) {
-        return reader.getEnum16(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getEnum16(int index) {
-        return reader.getEnum16(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDate getLocalDate(String colName) {
-        return reader.getLocalDate(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDate getLocalDate(int index) {
-        return reader.getLocalDate(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalTime getLocalTime(String colName) {
-        return reader.getLocalTime(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalTime getLocalTime(int index) {
-        return reader.getLocalTime(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDateTime getLocalDateTime(String colName) {
-        return reader.getLocalDateTime(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalDateTime getLocalDateTime(int index) {
-        return reader.getLocalDateTime(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OffsetDateTime getOffsetDateTime(String colName) {
-        return reader.getOffsetDateTime(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OffsetDateTime getOffsetDateTime(int index) {
-        return reader.getOffsetDateTime(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(String colName) {
-        return reader.readValue(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getObject(int index) {
-        return reader.readValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseBitmap getClickHouseBitmap(String colName) {
-        return reader.readValue(colName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseBitmap getClickHouseBitmap(int index) {
-        return reader.readValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TableSchema getSchema() {
-        return reader.getSchema();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getValues() {
-        return this.getSchema().getColumns().stream().collect(Collectors.toMap(
-                ClickHouseColumn::getColumnName,
-                column -> this.getObject(column.getColumnName())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

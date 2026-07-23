@@ -7,6 +7,7 @@ import java.util.ServiceLoader;
  */
 @Deprecated
 public abstract class LoggerFactory {
+
     private static final LoggerFactory instance;
 
     static {
@@ -17,63 +18,38 @@ public abstract class LoggerFactory {
                 break;
             }
         }
-
         if (factory == null) {
             try {
                 if (org.slf4j.LoggerFactory.getILoggerFactory() != null) {
-                    factory = new Slf4jLoggerFactory(); // NOSONAR
+                    // NOSONAR
+                    factory = new Slf4jLoggerFactory();
                 }
-            } catch (Throwable ignore) { // NOSONAR
-                factory = new JdkLoggerFactory(); // NOSONAR
+            } catch (Throwable ignore) {
+                // NOSONAR
+                // NOSONAR
+                factory = new JdkLoggerFactory();
             }
         }
-
         if (factory == null) {
             throw new IllegalArgumentException("No LoggerFactory found");
         }
         instance = factory;
     }
 
-    /**
-     * Gets logger for the given class. Same as {@code getInstance().get(clazz)}.
-     *
-     * @param clazz class
-     * @return logger for the given class
-     */
     public static Logger getLogger(Class<?> clazz) {
-        return instance.get(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets logger for the given name. Same as {@code getInstance().get(name)}.
-     *
-     * @param name name
-     * @return logger for the given name
-     */
     public static Logger getLogger(String name) {
-        return instance.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets instance of the factory for creating logger.
-     *
-     * @return factory for creating logger
-     */
     public static LoggerFactory getInstance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets logger for the given class.
-     *
-     * @param clazz class
-     * @return logger for the given class
-     */
     public Logger get(Class<?> clazz) {
-        if (clazz == null) {
-            throw new IllegalArgumentException("Non-null class required");
-        }
-        return get(clazz.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

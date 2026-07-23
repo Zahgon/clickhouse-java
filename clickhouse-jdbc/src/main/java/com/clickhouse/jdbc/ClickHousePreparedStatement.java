@@ -19,206 +19,178 @@ import java.sql.SQLXML;
 import java.sql.Time;
 import java.sql.Timestamp;
 import java.sql.Types;
-
 import com.clickhouse.data.ClickHouseInputStream;
 import com.clickhouse.data.format.BinaryStreamUtils;
 
 @Deprecated
 public interface ClickHousePreparedStatement extends PreparedStatement {
+
     @Override
     default void setNull(int parameterIndex, int sqlType) throws SQLException {
-        setNull(parameterIndex, sqlType, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setBoolean(int parameterIndex, boolean x) throws SQLException {
-        setByte(parameterIndex, x ? (byte) 1 : (byte) 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setDate(int parameterIndex, Date x) throws SQLException {
-        setDate(parameterIndex, x, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setTime(int parameterIndex, Time x) throws SQLException {
-        setTime(parameterIndex, x, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setTimestamp(int parameterIndex, Timestamp x) throws SQLException {
-        setTimestamp(parameterIndex, x, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setAsciiStream(int parameterIndex, InputStream x, int length) throws SQLException {
-        setCharacterStream(parameterIndex, new InputStreamReader(x, StandardCharsets.US_ASCII), length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setUnicodeStream(int parameterIndex, InputStream x, int length) throws SQLException {
-        setCharacterStream(parameterIndex, new InputStreamReader(x, StandardCharsets.UTF_8), length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setBinaryStream(int parameterIndex, InputStream x, int length) throws SQLException {
-        setBinaryStream(parameterIndex, x, (long) length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setObject(int parameterIndex, Object x, int targetSqlType) throws SQLException {
-        setObject(parameterIndex, x, targetSqlType, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setCharacterStream(int parameterIndex, Reader reader, int length) throws SQLException {
-        String s = null;
-        if (reader != null) {
-            try {
-                s = BinaryStreamUtils.readString(reader, length);
-            } catch (Throwable e) { // IOException and potentially OOM error
-                throw SqlExceptionUtils.clientError(e);
-            }
-        }
-
-        setString(parameterIndex, s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setRef(int parameterIndex, Ref x) throws SQLException {
-        throw SqlExceptionUtils.unsupportedError("setRef not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setBlob(int parameterIndex, Blob x) throws SQLException {
-        if (x != null) {
-            setBinaryStream(parameterIndex, x.getBinaryStream());
-        } else {
-            setNull(parameterIndex, Types.BLOB);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setClob(int parameterIndex, Clob x) throws SQLException {
-        if (x != null) {
-            setCharacterStream(parameterIndex, x.getCharacterStream());
-        } else {
-            setNull(parameterIndex, Types.CLOB);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResultSetMetaData getMetaData() throws SQLException {
-        ResultSet currentResult = getResultSet();
-        if (currentResult != null) {
-            return currentResult.getMetaData();
-        } else if (getLargeUpdateCount() != -1L) {
-            return null; // Update query
-        }
-
-        return describeQueryResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResultSetMetaData describeQueryResult() throws SQLException {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setURL(int parameterIndex, URL x) throws SQLException {
-        if (x != null) {
-            setString(parameterIndex, String.valueOf(x));
-        } else {
-            setNull(parameterIndex, Types.VARCHAR);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setRowId(int parameterIndex, RowId x) throws SQLException {
-        throw SqlExceptionUtils.unsupportedError("setRowId not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setNString(int parameterIndex, String value) throws SQLException {
-        setString(parameterIndex, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setNCharacterStream(int parameterIndex, Reader value, long length) throws SQLException {
-        setCharacterStream(parameterIndex, value, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setNClob(int parameterIndex, NClob value) throws SQLException {
-        setClob(parameterIndex, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setClob(int parameterIndex, Reader reader, long length) throws SQLException {
-        setCharacterStream(parameterIndex, reader, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setBlob(int parameterIndex, InputStream inputStream, long length) throws SQLException {
-        setBinaryStream(parameterIndex, inputStream, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setNClob(int parameterIndex, Reader reader, long length) throws SQLException {
-        setClob(parameterIndex, reader, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setSQLXML(int parameterIndex, SQLXML xmlObject) throws SQLException {
-        throw SqlExceptionUtils.unsupportedError("setSQLXML not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setAsciiStream(int parameterIndex, InputStream x, long length) throws SQLException {
-        setCharacterStream(parameterIndex, new InputStreamReader(x, StandardCharsets.US_ASCII), length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setBinaryStream(int parameterIndex, InputStream x, long length) throws SQLException {
-        setBinaryStream(parameterIndex, length < 0L ? x : ClickHouseInputStream.wrap(x, 0, length, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setCharacterStream(int parameterIndex, Reader reader, long length) throws SQLException {
-        throw SqlExceptionUtils.unsupportedError("setCharacterStream not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setAsciiStream(int parameterIndex, InputStream x) throws SQLException {
-        setCharacterStream(parameterIndex, new InputStreamReader(x, StandardCharsets.US_ASCII));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setBinaryStream(int parameterIndex, InputStream x) throws SQLException {
-        throw SqlExceptionUtils.unsupportedError("setBinaryStream not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setCharacterStream(int parameterIndex, Reader reader) throws SQLException {
-        setCharacterStream(parameterIndex, reader, -1L);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setNCharacterStream(int parameterIndex, Reader value) throws SQLException {
-        setCharacterStream(parameterIndex, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setClob(int parameterIndex, Reader reader) throws SQLException {
-        setCharacterStream(parameterIndex, reader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setBlob(int parameterIndex, InputStream inputStream) throws SQLException {
-        setBinaryStream(parameterIndex, inputStream);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void setNClob(int parameterIndex, Reader reader) throws SQLException {
-        setClob(parameterIndex, reader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

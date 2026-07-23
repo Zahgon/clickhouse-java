@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 @Deprecated
 public class ClickHouseResponseSummary implements Serializable {
+
     private static final long serialVersionUID = 6241261266635143197L;
 
     static final String ERROR_CANNOT_UPDATE = "Sealed summary cannot be updated";
@@ -19,17 +20,25 @@ public class ClickHouseResponseSummary implements Serializable {
      * Progress of a query.
      */
     public static final class Progress implements Serializable {
+
         private static final long serialVersionUID = -1447066780591278108L;
 
         static final Progress EMPTY = new Progress(0L, 0L, 0L, 0L, 0L, 0L, 0L, "");
 
         private final long read_rows;
+
         private final long read_bytes;
+
         private final long total_rows_to_read;
+
         private final long written_rows;
+
         private final long written_bytes;
+
         private final long elapsed_time;
+
         private final long result_rows;
+
         private final String query_id;
 
         /**
@@ -43,10 +52,10 @@ public class ClickHouseResponseSummary implements Serializable {
          * @param elapsed_time       Query processing time in (ns)
          * @param result_rows        Number of rows in the result
          */
-        public Progress(long read_rows, long read_bytes, long total_rows_to_read, long written_rows,
-                        long written_bytes, long elapsed_time, long result_rows) {
+        public Progress(long read_rows, long read_bytes, long total_rows_to_read, long written_rows, long written_bytes, long elapsed_time, long result_rows) {
             this(read_rows, read_bytes, total_rows_to_read, written_rows, written_bytes, elapsed_time, result_rows, "");
         }
+
         /**
          * Default constructor.
          *
@@ -59,8 +68,7 @@ public class ClickHouseResponseSummary implements Serializable {
          * @param result_rows        Number of rows in the result
          * @param query_id           Query ID
          */
-        public Progress(long read_rows, long read_bytes, long total_rows_to_read, long written_rows,
-                long written_bytes, long elapsed_time, long result_rows, String query_id) {
+        public Progress(long read_rows, long read_bytes, long total_rows_to_read, long written_rows, long written_bytes, long elapsed_time, long result_rows, String query_id) {
             this.read_rows = read_rows;
             this.read_bytes = read_bytes;
             this.total_rows_to_read = total_rows_to_read;
@@ -72,50 +80,43 @@ public class ClickHouseResponseSummary implements Serializable {
         }
 
         public long getReadRows() {
-            return read_rows;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getReadBytes() {
-            return read_bytes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getTotalRowsToRead() {
-            return total_rows_to_read;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getWrittenRows() {
-            return written_rows;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getWrittenBytes() {
-            return written_bytes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getElapsedTime() {
-            return elapsed_time;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getResultRows() {
-            return result_rows;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getQueryId() {
-            return query_id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        public Progress add(Progress progress) {
-            if (progress == null) {
-                return this;
-            }
 
-            return new Progress(read_rows + progress.read_rows, read_bytes + progress.read_bytes,
-                    total_rows_to_read + progress.total_rows_to_read, written_rows + progress.written_rows,
-                    written_bytes + progress.written_bytes,elapsed_time + progress.elapsed_time,
-                    result_rows + progress.result_rows, query_id + ", " + progress.query_id);
+        public Progress add(Progress progress) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isEmpty() {
-            return read_rows == 0L && read_bytes == 0L && total_rows_to_read == 0L && written_rows == 0L
-                    && written_bytes == 0L;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -123,14 +124,19 @@ public class ClickHouseResponseSummary implements Serializable {
      * Statistics of a query.
      */
     public static class Statistics implements Serializable {
+
         private static final long serialVersionUID = -7744796632866829161L;
 
         static final Statistics EMPTY = new Statistics(0L, 0L, 0L, false, 0L);
 
         private final long rows;
+
         private final long blocks;
+
         private final long allocated_bytes;
+
         private final boolean applied_limit;
+
         private final long rows_before_limit;
 
         /**
@@ -152,41 +158,38 @@ public class ClickHouseResponseSummary implements Serializable {
         }
 
         public long getRows() {
-            return rows;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getBlocks() {
-            return blocks;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getAllocatedBytes() {
-            return allocated_bytes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean hasAppliedLimit() {
-            return applied_limit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getRowsBeforeLimit() {
-            return rows_before_limit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Statistics add(Statistics stats) {
-            if (stats == null) {
-                return this;
-            }
-
-            return new Statistics(rows + stats.rows, blocks + stats.blocks, allocated_bytes + stats.allocated_bytes,
-                    applied_limit || stats.applied_limit, rows_before_limit + stats.rows_before_limit);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isEmpty() {
-            return rows == 0L && blocks == 0L && allocated_bytes == 0L && !applied_limit && rows_before_limit == 0L;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private final AtomicReference<Progress> progress;
+
     private final AtomicReference<Statistics> stats;
+
     private final AtomicInteger updates;
 
     private volatile boolean sealed;
@@ -197,7 +200,6 @@ public class ClickHouseResponseSummary implements Serializable {
      * @param progress progress which may or may not be null
      * @param stats    statistics which may or may not be null
      */
-
     public ClickHouseResponseSummary(Progress progress, Statistics stats) {
         this(progress, stats, false);
     }
@@ -219,146 +221,87 @@ public class ClickHouseResponseSummary implements Serializable {
         this.progress = new AtomicReference<>(progress);
         this.stats = new AtomicReference<>(stats);
         this.updates = new AtomicInteger(progress.isEmpty() && stats.isEmpty() ? 0 : 1);
-
         this.sealed = sealed;
     }
 
-    /**
-     * Seals the object so that it cannot be updated any more.
-     */
     public void seal() {
-        this.sealed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Increases update counter.
-     *
-     * @return increased update counter
-     */
     public int update() {
-        if (sealed) {
-            throw new IllegalStateException(ERROR_CANNOT_UPDATE);
-        }
-
-        return this.updates.incrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Updates query progress.
-     *
-     * @param progress query progress, null value will be simply ignored
-     */
     public void update(Progress progress) {
-        if (sealed) {
-            throw new IllegalStateException(ERROR_CANNOT_UPDATE);
-        }
-
-        if (progress != null) {
-            this.progress.set(progress);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void add(Progress progress) {
-        if (sealed) {
-            throw new IllegalStateException(ERROR_CANNOT_UPDATE);
-        }
-
-        Progress current = this.progress.get();
-        this.progress.set(current.add(progress));
-        this.updates.incrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void update(Statistics stats) {
-        if (sealed) {
-            throw new IllegalStateException(ERROR_CANNOT_UPDATE);
-        }
-
-        if (stats != null) {
-            this.stats.set(stats);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void add(Statistics stats) {
-        if (sealed) {
-            throw new IllegalStateException(ERROR_CANNOT_UPDATE);
-        }
-
-        Statistics current = this.stats.get();
-        this.stats.set(current.add(stats));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void add(ClickHouseResponseSummary summary) {
-        if (summary == null) {
-            return;
-        }
-
-        add(summary.getProgress());
-        add(summary.getStatistics());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets current progress of the query.
-     *
-     * @return non-null progress
-     */
     public Progress getProgress() {
-        return progress.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets statistics of the query.
-     *
-     * @return non-null statistics
-     */
     public Statistics getStatistics() {
-        return stats.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getReadRows() {
-        return progress.get().getReadRows();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getReadBytes() {
-        return progress.get().getReadBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getTotalRowsToRead() {
-        return progress.get().getTotalRowsToRead();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getWrittenRows() {
-        return progress.get().getWrittenRows();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getWrittenBytes() {
-        return progress.get().getWrittenBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getUpdateCount() {
-        return updates.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getElapsedTime() {
-        return progress.get().getElapsedTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getResultRows() {
-        return progress.get().getResultRows();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getQueryId() {
-        return progress.get().getQueryId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return progress.get().isEmpty() && stats.get().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return new StringBuilder().append("ClickHouseResponseSummary [readBytes=").append(getReadBytes())
-                .append(", readRows=").append(getReadRows()).append(", totalRowsToRead=").append(getTotalRowsToRead())
-                .append(", writtenBytes=").append(getWrittenBytes()).append(", writtenRows=").append(getWrittenRows())
-                .append(", updates=").append(getUpdateCount()).append(']').toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

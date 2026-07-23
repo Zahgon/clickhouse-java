@@ -13,7 +13,6 @@ import com.clickhouse.jdbc.internal.ExceptionUtils;
 import com.clickhouse.jdbc.internal.JdbcUtils;
 import com.clickhouse.logging.Logger;
 import com.clickhouse.logging.LoggerFactory;
-
 import java.sql.Connection;
 import java.sql.JDBCType;
 import java.sql.PreparedStatement;
@@ -35,12 +34,15 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wrapper {
+
     private static final Logger log = LoggerFactory.getLogger(DatabaseMetaDataImpl.class);
 
     private static final int JDBC_SPEC_MAJOR_VERSION = 4;
+
     private static final int JDBC_SPEC_MINOR_VERSION = 2;
 
     public enum TableType {
+
         DICTIONARY("DICTIONARY"),
         LOG_TABLE("LOG TABLE"),
         MATERIALIZED_VIEW("MATERIALIZED VIEW"),
@@ -58,26 +60,28 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
         }
 
         public String getTypeName() {
-            return typeName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final Set<String> TABLE_TYPES = Arrays.stream(TableType.values()).map(TableType::getTypeName).collect(Collectors.toSet());
+
     private static final String TEMPORARY_ENGINE_PREFIX = "Temporary";
 
     private static final String DATABASE_PRODUCT_NAME = "ClickHouse";
+
     private static final String DRIVER_NAME = DATABASE_PRODUCT_NAME + " JDBC Driver";
 
     ConnectionImpl connection;
 
     private boolean useCatalogs = false;
+
     private String catalogPlaceholder;
 
     private String jdbcUrl;
 
     /**
      * Creates an instance of DatabaseMetaData for the given connection.
-     *
      *
      * @param connection - connection for which metadata is created
      * @param useCatalogs - if true then getCatalogs() will return non-empty list (not implemented yet)
@@ -94,707 +98,624 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
 
     @Override
     public boolean allProceduresAreCallable() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean allTablesAreSelectable() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getURL() throws SQLException {
-        return jdbcUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUserName() throws SQLException {
-        try {
-            return connection.getClient().getUser();
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly() throws SQLException {
-        return false; // There is no way to detect if database is read only
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean nullsAreSortedHigh() throws SQLException {
-        // null sorted low by default - https://clickhouse.com/docs/en/sql-reference/statements/select/order-by#sorting-of-special-values
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean nullsAreSortedLow() throws SQLException {
-        return true; // opposite of nullsAreSortedHigh
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean nullsAreSortedAtStart() throws SQLException {
-        // null are sorted  https://clickhouse.com/docs/en/sql-reference/statements/select/order-by#sorting-of-special-values
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean nullsAreSortedAtEnd() throws SQLException {
-        return true; // by default NULLS LAST https://clickhouse.com/docs/sql-reference/statements/select/order-by
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDatabaseProductName() throws SQLException {
-        return DATABASE_PRODUCT_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDatabaseProductVersion() throws SQLException {
-        try {
-            return connection.getServerVersion();
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverName() throws SQLException {
-        return DRIVER_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDriverVersion() throws SQLException {
-        return Driver.getLibraryVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDriverMajorVersion() {
-        return Driver.getDriverMajorVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDriverMinorVersion() {
-        return Driver.getDriverMinorVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean usesLocalFiles() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean usesLocalFilePerTable() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsMixedCaseIdentifiers() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean storesUpperCaseIdentifiers() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean storesLowerCaseIdentifiers() throws SQLException {
-        return true; // identifiers are case-insensitive https://clickhouse.com/docs/sql-reference/syntax#identifiers
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean storesMixedCaseIdentifiers() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsMixedCaseQuotedIdentifiers() throws SQLException {
-        return false; // https://clickhouse.com/docs/sql-reference/syntax#identifiers
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean storesUpperCaseQuotedIdentifiers() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean storesLowerCaseQuotedIdentifiers() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean storesMixedCaseQuotedIdentifiers() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIdentifierQuoteString() throws SQLException {
-        return "`";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSQLKeywords() throws SQLException {
-        return "APPLY,ASOF,ATTACH,CLUSTER,DATABASE,DATABASES,DETACH,"
-                + "DICTIONARY,DICTIONARIES,ILIKE,INF,LIMIT,LIVE,KILL,MATERIALIZED,"
-                + "NAN,OFFSET,OPTIMIZE,OUTFILE,POLICY,PREWHERE,PROFILE,QUARTER,QUOTA,"
-                + "RENAME,REPLACE,SAMPLE,SETTINGS,SHOW,TABLES,TIES,TOP,TOTALS,TRUNCATE,USE,WATCH,WEEK";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNumericFunctions() throws SQLException {
-        // took from below URLs(not from system.functions):
-        // https://clickhouse.com/docs/en/sql-reference/functions/arithmetic-functions/
-        // https://clickhouse.com/docs/en/sql-reference/functions/math-functions/
-        return "abs,acos,acosh,asin,asinh,atan,atan2,atanh,cbrt,cos,cosh,divide,e,erf,erfc,exp,exp10,exp2,gcd,hypot,intDiv,intDivOrZero,intExp10,intExp2,lcm,lgamma,ln,log,log10,log1p,log2,minus,modulo,moduloOrZero,multiply,negate,pi,plus,pow,power,sign,sin,sinh,sqrt,tan,tgamma";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStringFunctions() throws SQLException {
-        // took from below URLs(not from system.functions):
-        // https://clickhouse.com/docs/en/sql-reference/functions/string-functions/
-        // https://clickhouse.com/docs/en/sql-reference/functions/string-search-functions/
-        // https://clickhouse.com/docs/en/sql-reference/functions/string-replace-functions/
-        return "appendTrailingCharIfAbsent,base64Decode,base64Encode,char_length,CHAR_LENGTH,character_length,CHARACTER_LENGTH,concat,concatAssumeInjective,convertCharset,countMatches,countSubstrings,countSubstringsCaseInsensitive,countSubstringsCaseInsensitiveUTF8,CRC32,CRC32IEEE,CRC64,decodeXMLComponent,empty,encodeXMLComponent,endsWith,extract,extractAll,extractAllGroupsHorizontal,extractAllGroupsVertical,extractTextFromHTML ,format,ilike,isValidUTF8,lcase,leftPad,leftPadUTF8,length,lengthUTF8,like,locate,lower,lowerUTF8,match,mid,multiFuzzyMatchAllIndices,multiFuzzyMatchAny,multiFuzzyMatchAnyIndex,multiMatchAllIndices,multiMatchAny,multiMatchAnyIndex,multiSearchAllPositions,multiSearchAllPositionsUTF8,multiSearchAny,multiSearchFirstIndex,multiSearchFirstPosition,ngramDistance,ngramSearch,normalizedQueryHash,normalizeQuery,notEmpty,notLike,position,positionCaseInsensitive,positionCaseInsensitiveUTF8,positionUTF8,regexpQuoteMeta,repeat,replace,replaceAll,replaceOne,replaceRegexpAll,replaceRegexpOne,reverse,reverseUTF8,rightPad,rightPadUTF8,startsWith,substr,substring,substringUTF8,tokens,toValidUTF8,trim,trimBoth,trimLeft,trimRight,tryBase64Decode,ucase,upper,upperUTF8";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSystemFunctions() throws SQLException {
-        // took from below URL(not from system.functions):
-        // https://clickhouse.com/docs/en/sql-reference/functions/other-functions/
-        return "bar,basename,blockNumber,blockSerializedSize,blockSize,buildId,byteSize,countDigits,currentDatabase,currentProfiles,currentRoles,currentUser,defaultProfiles,defaultRoles,defaultValueOfArgumentType,defaultValueOfTypeName,dumpColumnStructure,enabledProfiles,enabledRoles,errorCodeToName,filesystemAvailable,filesystemCapacity,filesystemFree,finalizeAggregation,formatReadableQuantity,formatReadableSize,formatReadableTimeDelta,FQDN,getMacro,getServerPort,getSetting,getSizeOfEnumType,greatest,hasColumnInTable,hostName,identity,ifNotFinite,ignore,indexHint,initializeAggregation,initialQueryID,isConstant,isDecimalOverflow,isFinite,isInfinite,isNaN,joinGet,least,MACNumToString,MACStringToNum,MACStringToOUI,materialize,modelEvaluate,neighbor,queryID,randomFixedString,randomPrintableASCII,randomString,randomStringUTF8,replicate,rowNumberInAllBlocks,rowNumberInBlock,runningAccumulate,runningConcurrency,runningDifference,runningDifferenceStartingWithFirstValue,shardCount ,shardNum,sleep,sleepEachRow,tcpPort,throwIf,toColumnTypeName,toTypeName,transform,uptime,version,visibleWidth";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTimeDateFunctions() throws SQLException {
-        // took from below URL(not from system.functions):
-        // https://clickhouse.com/docs/en/sql-reference/functions/date-time-functions/
-        return "addDays,addHours,addMinutes,addMonths,addQuarters,addSeconds,addWeeks,addYears,date_add,date_diff,date_sub,date_trunc,dateName,formatDateTime,FROM_UNIXTIME,fromModifiedJulianDay,fromModifiedJulianDayOrNull,now,subtractDays,subtractHours,subtractMinutes,subtractMonths,subtractQuarters,subtractSeconds,subtractWeeks,subtractYears,timeSlot,timeSlots,timestamp_add,timestamp_sub,timeZone,timeZoneOf,timeZoneOffset,today,toDayOfMonth,toDayOfWeek,toDayOfYear,toHour,toISOWeek,toISOYear,toMinute,toModifiedJulianDay,toModifiedJulianDayOrNull,toMonday,toMonth,toQuarter,toRelativeDayNum,toRelativeHourNum,toRelativeMinuteNum,toRelativeMonthNum,toRelativeQuarterNum,toRelativeSecondNum,toRelativeWeekNum,toRelativeYearNum,toSecond,toStartOfDay,toStartOfFifteenMinutes,toStartOfFiveMinute,toStartOfHour,toStartOfInterval,toStartOfISOYear,toStartOfMinute,toStartOfMonth,toStartOfQuarter,toStartOfSecond,toStartOfTenMinutes,toStartOfWeek,toStartOfYear,toTime,toTimeZone,toUnixTimestamp,toWeek,toYear,toYearWeek,toYYYYMM,toYYYYMMDD,toYYYYMMDDhhmmss,yesterday";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSearchStringEscape() throws SQLException {
-        return "\\"; // https://clickhouse.com/docs/sql-reference/functions/string-search-functions#like
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getExtraNameCharacters() throws SQLException {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsAlterTableWithAddColumn() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsAlterTableWithDropColumn() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsColumnAliasing() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean nullPlusNonNullIsNull() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsConvert() throws SQLException {
-        // TODO select { fn CONVERT({ts '2021-01-01 12:12:12'}, TIMESTAMP) }
-        // select cast('2021-01-01 12:12:12' as DateTime)
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsConvert(int fromType, int toType) throws SQLException {
-        // TODO select { fn CONVERT({ts '2021-01-01 12:12:12'}, TIMESTAMP) }
-        // select cast('2021-01-01 12:12:12' as DateTime)
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsTableCorrelationNames() throws SQLException {
-        return true; // support aliases
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsDifferentTableCorrelationNames() throws SQLException {
-        return false; // can be the same as table name `select * from numbers numbers limit 10`
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsExpressionsInOrderBy() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsOrderByUnrelated() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsGroupBy() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsGroupByUnrelated() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsGroupByBeyondSelect() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsLikeEscapeClause() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsMultipleResultSets() throws SQLException {
-        return false; // only one statement per `execute`
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsMultipleTransactions() throws SQLException {
-        return false; // no transaction support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsNonNullableColumns() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsMinimumSQLGrammar() throws SQLException {
-        return true; // https://www.nv5geospatialsoftware.com/docs/odbcconformance.html
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsCoreSQLGrammar() throws SQLException {
-        return true; // https://www.nv5geospatialsoftware.com/docs/odbcconformance.html
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsExtendedSQLGrammar() throws SQLException {
-        return true; // https://www.nv5geospatialsoftware.com/docs/odbcconformance.html
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsANSI92EntryLevelSQL() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsANSI92IntermediateSQL() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsANSI92FullSQL() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsIntegrityEnhancementFacility() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsOuterJoins() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsFullOuterJoins() throws SQLException {
-        return true; // https://clickhouse.com/docs/sql-reference/statements/select/join
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsLimitedOuterJoins() throws SQLException {
-        return supportsFullOuterJoins(); // https://clickhouse.com/docs/sql-reference/statements/select/join
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Schema terms relates to a collection of data definitions, rules, stored procedures, etc.
-     * ClickHouse has "database" as the closest term to schema.
-     * @return - string "database"
-     */
     @Override
     public String getSchemaTerm() {
-        return connection.getJdbcConfig().getDriverProperty(DriverProperties.SCHEMA_TERM.getKey(), "schema");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcedureTerm() throws SQLException {
-        return "function";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Catalog term relates to the top level scale like clusters, something that joins multiple databases
-     * Returns most close term to catalog in ClickHouse which is "cluster".
-     * @return - string "cluster"
-     */
     @Override
     public String getCatalogTerm() {
-        return "cluster";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCatalogAtStart() throws SQLException {
-        return true; // we do not support catalogs yet but it will appear at start in the future
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCatalogSeparator() throws SQLException {
-        return ".";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSchemasInDataManipulation() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSchemasInProcedureCalls() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSchemasInTableDefinitions() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSchemasInIndexDefinitions() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSchemasInPrivilegeDefinitions() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsCatalogsInDataManipulation() throws SQLException {
-        return false; // do not support catalogs yet
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsCatalogsInProcedureCalls() throws SQLException {
-        return false; // no catalogs
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsCatalogsInTableDefinitions() throws SQLException {
-        return false; // no catalogs
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsCatalogsInIndexDefinitions() throws SQLException {
-        return false; // no catalogs
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsCatalogsInPrivilegeDefinitions() throws SQLException {
-        return false; // no catalogs
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsPositionedDelete() throws SQLException {
-        return false; // no full support of deletes
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsPositionedUpdate() throws SQLException {
-        return false; // no full support of updates
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSelectForUpdate() throws SQLException {
-        return false; // https://clickhouse.com/docs/sql-reference/statements/alter/update
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsStoredProcedures() throws SQLException {
-        return false; // no support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSubqueriesInComparisons() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSubqueriesInExists() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSubqueriesInIns() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSubqueriesInQuantifieds() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsCorrelatedSubqueries() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsUnion() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsUnionAll() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsOpenCursorsAcrossCommit() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsOpenCursorsAcrossRollback() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsOpenStatementsAcrossCommit() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsOpenStatementsAcrossRollback() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxBinaryLiteralLength() throws SQLException {
-        return Integer.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxCharLiteralLength() throws SQLException {
-        return Integer.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxColumnNameLength() throws SQLException {
-        return Short.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxColumnsInGroupBy() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxColumnsInIndex() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxColumnsInOrderBy() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxColumnsInSelect() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxColumnsInTable() throws SQLException {
-        return 1000;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxConnections() throws SQLException {
-        return 150; // no limit in theory but 150 is too many from one client
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxCursorNameLength() throws SQLException {
-        return 0; // no cursor - no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxIndexLength() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxSchemaNameLength() throws SQLException {
-        return Integer.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxProcedureNameLength() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxCatalogNameLength() throws SQLException {
-        return 0; // no catalog - no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxRowSize() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean doesMaxRowSizeIncludeBlobs() throws SQLException {
-        return true; // blobs sent as String as part of row data and not accessible from somehow else
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxStatementLength() throws SQLException {
-        return 0; // there is configurable limit in ClickHouse but at this point we treat it as unknown.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxStatements() throws SQLException {
-        return getMaxConnections(); // as much as connections
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxTableNameLength() throws SQLException {
-        return Integer.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxTablesInSelect() throws SQLException {
-        return 0; // no limit
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxUserNameLength() throws SQLException {
-        return 0; // unknown
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDefaultTransactionIsolation() throws SQLException {
-        return Connection.TRANSACTION_NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsTransactions() throws SQLException {
-        return false; // no transaction support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsTransactionIsolationLevel(int level) throws SQLException {
-        return Connection.TRANSACTION_NONE == level; // no transaction support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsDataDefinitionAndDataManipulationTransactions() throws SQLException {
-        return false; // no transaction support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsDataManipulationTransactionsOnly() throws SQLException {
-        return false; // no transaction support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean dataDefinitionCausesTransactionCommit() throws SQLException {
-        return false; // no transaction support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean dataDefinitionIgnoredInTransactions() throws SQLException {
-        return false; // no transaction support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getProcedures(String catalog, String schemaPattern, String procedureNamePattern) throws SQLException {
-        String sql = "SELECT " +
-                "'' AS PROCEDURE_CAT, " +
-                "'' AS PROCEDURE_SCHEM, " +
-                "'' AS PROCEDURE_NAME, " +
-                "CAST(0 as Int16) AS RESERVED1, " +
-                "CAST(0 as Int16) AS RESERVED2, " +
-                "CAST(0 as Int16) AS RESERVED3, " +
-                "'' AS REMARKS, " +
-                "CAST(0 as Int16) AS PROCEDURE_TYPE, " +
-                "'' AS SPECIFIC_NAME " +
-                "LIMIT 0";
-        try {
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getProcedureColumns(String catalog, String schemaPattern, String procedureNamePattern, String columnNamePattern) throws SQLException {
-        String sql = "SELECT " +
-                "'' AS PROCEDURE_CAT, " +
-                "'' AS PROCEDURE_SCHEM, " +
-                "'' AS PROCEDURE_NAME, " +
-                "'' AS COLUMN_NAME, " +
-                "CAST(0 as Int16) AS COLUMN_TYPE, " +
-                "CAST(0 as Int32) AS DATA_TYPE, " +
-                "'' AS TYPE_NAME, " +
-                "CAST(0 as Int32) AS PRECISION, " +
-                "CAST(0 as Int32) AS LENGTH, " +
-                "CAST(0 as Int16) AS SCALE, " +
-                "CAST(0 as Int16) AS RADIX, " +
-                "CAST(0 as Int16) AS NULLABLE, " +
-                "'' AS REMARKS, " +
-                "'' AS COLUMN_DEF, " +
-                "CAST(0 as Int32) AS SQL_DATA_TYPE, " +
-                "CAST(0 as Int32) AS SQL_DATETIME_SUB, " +
-                "CAST(0 as Int32) AS CHAR_OCTET_LENGTH, " +
-                "CAST(0 as Int32) AS ORDINAL_POSITION, " +
-                "'' AS IS_NULLABLE, " +
-                "'' AS SPECIFIC_NAME " +
-                "LIMIT 0";
-        try {
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Map of ClickHouse engine names to JDBC table types
     static final Map<String, String> ENGINE_TO_TABLE_TYPE;
+
     static {
         Map<String, String> map = new java.util.HashMap<>();
-        
         // Log tables
         map.put("Log", TableType.LOG_TABLE.getTypeName());
         map.put("StripeLog", TableType.LOG_TABLE.getTypeName());
         map.put("TinyLog", TableType.LOG_TABLE.getTypeName());
-        
         // Memory tables
         map.put("Buffer", TableType.MEMORY_TABLE.getTypeName());
         map.put("Memory", TableType.MEMORY_TABLE.getTypeName());
         map.put("Set", TableType.MEMORY_TABLE.getTypeName());
-        
         // Views
         map.put("View", TableType.VIEW.getTypeName());
         map.put("LiveView", TableType.VIEW.getTypeName());
         map.put("MaterializedView", TableType.MATERIALIZED_VIEW.getTypeName());
         map.put("WindowView", TableType.VIEW.getTypeName());
-        
         // Dictionary
         map.put("Dictionary", TableType.DICTIONARY.getTypeName());
-        
         // Remote/External tables
         map.put("AzureBlobStorage", TableType.REMOTE_TABLE.getTypeName());
         map.put("AzureQueue", TableType.REMOTE_TABLE.getTypeName());
@@ -828,7 +749,6 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
         map.put("S3Queue", TableType.REMOTE_TABLE.getTypeName());
         map.put("URL", TableType.REMOTE_TABLE.getTypeName());
         map.put("YTsaurus", TableType.REMOTE_TABLE.getTypeName());
-
         // Regular tables (MergeTree family and others)
         map.put("AggregatingMergeTree", TableType.TABLE.getTypeName());
         map.put("Alias", TableType.TABLE.getTypeName());
@@ -864,7 +784,6 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
         map.put("SharedSet", TableType.TABLE.getTypeName());
         map.put("SharedSummingMergeTree", TableType.TABLE.getTypeName());
         map.put("SharedVersionedCollapsingMergeTree", TableType.TABLE.getTypeName());
-
         // Special
         map.put("TimeSeries", TableType.TABLE.getTypeName());
         map.put("Null", TableType.TABLE.getTypeName());
@@ -875,8 +794,6 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
         map.put("GenerateRandom", TableType.TABLE.getTypeName());
         map.put("FuzzJSON", TableType.TABLE.getTypeName());
         map.put("FuzzQuery", TableType.TABLE.getTypeName());
-
-
         ENGINE_TO_TABLE_TYPE = Collections.unmodifiableMap(map);
     }
 
@@ -899,21 +816,17 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
      * Returns set of engines that map to any of the given table types.
      */
     private static Set<String> getEnginesForTableTypes(final Set<String> requestedTypes) {
-        return ENGINE_TO_TABLE_TYPE.entrySet().stream()
-                .filter(entry -> requestedTypes.contains(entry.getValue()))
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toSet());
+        return ENGINE_TO_TABLE_TYPE.entrySet().stream().filter(entry -> requestedTypes.contains(entry.getValue())).map(Map.Entry::getKey).collect(Collectors.toSet());
     }
 
     public static boolean isSystemTableEngine(String engine) {
-        return engine != null && (engine.startsWith("System") || engine.startsWith("Async"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final String TABLE_TYPE_COL_IN_GET_TABLES = "TABLE_TYPE";
 
     private static final Consumer<Map<String, Object>> TABLE_TYPE_MUTATOR = row -> {
         String engine = (String) row.get(TABLE_TYPE_COL_IN_GET_TABLES);
-        
         String tableType;
         if (engine != null && engine.startsWith(TEMPORARY_ENGINE_PREFIX)) {
             tableType = TableType.TEMPORARY_TABLE.getTypeName();
@@ -922,178 +835,37 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
         } else {
             tableType = engineToTableType(engine);
         }
-        
         row.put(TABLE_TYPE_COL_IN_GET_TABLES, tableType);
     };
 
     private static final Collection<Consumer<Map<String, Object>>> GET_TABLES_MUTATORS = Collections.singletonList(TABLE_TYPE_MUTATOR);
 
-
-    /**
-     * Returns tables defined for a schema. Parameter {@code catalog} is ignored
-     *
-     * @return - ResultSet with information about tables
-     * @throws SQLException
-     */
     @Override
     public ResultSet getTables(String catalog, String schemaPattern, String tableNamePattern, String[] types) throws SQLException {
-        log.debug("getTables: catalog={}, schemaPattern={}, tableNamePattern={}, types={}", catalog, schemaPattern, tableNamePattern, types);
-        // TODO: when switch between catalog and schema is implemented, then TABLE_SCHEMA and TABLE_CAT should be populated accordingly
-        // TODO: handle useCatalogs == true and return schema catalog name
-
-        // Get engines that map to the requested table types
-        Set<String> requestedTypes = (types == null || types.length == 0) ? TABLE_TYPES : Arrays.stream(types).collect(Collectors.toSet())  ;
-        Set<String> engines = getEnginesForTableTypes(requestedTypes);
-        
-        // Build engine filter conditions
-        List<String> filterConditions = new ArrayList<>();
-        
-        // Add condition for engines that map to requested types
-        if (!engines.isEmpty()) {
-            filterConditions.add("(t.engine IN ('" + String.join("','", engines) + "'))");
-        }
-        
-        // If TABLE type is requested, also include engines not in our map (they default to TABLE)
-        if (requestedTypes.contains(TableType.TABLE.getTypeName())) {
-            filterConditions.add("(t.engine NOT IN ('" + String.join("','", ENGINE_TO_TABLE_TYPE.keySet()) +
-                    "') AND NOT t.engine LIKE 'System%' AND NOT t.engine LIKE 'Async%' AND t.is_temporary = 0)");
-        }
-
-        // If SYSTEM TABLE is requested, include system engines (System* and Async*)
-        if (requestedTypes.contains(TableType.SYSTEM_TABLE.getTypeName())) {
-            filterConditions.add("(t.engine LIKE 'System%' OR t.engine LIKE 'Async%')");
-        }
-        
-        // If TEMPORARY TABLE is requested, include temporary tables
-        if (requestedTypes.contains(TableType.TEMPORARY_TABLE.getTypeName())) {
-            filterConditions.add("(t.is_temporary = 1)");
-        }
-
-        String engineFilter = filterConditions.isEmpty() ? "" : " AND ( " + String.join(" OR ", filterConditions) + ")";
-        // Exclude temporary tables when not requested (they would otherwise match engine-based conditions)
-        if (!requestedTypes.contains(TableType.TEMPORARY_TABLE.getTypeName())) {
-            engineFilter += " AND (t.is_temporary = 0)";
-        }
-
-        String sql = "SELECT " +
-                 catalogPlaceholder + " AS TABLE_CAT, " +
-                "t.database AS TABLE_SCHEM, " +
-                "t.name AS TABLE_NAME, " +
-                "if(t.is_temporary = 1, concat('Temporary', t.engine), t.engine) AS TABLE_TYPE, " +
-                "t.comment AS REMARKS, " +
-                "CAST(null as Nullable(String)) AS TYPE_CAT, " + // no types catalog
-                "d.engine AS TYPE_SCHEM, " + // no types schema
-                "CAST(null as Nullable(String)) AS TYPE_NAME, " + // vendor type name ?
-                "CAST(null as Nullable(String)) AS SELF_REFERENCING_COL_NAME, " +
-                "CAST(null as Nullable(String)) AS REF_GENERATION" +
-                " FROM system.tables t" +
-                " JOIN system.databases d ON system.tables.database = system.databases.name" +
-                " WHERE t.database LIKE ?" +
-                " AND t.name LIKE ?"
-                + engineFilter;
-
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, (schemaPattern == null ? "%" : schemaPattern));
-            stmt.setString(2, (tableNamePattern == null ? "%" : tableNamePattern));
-            try (ResultSet rs = stmt.executeQuery()) {
-                return DetachedResultSet.createFromResultSet(rs, connection.getDefaultCalendar(), GET_TABLES_MUTATORS);
-            }
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a ResultSet with the following columns:
-     * TABLE_CAT - String - catalog name
-     * TABLE_SCHEM - String - schema name
-     * TABLE_NAME - String - table name
-     * @return - ResultSet with the above columns
-     * @throws SQLException - if an error occurs
-     */
     @Override
     public ResultSet getSchemas() throws SQLException {
-        // TODO: handle useCatalogs == true and return schema catalog name
-        try {
-            return connection.createStatement().executeQuery("SELECT name AS TABLE_SCHEM, " + catalogPlaceholder + " AS TABLE_CATALOG FROM system.databases ORDER BY name");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The closes term to catalog in ClickHouse is "cluster".
-     * Current implementation version doesn't support work with cluster and will always return
-     * @return - ResultSet with one column TABLE_CAT and one row with value "local"
-     * @throws SQLException - if an error occurs
-     */
     @Override
     public ResultSet getCatalogs() throws SQLException {
-        try {
-            return connection.createStatement().executeQuery("SELECT 'local' AS TABLE_CAT "  + (useCatalogs ? "" : " WHERE 1 = 0"));
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    static final List<String> TABLE_TYPES_SQL_ARRAY = Arrays.stream(TableType.values()).map(TableType::getTypeName).collect(Collectors.toList());
 
-    static final List<String> TABLE_TYPES_SQL_ARRAY =   Arrays.stream(TableType.values()).map(TableType::getTypeName).collect(Collectors.toList());
-    /**
-     * Returns name of the ClickHouse table types as the broad category (rather than engine name).
-     * @return - ResultSet with one column TABLE_TYPE
-     * @throws SQLException - if an error occurs
-     */
     @Override
     public ResultSet getTableTypes() throws SQLException {
-        try (PreparedStatement stmt = connection.prepareStatement("SELECT arrayJoin(?) AS TABLE_TYPE ORDER BY TABLE_TYPE")) {
-            stmt.setObject(1, TABLE_TYPES_SQL_ARRAY);
-            try (ResultSet rs = stmt.executeQuery()) {
-                return DetachedResultSet.createFromResultSet(rs, connection.getDefaultCalendar(), Collections.emptyList());
-            }
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings({"squid:S2095", "squid:S2077"})
+    @SuppressWarnings({ "squid:S2095", "squid:S2077" })
     public ResultSet getColumns(String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern) throws SQLException {
-        // TODO: handle useCatalogs == true and return schema catalog name
-        final String sql = "SELECT " +
-                catalogPlaceholder + " AS TABLE_CAT, " +
-                "database AS TABLE_SCHEM, " +
-                "table AS TABLE_NAME, " +
-                "name AS COLUMN_NAME, " +
-                "toInt32(" + Types.OTHER + ") AS DATA_TYPE, " +
-                "type AS TYPE_NAME, " +
-                "toInt32(" + generateSqlTypeSizes("system.columns.type") + ") AS COLUMN_SIZE, " +
-                "toInt32(0) AS BUFFER_LENGTH, " +
-                "toInt32(IF (numeric_scale == 0, NULL, numeric_scale)) as DECIMAL_DIGITS,  " +
-                "toInt32(numeric_precision_radix) AS NUM_PREC_RADIX, " +
-                "toInt32(position(type, 'Nullable(') >= 1 ?" + java.sql.DatabaseMetaData.typeNullable + " : " + java.sql.DatabaseMetaData.typeNoNulls + ") as NULLABLE, " +
-                "system.columns.comment AS REMARKS, " +
-                "system.columns.default_expression AS COLUMN_DEF, " +
-                "toInt32(0) AS SQL_DATA_TYPE, " +
-                "toInt32(0) AS SQL_DATETIME_SUB, " +
-                "character_octet_length::Nullable(Int32) AS CHAR_OCTET_LENGTH, " +
-                "toInt32(system.columns.position) AS ORDINAL_POSITION, " +
-                "position(upper(type), 'NULLABLE') >= 1 ? 'YES' : 'NO' AS IS_NULLABLE," +
-                "CAST(NULL as Nullable(String)) AS SCOPE_CATALOG, " +
-                "CAST(NULL as Nullable(String)) AS SCOPE_SCHEMA, " +
-                "CAST(NULL as Nullable(String)) AS SCOPE_TABLE, " +
-                "CAST(NULL as Nullable(Int16)) AS SOURCE_DATA_TYPE, " +
-                "'NO' as IS_AUTOINCREMENT, " +
-                "'NO' as IS_GENERATEDCOLUMN " +
-                " FROM system.columns" +
-                " WHERE database LIKE " + SQLUtils.enquoteLiteral(schemaPattern == null ? "%" : schemaPattern) +
-                " AND table LIKE " + SQLUtils.enquoteLiteral(tableNamePattern == null ? "%" : tableNamePattern) +
-                " AND name LIKE " + SQLUtils.enquoteLiteral(columnNamePattern == null ? "%" : columnNamePattern) +
-                " ORDER BY TABLE_SCHEM, TABLE_NAME, ORDINAL_POSITION";
-        try (Statement statement = connection.createStatement(); ResultSet rs = statement.executeQuery(sql)) {
-            return DetachedResultSet.createFromResultSet(rs, connection.getDefaultCalendar(), GET_COLUMNS_RS_MUTATORS);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String generateSqlTypeSizes(String columnName) {
@@ -1109,7 +881,6 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
         return sql.toString();
     }
 
-
     private static final Consumer<Map<String, Object>> DATA_TYPE_VALUE_FUNCTION = row -> {
         String typeName = (String) row.get("TYPE_NAME");
         SQLType type = JdbcUtils.CLICKHOUSE_TYPE_NAME_TO_SQL_TYPE_MAP.get(typeName);
@@ -1120,10 +891,10 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
                 type = JdbcUtils.convertToSqlType(dt);
             } catch (Exception e) {
                 log.error("Failed to convert column data type to SQL type: {}", typeName, e);
-                type = JDBCType.OTHER; // In case of error, return SQL type 0
+                // In case of error, return SQL type 0
+                type = JDBCType.OTHER;
             }
         }
-
         row.put("DATA_TYPE", type.getVendorTypeNumber());
     };
 
@@ -1131,188 +902,53 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
 
     @Override
     public ResultSet getColumnPrivileges(String catalog, String schema, String table, String columnNamePattern) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT CAST(NULL as Nullable(String)) AS TABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS TABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS TABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS COLUMN_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS GRANTOR, " +
-                    "CAST(NULL as Nullable(String)) AS GRANTEE, " +
-                    "CAST(NULL as Nullable(String)) AS PRIVILEGE, " +
-                    "CAST(NULL as Nullable(String)) AS IS_GRANTABLE" +
-                    " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getTablePrivileges(String catalog, String schemaPattern, String tableNamePattern) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT CAST(NULL as Nullable(String)) AS TABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS TABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS TABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS GRANTOR, " +
-                    "CAST(NULL as Nullable(String)) AS GRANTEE, " +
-                    "CAST(NULL as Nullable(String)) AS PRIVILEGE, " +
-                    "CAST(NULL as Nullable(String)) AS IS_GRANTABLE" +
-                    " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getBestRowIdentifier(String catalog, String schema, String table, int scope, boolean nullable) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT CAST(NULL as Nullable(Int16)) AS SCOPE, " +
-                    "CAST(NULL as Nullable(String)) AS COLUMN_NAME, " +
-                    "CAST(NULL as Nullable(Int32)) AS DATA_TYPE, " +
-                    "CAST(NULL as Nullable(String)) AS TYPE_NAME, " +
-                    "CAST(NULL as Nullable(Int32)) AS COLUMN_SIZE, " +
-                    "CAST(NULL as Nullable(Int32)) AS BUFFER_LENGTH, " +
-                    "CAST(NULL as Nullable(Int16)) AS DECIMAL_DIGITS, " +
-                    "CAST(NULL as Nullable(Int16)) AS PSEUDO_COLUMN" +
-                    " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getVersionColumns(String catalog, String schema, String table) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT CAST(NULL as Nullable(Int16)) AS SCOPE, " +
-                    "CAST(NULL as Nullable(String)) AS COLUMN_NAME, " +
-                    "CAST(NULL as Nullable(Int32)) AS DATA_TYPE, " +
-                    "CAST(NULL as Nullable(String)) AS TYPE_NAME, " +
-                    "CAST(NULL as Nullable(Int32)) AS COLUMN_SIZE, " +
-                    "CAST(NULL as Nullable(Int32)) AS BUFFER_LENGTH, " +
-                    "CAST(NULL as Nullable(Int16)) AS DECIMAL_DIGITS, " +
-                    "CAST(NULL as Nullable(Int16)) AS PSEUDO_COLUMN" +
-                    " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getPrimaryKeys(String catalog, String schema, String table) throws SQLException {
-        try {
-            String sql = "SELECT NULL::Nullable(String) AS TABLE_CAT, " +
-                    "system.tables.database AS TABLE_SCHEM, " +
-                    "system.tables.name AS TABLE_NAME, " +
-                    "trim(c.1) AS COLUMN_NAME, " +
-                    "CAST(c.2 AS Int16) AS KEY_SEQ, " +
-                    "'PRIMARY' AS PK_NAME " +
-                    "FROM system.tables " +
-                    "ARRAY JOIN arrayZip(splitByChar(',', primary_key), arrayEnumerate(splitByChar(',', primary_key))) as c " +
-                    "WHERE system.tables.primary_key <> '' " +
-                    "AND system.tables.database ILIKE '" + (schema == null ? "%" : schema) + "' " +
-                    "AND system.tables.name ILIKE '" + (table == null ? "%" : table) + "' " +
-                    "ORDER BY COLUMN_NAME";
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getImportedKeys(String catalog, String schema, String table) throws SQLException {
-        // ClickHouse has no notion of foreign key. This method should return empty resultset
-        try {
-            String sql = "SELECT CAST(NULL as Nullable(String)) AS PKTABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS PKTABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS PKTABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS PKCOLUMN_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS FKCOLUMN_NAME, " +
-                    "CAST(NULL as Nullable(Int16)) AS KEY_SEQ, " +
-                    "CAST(NULL as Nullable(Int16)) AS UPDATE_RULE, " +
-                    "CAST(NULL as Nullable(Int16)) AS DELETE_RULE, " +
-                    "CAST(NULL as Nullable(String)) AS FK_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS PK_NAME, " +
-                    "CAST(NULL as Nullable(Int16)) AS DEFERRABILITY" +
-                    " LIMIT 0";
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getExportedKeys(String catalog, String schema, String table) throws SQLException {
-        // ClickHouse has no notion of foreign key. This method should return empty resultset
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT CAST(NULL as Nullable(String)) AS PKTABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS PKTABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS PKTABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS PKCOLUMN_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS FKCOLUMN_NAME, " +
-                    "CAST(NULL as Nullable(Int16)) AS KEY_SEQ, " +
-                    "CAST(NULL as Nullable(Int16)) AS UPDATE_RULE, " +
-                    "CAST(NULL as Nullable(Int16)) AS DELETE_RULE, " +
-                    "CAST(NULL as Nullable(String)) AS FK_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS PK_NAME, " +
-                    "CAST(NULL as Nullable(Int16)) AS DEFERRABILITY" +
-                    " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getCrossReference(String parentCatalog, String parentSchema, String parentTable, String foreignCatalog, String foreignSchema, String foreignTable) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            String columns = "CAST(NULL as Nullable(String)) AS PKTABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS PKTABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS PKTABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS PKCOLUMN_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS FKTABLE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS FKCOLUMN_NAME, " +
-                    "CAST(NULL as Nullable(Int16)) AS KEY_SEQ, " +
-                    "CAST(NULL as Nullable(Int16)) AS UPDATE_RULE, " +
-                    "CAST(NULL as Nullable(Int16)) AS DELETE_RULE, " +
-                    "CAST(NULL as Nullable(String)) AS FK_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS PK_NAME, " +
-                    "CAST(NULL as Nullable(Int16)) AS DEFERRABILITY" +
-                    " LIMIT 0";
-            return connection.createStatement().executeQuery("SELECT " + columns);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings({"squid:S2095"})
+    @SuppressWarnings({ "squid:S2095" })
     public ResultSet getTypeInfo() throws SQLException {
-        try (Statement stmt = connection.createStatement(); ResultSet rs = stmt.executeQuery(DATA_TYPE_INFO_SQL)) {
-            return DetachedResultSet.createFromResultSet(rs, connection.getDefaultCalendar(), GET_TYPE_INFO_MUTATORS);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final Consumer<Map<String,Object>> NULLABILITY_VALUE_FUNCTION = (row) -> {
+    private static final Consumer<Map<String, Object>> NULLABILITY_VALUE_FUNCTION = (row) -> {
         String type = (String) row.get("TYPE_NAME");
-        int nullability= java.sql.DatabaseMetaData.typeNoNulls;
+        int nullability = java.sql.DatabaseMetaData.typeNoNulls;
         if (type.equals(ClickHouseDataType.Nullable.name()) || type.equals(ClickHouseDataType.Dynamic.name())) {
             nullability = java.sql.DatabaseMetaData.typeNullable;
         }
@@ -1333,330 +969,205 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
                 type = JDBCType.OTHER;
             }
         }
-
         row.put("DATA_TYPE", type.getVendorTypeNumber());
     };
 
-    private static final List<Consumer<Map<String, Object>>> GET_TYPE_INFO_MUTATORS = Arrays.asList(
-            TYPE_INFO_VALUE_FUNCTION,
-            NULLABILITY_VALUE_FUNCTION
-    );
+    private static final List<Consumer<Map<String, Object>>> GET_TYPE_INFO_MUTATORS = Arrays.asList(TYPE_INFO_VALUE_FUNCTION, NULLABILITY_VALUE_FUNCTION);
 
     private static final String DATA_TYPE_INFO_SQL = getDataTypeInfoSql();
 
     private static String getDataTypeInfoSql() {
-        StringBuilder sql = new StringBuilder("SELECT " +
-                "name AS TYPE_NAME, " +
-                "CAST(0 as Int32) AS DATA_TYPE, " + // placeholder for data type int value
-                "CAST(attrs.c2 AS Nullable(Int32)) AS PRECISION, " +
-                "CAST(NULL as Nullable(String)) AS LITERAL_PREFIX, " +
-                "CAST(NULL as Nullable(String)) AS LITERAL_SUFFIX, " +
-                "CAST(NULL as Nullable(String)) AS CREATE_PARAMS, " +
-                "CAST(0 AS Int16) AS NULLABLE, " + // placeholder for int value
-                "CAST(not(dt.case_insensitive) AS Boolean) AS CASE_SENSITIVE, " +
-                java.sql.DatabaseMetaData.typeSearchable + "::Int16 AS SEARCHABLE, " +
-                "CAST( not(attrs.c3) AS Boolean) AS UNSIGNED_ATTRIBUTE, " +
-                "false AS FIXED_PREC_SCALE, " +
-                "false AS AUTO_INCREMENT, " +
-                "if(empty(alias_to), name, alias_to) AS LOCAL_TYPE_NAME, " +
-                "CAST(attrs.c4 AS Nullable(Int16)) AS MINIMUM_SCALE, " +
-                "CAST(attrs.c5 AS Nullable(Int16)) AS MAXIMUM_SCALE, " +
-                "CAST(0 AS Nullable(Int32)) AS SQL_DATA_TYPE, " +
-                "CAST(0 AS Nullable(Int32)) AS SQL_DATETIME_SUB, " +
-                "CAST(0 AS Nullable(Int32)) AS NUM_PREC_RADIX " +
-                "FROM system.data_type_families dt " +
-                " LEFT JOIN (SELECT * FROM VALUES ( ");
+        StringBuilder sql = new StringBuilder("SELECT " + "name AS TYPE_NAME, " + // placeholder for data type int value
+        "CAST(0 as Int32) AS DATA_TYPE, " + "CAST(attrs.c2 AS Nullable(Int32)) AS PRECISION, " + "CAST(NULL as Nullable(String)) AS LITERAL_PREFIX, " + "CAST(NULL as Nullable(String)) AS LITERAL_SUFFIX, " + "CAST(NULL as Nullable(String)) AS CREATE_PARAMS, " + // placeholder for int value
+        "CAST(0 AS Int16) AS NULLABLE, " + "CAST(not(dt.case_insensitive) AS Boolean) AS CASE_SENSITIVE, " + java.sql.DatabaseMetaData.typeSearchable + "::Int16 AS SEARCHABLE, " + "CAST( not(attrs.c3) AS Boolean) AS UNSIGNED_ATTRIBUTE, " + "false AS FIXED_PREC_SCALE, " + "false AS AUTO_INCREMENT, " + "if(empty(alias_to), name, alias_to) AS LOCAL_TYPE_NAME, " + "CAST(attrs.c4 AS Nullable(Int16)) AS MINIMUM_SCALE, " + "CAST(attrs.c5 AS Nullable(Int16)) AS MAXIMUM_SCALE, " + "CAST(0 AS Nullable(Int32)) AS SQL_DATA_TYPE, " + "CAST(0 AS Nullable(Int32)) AS SQL_DATETIME_SUB, " + "CAST(0 AS Nullable(Int32)) AS NUM_PREC_RADIX " + "FROM system.data_type_families dt " + " LEFT JOIN (SELECT * FROM VALUES ( ");
         for (ClickHouseDataType type : ClickHouseDataType.values()) {
-            sql.append("(")
-                    .append('\'').append(type.name()).append("',") // c1
-                    .append(type.getMaxPrecision()).append(',') // c2
-                    .append(type.isSigned()).append(',') // c3
-                    .append(type.getMinScale()).append(',') // c4
-                    .append(type.getMaxScale()) // c5
-                    .append("),");
+            sql.append("(").append('\'').append(type.name()).append(// c1
+            "',").append(type.getMaxPrecision()).append(// c2
+            ',').append(type.isSigned()).append(// c3
+            ',').append(type.getMinScale()).append(// c4
+            ',').append(// c5
+            type.getMaxScale()).append("),");
         }
         sql.setLength(sql.length() - 1);
         sql.append(") ");
-
-        sql.append(") as attrs ON (dt.name = attrs.c1)")
-                .append(" WHERE alias_to == ''");
+        sql.append(") as attrs ON (dt.name = attrs.c1)").append(" WHERE alias_to == ''");
         sql.append("  ORDER BY name");
         return sql.toString();
     }
 
     @Override
     public ResultSet getIndexInfo(String catalog, String schema, String table, boolean unique, boolean approximate) throws SQLException {
-        try {
-            String sql = "SELECT " +
-                "CAST(NULL as Nullable(String)) AS TABLE_CAT, " +
-                "CAST(NULL as Nullable(String)) AS TABLE_SCHEM, " +
-                "CAST(NULL as Nullable(String)) AS TABLE_NAME, " +
-                "CAST(NULL as Nullable(Boolean)) AS NON_UNIQUE, " +
-                "CAST(NULL as Nullable(String)) AS INDEX_QUALIFIER, " +
-                "CAST(NULL as Nullable(String)) AS INDEX_NAME, " +
-                "CAST(NULL as Nullable(Int16)) AS TYPE, " +
-                "CAST(NULL as Nullable(Int16)) AS ORDINAL_POSITION, " +
-                "CAST(NULL as Nullable(String)) AS COLUMN_NAME, " +
-                "CAST(NULL as Nullable(String)) AS ASC_OR_DESC, " +
-                "CAST(NULL as Nullable(Int64)) AS CARDINALITY, " +
-                "CAST(NULL as Nullable(Int64)) AS PAGES, " +
-                "CAST(NULL as Nullable(String)) AS FILTER_CONDITION " +
-                    " LIMIT 0";
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsResultSetType(int type) throws SQLException {
-        return ResultSet.TYPE_FORWARD_ONLY == type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsResultSetConcurrency(int type, int concurrency) throws SQLException {
-        return ResultSet.TYPE_FORWARD_ONLY == type && ResultSet.CONCUR_READ_ONLY == concurrency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean ownUpdatesAreVisible(int type) throws SQLException {
-        return false; // do not support updates in ResultSet
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean ownDeletesAreVisible(int type) throws SQLException {
-        return false; // do not support deletes in ResultSet
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean ownInsertsAreVisible(int type) throws SQLException {
-        return false; // do not support inserts in ResultSet
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean othersUpdatesAreVisible(int type) throws SQLException {
-        return false; // no
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean othersDeletesAreVisible(int type) throws SQLException {
-        return false; // no
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean othersInsertsAreVisible(int type) throws SQLException {
-        return false; // no
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updatesAreDetected(int type) throws SQLException {
-        return false; // no updates supported in ResultSets
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean deletesAreDetected(int type) throws SQLException {
-        return false; // no updates supported in ResultSets
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean insertsAreDetected(int type) throws SQLException {
-        return false; // no updates supported in ResultSets
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsBatchUpdates() throws SQLException {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getUDTs(String catalog, String schemaPattern, String typeNamePattern, int[] types) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery("SELECT " +
-                    "CAST(NULL as Nullable(String)) AS TYPE_CAT, " +
-                    "CAST(NULL as Nullable(String)) AS TYPE_SCHEM, " +
-                    "CAST(NULL as Nullable(String)) AS TYPE_NAME, " +
-                    "CAST(NULL as Nullable(String)) AS CLASS_NAME, " +
-                    "CAST(NULL as Nullable(Int32)) AS DATA_TYPE, " +
-                    "CAST(NULL as Nullable(String)) AS REMARKS, " +
-                    "CAST(NULL as Nullable(Int16)) AS BASE_TYPE" +
-                    " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection getConnection() throws SQLException {
-        return connection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsSavepoints() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsNamedParameters() throws SQLException {
-        return false; // no callable statements
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsMultipleOpenResults() throws SQLException {
-        return false; // no callable object support
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsGetGeneratedKeys() throws SQLException {
-        return false; // no generated keys are not returned
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getSuperTypes(String catalog, String schemaPattern, String typeNamePattern) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT CAST(NULL as Nullable(String)) AS TYPE_CAT, "
-                    + "CAST(NULL as Nullable(String)) AS TYPE_SCHEM, "
-                    + "CAST(NULL as Nullable(String)) AS TYPE_NAME, "
-                    + "CAST(NULL as Nullable(String)) AS SUPERTYPE_CAT, "
-                    + "CAST(NULL as Nullable(String)) AS SUPERTYPE_SCHEM, "
-                    + "CAST(NULL as Nullable(String)) AS SUPERTYPE_NAME" +
-                            " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getSuperTables(String catalog, String schemaPattern, String tableNamePattern) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT "
-                    + "CAST(NULL as Nullable(String)) AS TABLE_CAT, "
-                    + "CAST(NULL as Nullable(String)) AS TABLE_SCHEM, "
-                    + "CAST(NULL as Nullable(String)) AS TABLE_NAME, "
-                    + "CAST(NULL as Nullable(String)) AS SUPERTABLE_NAME" +
-                        " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getAttributes(String catalog, String schemaPattern, String typeNamePattern, String attributeNamePattern) throws SQLException {
-        //Return an empty result set with the required columns
-        try {
-            return connection.createStatement().executeQuery(
-                    "SELECT "
-                    + "CAST(NULL as Nullable(String)) AS TYPE_CAT, "
-                    + "CAST(NULL as Nullable(String)) AS TYPE_SCHEM, "
-                    + "CAST(NULL as Nullable(String)) AS TYPE_NAME, "
-                    + "CAST(NULL as Nullable(String)) AS ATTR_NAME, "
-                    + "CAST(NULL as Nullable(Int32)) AS DATA_TYPE, "
-                    + "CAST(NULL as Nullable(String)) AS ATTR_TYPE_NAME, "
-                    + "CAST(NULL as Nullable(Int32)) AS ATTR_SIZE, "
-                    + "CAST(NULL as Nullable(Int32)) AS DECIMAL_DIGITS, "
-                    + "CAST(NULL as Nullable(Int32)) AS NUM_PREC_RADIX, "
-                    + "CAST(NULL as Nullable(Int32)) AS NULLABLE, "
-                    + "CAST(NULL as Nullable(String)) AS REMARKS, "
-                    + "CAST(NULL as Nullable(String)) AS ATTR_DEF, "
-                    + "CAST(NULL as Nullable(Int32)) AS SQL_DATA_TYPE, "
-                    + "CAST(NULL as Nullable(Int32)) AS SQL_DATETIME_SUB, "
-                    + "CAST(NULL as Nullable(Int32)) AS CHAR_OCTET_LENGTH, "
-                    + "CAST(NULL as Nullable(Int32)) AS ORDINAL_POSITION, "
-                    + "CAST(NULL as Nullable(String)) AS IS_NULLABLE, "
-                    + "CAST(NULL as Nullable(String)) AS SCOPE_CATALOG, "
-                    + "CAST(NULL as Nullable(String)) AS SCOPE_SCHEMA, "
-                    + "CAST(NULL as Nullable(String)) AS SCOPE_TABLE, "
-                    + "CAST(NULL as Nullable(Int16)) AS SOURCE_DATA_TYPE" +
-                        " LIMIT 0");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsResultSetHoldability(int holdability) throws SQLException {
-        return holdability == ResultSet.HOLD_CURSORS_OVER_COMMIT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getResultSetHoldability() throws SQLException {
-        return ResultSet.HOLD_CURSORS_OVER_COMMIT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDatabaseMajorVersion() throws SQLException {
-        String version = connection.getServerVersion();
-        try {
-            return Integer.parseInt(version.split("\\.")[0]);
-        } catch (NumberFormatException e) {
-            throw new SQLException("Failed to parse major version from server version: " + version, ExceptionUtils.SQL_STATE_CLIENT_ERROR, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDatabaseMinorVersion() throws SQLException {
-        String version = connection.getServerVersion();
-        try {
-            return Integer.parseInt(version.split("\\.")[1]);
-        } catch (NumberFormatException e) {
-            log.error("Failed to parse minor version from server version: " + version, e);
-            throw new SQLException("Failed to parse minor version from server version: " + version, ExceptionUtils.SQL_STATE_CLIENT_ERROR, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getJDBCMajorVersion() throws SQLException {
-        return JDBC_SPEC_MAJOR_VERSION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getJDBCMinorVersion() throws SQLException {
-        return JDBC_SPEC_MINOR_VERSION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSQLStateType() throws SQLException {
-        return sqlStateSQL; // SQL:2003 standard
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean locatorsUpdateCopy() throws SQLException {
-        return false; // no - we do not support LOB locators
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsStatementPooling() throws SQLException {
-        return false; // TODO ?
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RowIdLifetime getRowIdLifetime() throws SQLException {
-        return RowIdLifetime.ROWID_UNSUPPORTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getSchemas(String catalog, String schemaPattern) throws SQLException {
-        // TODO: handle useCatalogs == true and return schema catalog name
-        try {
-            return connection.createStatement().executeQuery("SELECT name AS TABLE_SCHEM, " + catalogPlaceholder + " AS TABLE_CATALOG FROM system.databases " +
-                    "WHERE name LIKE '" + (schemaPattern == null ? "%" : schemaPattern) + "'");
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsStoredFunctionsUsingCallSyntax() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean autoCommitFailureClosesAllResultSets() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final String CLIENT_INFO_PROPERTIES_SQL = getClientInfoPropertiesSql();
@@ -1677,96 +1188,36 @@ public class DatabaseMetaDataImpl implements java.sql.DatabaseMetaData, JdbcV2Wr
 
     @Override
     public ResultSet getClientInfoProperties() throws SQLException {
-        try {
-            return connection.createStatement().executeQuery(CLIENT_INFO_PROPERTIES_SQL);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getFunctions(String catalog, String schemaPattern, String functionNamePattern) throws SQLException {
-        String sql = "SELECT " +
-                "CAST(NULL as Nullable(String)) AS FUNCTION_CAT, " +
-                "CAST(NULL as Nullable(String)) AS FUNCTION_SCHEM, " +
-                "CAST(name as Nullable(String)) AS FUNCTION_NAME, " +
-                "concat(description, '(', origin, ')') AS REMARKS, " +
-                "CAST(" + java.sql.DatabaseMetaData.functionResultUnknown + " AS Int16) AS FUNCTION_TYPE, " +
-                "name AS SPECIFIC_NAME " +
-                "FROM system.functions " +
-                "WHERE name LIKE '" + (functionNamePattern == null ? "%" : functionNamePattern) + "'";
-        try {
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getFunctionColumns(String catalog, String schemaPattern, String functionNamePattern, String columnNamePattern) throws SQLException {
-        String sql = "SELECT " +
-                "'' AS FUNCTION_CAT, " +
-                "'' AS FUNCTION_SCHEM, " +
-                "'' AS FUNCTION_NAME, " +
-                "'' AS COLUMN_NAME, " +
-                "CAST(0 AS Int16) AS COLUMN_TYPE, " +
-                "CAST(0 AS Int32) AS DATA_TYPE, " +
-                "'' AS TYPE_NAME, " +
-                "CAST(0 AS Int32) AS PRECISION, " +
-                "CAST(0 AS Int32) AS LENGTH, " +
-                "CAST(0 AS Int16) AS SCALE, " +
-                "CAST(0 AS Int16) AS RADIX, " +
-                "CAST(0 AS Int16) AS NULLABLE, " +
-                "'' AS REMARKS, " +
-                "CAST(0 AS Int32) AS CHAR_OCTET_LENGTH, " +
-                "CAST(0 AS Int32) AS ORDINAL_POSITION, " +
-                "'' AS IS_NULLABLE, " +
-                "'' AS SPECIFIC_NAME " +
-                "LIMIT 0";
-
-        try {
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSet getPseudoColumns(String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern) throws SQLException {
-        String sql = "SELECT " +
-                "'' AS TABLE_CAT, " +
-                "'' AS TABLE_SCHEM, " +
-                "'' AS TABLE_NAME, " +
-                "'' AS COLUMN_NAME, " +
-                "CAST(0 AS Int32)  AS DATA_TYPE, " +
-                "CAST(0 AS Int32)  AS COLUMN_SIZE, " +
-                "CAST(0 AS Int32)  AS DECIMAL_DIGITS, " +
-                "CAST(0 AS Int32)  AS NUM_PREC_RADIX, " +
-                "'' AS COLUMN_USAGE, " +
-                "'' AS REMARKS, " +
-                "CAST(0 AS Int32)  AS CHAR_OCTET_LENGTH, " +
-                "'' AS IS_NULLABLE " +
-                " LIMIT 0";
-
-        try {
-            return connection.createStatement().executeQuery(sql);
-        } catch (Exception e) {
-            throw ExceptionUtils.toSqlState(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generatedKeyAlwaysReturned() throws SQLException {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getMaxLogicalLobSize() throws SQLException {
-        return 0; // no limits - mainly stored as strings
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsRefCursors() throws SQLException {
-        return false; // no ref cursors
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

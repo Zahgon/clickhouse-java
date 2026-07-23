@@ -4,33 +4,33 @@ import com.clickhouse.client.api.metadata.TableSchema;
 import com.clickhouse.data.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.util.*;
 
-public class FileDataSet implements DataSet{
+public class FileDataSet implements DataSet {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(FileDataSet.class);
+
     private final String name;
 
     private final String createTableStmt;
+
     private TableSchema schema = null;
 
     private final Map<String, String> metadata = new HashMap<>();
 
-    private List<byte[]> lines =null;
+    private List<byte[]> lines = null;
 
     private List<Map<String, Object>> data;
+
     private List<List<Object>> dataOrdered;
 
     public FileDataSet(String filePath, int limit) {
         LOGGER.info("Reading file {}", filePath);
         File srcFile = new File(filePath);
-
         try (BufferedReader r = new BufferedReader(new java.io.FileReader(srcFile))) {
             String line;
-
             String name = null;
             StringBuilder createStatement = null;
             boolean doneCreateStatement = false;
@@ -58,8 +58,10 @@ public class FileDataSet implements DataSet{
                     lines = new ArrayList<>(limit);
                     isData = true;
                 } else if (isData) {
-                    if (lineNumber++ < limit) {//If limit > rows in file, we'll just read all the rows.
-                        line = line + "\n"; // not optimal but ok for now.
+                    if (lineNumber++ < limit) {
+                        //If limit > rows in file, we'll just read all the rows.
+                        // not optimal but ok for now.
+                        line = line + "\n";
                         lines.add(line.getBytes());
                     }
                 } else {
@@ -68,7 +70,7 @@ public class FileDataSet implements DataSet{
             }
             this.name = name;
             this.createTableStmt = createStatement != null ? createStatement.toString() : null;
-//            this.schema = DataSets.parseSchema(createTableStmt);
+            //            this.schema = DataSets.parseSchema(createTableStmt);
             LOGGER.info("Read {} lines from {}", lines.size(), srcFile.getAbsolutePath());
         } catch (Exception e) {
             throw new IllegalArgumentException("Failed to read file: " + srcFile.getAbsolutePath(), e);
@@ -77,109 +79,85 @@ public class FileDataSet implements DataSet{
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSize() {
-        return lines.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCreateTableString(String tableName) {
-        return String.format("CREATE TABLE IF NOT EXISTS %s %s", tableName, createTableStmt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TableSchema getSchema() {
-        return schema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ClickHouseFormat> supportedFormats() {
-        return Collections.singletonList(ClickHouseFormat.CSV);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<byte[]> getBytesList(ClickHouseFormat format) {
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Map<String, Object>> getRows() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     @Override
     public List<Map<String, Object>> getRowsLimit(int numRows) {
-        return data.subList(0, numRows);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     @Override
     public List<ClickHouseRecord> getClickHouseRecordsLimit(int numRows) {
-        return clickHouseRecords.subList(0, numRows);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     @Override
     public List<List<Object>> getRowsOrdered() {
-        return dataOrdered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     @Override
     public ClickHouseFormat getFormat() {
-        return ClickHouseFormat.CSV;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<ClickHouseRecord> clickHouseRecords;
 
     @Override
     public List<ClickHouseRecord> getClickHouseRecords() {
-        return clickHouseRecords;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setClickHouseRecords(List<ClickHouseRecord> records) {
-        this.clickHouseRecords = records;
-        List<ClickHouseColumn> columns = schema.getColumns();
-        dataOrdered = new ArrayList<>(records.size());
-        data = new ArrayList<>(records.size());
-        for (ClickHouseRecord record : records) {
-            Iterator<ClickHouseValue> vIter = record.iterator();
-            int i = 0;
-            Map<String, Object> row = new HashMap<>();
-            List<Object> rowOrdered = new ArrayList<>(columns.size());
-            while (vIter.hasNext()) {
-                ClickHouseValue v = vIter.next();
-                row.put(columns.get(i++).getColumnName(), v.asObject());
-
-                rowOrdered.add(v.asObject());
-            }
-            data.add(row);
-            dataOrdered.add(rowOrdered);
-
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ClickHouseDataProcessor dataProcessor;
 
     @Override
     public ClickHouseDataProcessor getClickHouseDataProcessor() {
-        return dataProcessor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setClickHouseDataProcessor(ClickHouseDataProcessor dataProcessor) {
-        this.dataProcessor = dataProcessor;
-        List<ClickHouseColumn> columns = new ArrayList<>();
-        for (ClickHouseColumn column : dataProcessor.getColumns()) {
-            columns.add(ClickHouseColumn.of(column.getColumnName(), column.getOriginalTypeName()));
-        }
-        this.schema = new TableSchema(columns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "FileDataSet{" +
-                "name='" + name + '\'' +
-                ", createTableStmt='" + createTableStmt + '\'' +
-                ", metadata=" + metadata +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

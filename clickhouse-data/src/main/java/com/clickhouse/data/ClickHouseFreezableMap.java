@@ -14,21 +14,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 @Deprecated
 public class ClickHouseFreezableMap<K, V> implements Map<K, V> {
-    /**
-     * Creates a freezable map with initial data and optional whitelisted keys.
-     *
-     * @param <K>             type of the key
-     * @param <V>             type of the value
-     * @param map             non-null map with initial data
-     * @param whiteListedKeys optional whitelisted keys
-     * @return non-null freezable map
-     */
+
     public static <K, V> ClickHouseFreezableMap<K, V> of(Map<K, V> map, K... whiteListedKeys) {
-        return new ClickHouseFreezableMap<>(ClickHouseChecker.nonNull(map, "Map"), whiteListedKeys);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final AtomicBoolean freezed;
+
     private final Map<K, V> map;
+
     private final List<K> whitelist;
 
     protected ClickHouseFreezableMap(Map<K, V> map, K... keys) {
@@ -47,129 +41,83 @@ public class ClickHouseFreezableMap<K, V> implements Map<K, V> {
         }
     }
 
-    /**
-     * Checks whether the given key can be used in mutation(e.g. {@code put()},
-     * {@code remove()}), regardless the map is freezed or not.
-     *
-     * @param key non-null key
-     * @return true if the given key can be used in mutation; false otherwise
-     */
     protected boolean isMutable(Object key) {
-        return !freezed.get() || whitelist.contains(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        if (freezed.get()) {
-            for (K k : whitelist) {
-                map.remove(k);
-            }
-        } else {
-            map.clear();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsKey(Object key) {
-        return map.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsValue(Object value) {
-        return map.containsValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Entry<K, V>> entrySet() {
-        return map.entrySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V get(Object key) {
-        return map.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return map.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<K> keySet() {
-        return map.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V put(K key, V value) {
-        return isMutable(key) ? map.put(key, value) : value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putAll(Map<? extends K, ? extends V> m) {
-        if (freezed.get()) {
-            for (K k : whitelist) {
-                V v = m.get(k);
-                if (v != null) {
-                    map.put(k, v);
-                }
-            }
-        } else {
-            map.putAll(m);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V remove(Object key) {
-        return isMutable(key) ? map.remove(key) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return map.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<V> values() {
-        return map.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Freezes the map to discard write operations.
-     *
-     * @return this map
-     */
     public ClickHouseFreezableMap<K, V> freeze() {
-        freezed.compareAndSet(false, true);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unfreezes the map to accept write operations.
-     *
-     * @return this map
-     */
     public ClickHouseFreezableMap<K, V> unfreeze() {
-        freezed.compareAndSet(true, false);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks whether the map is freezed or not.
-     *
-     * @return true if the map is freezed; false otherwise
-     */
     public boolean isFreezed() {
-        return freezed.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks whether the given key is whitelisted, meaning corresponding entry can
-     * be changed even the map is freezed.
-     *
-     * @param key non-null key
-     * @return true if the key is whitelisted; false otherwise
-     */
     public boolean isWhiteListed(K key) {
-        return key != null && whitelist.contains(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

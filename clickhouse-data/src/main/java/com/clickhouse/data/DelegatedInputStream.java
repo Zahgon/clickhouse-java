@@ -6,38 +6,37 @@ import java.util.Iterator;
 
 @Deprecated
 final class DelegatedInputStream extends ClickHouseInputStream {
+
     private final ClickHouseInputStream input;
 
     @Override
     protected ClickHouseByteBuffer getBuffer() {
-        return input.getBuffer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ClickHouseByteBuffer nextBuffer() throws IOException {
-        return input.nextBuffer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    DelegatedInputStream(ClickHousePassThruStream stream, ClickHouseInputStream input, OutputStream copyTo,
-            Runnable postCloseAction) {
+    DelegatedInputStream(ClickHousePassThruStream stream, ClickHouseInputStream input, OutputStream copyTo, Runnable postCloseAction) {
         super(stream, copyTo, postCloseAction);
-
         this.input = ClickHouseChecker.nonNull(input, TYPE_NAME);
     }
 
     DelegatedInputStream(ClickHouseDataConfig config, ClickHouseWriter writer) {
         super(null, null, null);
-
         if (writer == null) {
             throw new IllegalArgumentException("Non-null writer is required");
         }
-
         final ClickHousePipedOutputStream stream;
         if (config != null) {
-            stream = ClickHouseDataStreamFactory.getInstance().createPipedOutputStream(config, writer); // NOSONAR
+            // NOSONAR
+            stream = ClickHouseDataStreamFactory.getInstance().createPipedOutputStream(config, writer);
         } else {
-            stream = ClickHouseDataStreamFactory.getInstance().createPipedOutputStream( // NOSONAR
-                    ClickHouseDataConfig.DEFAULT_WRITE_BUFFER_SIZE, 0, ClickHouseDataConfig.DEFAULT_TIMEOUT, writer);
+            stream = // NOSONAR
+            ClickHouseDataStreamFactory.getInstance().// NOSONAR
+            createPipedOutputStream(ClickHouseDataConfig.DEFAULT_WRITE_BUFFER_SIZE, 0, ClickHouseDataConfig.DEFAULT_TIMEOUT, writer);
         }
         this.input = stream.getInputStream();
     }
@@ -48,79 +47,71 @@ final class DelegatedInputStream extends ClickHouseInputStream {
 
     @Override
     public int peek() throws IOException {
-        return input.peek();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long pipe(ClickHouseOutputStream output) throws IOException {
-        return input.pipe(output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte readByte() throws IOException {
-        return input.readByte();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseByteBuffer readBufferUntil(byte[] separator) throws IOException {
-        return input.readBufferUntil(separator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseByteBuffer readCustom(ClickHouseDataUpdater reader) throws IOException {
-        return input.readCustom(reader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read() throws IOException {
-        return input.read();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read(byte[] b, int off, int len) throws IOException {
-        return input.read(b, off, len);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        if (closed) {
-            return;
-        }
-
-        try {
-            input.close();
-        } finally {
-            super.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseFile getUnderlyingFile() {
-        return input.getUnderlyingFile();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHousePassThruStream getUnderlyingStream() {
-        return input.getUnderlyingStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() {
-        return input.isClosed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int available() throws IOException {
-        return input.available();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long skip(long n) throws IOException {
-        return input.skip(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<ClickHouseByteBuffer> iterator() {
-        return input.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

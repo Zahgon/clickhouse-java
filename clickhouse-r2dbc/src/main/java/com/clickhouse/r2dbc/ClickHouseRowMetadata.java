@@ -2,7 +2,6 @@ package com.clickhouse.r2dbc;
 
 import io.r2dbc.spi.ColumnMetadata;
 import io.r2dbc.spi.RowMetadata;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -19,23 +18,21 @@ public class ClickHouseRowMetadata implements RowMetadata {
 
     @Override
     public ColumnMetadata getColumnMetadata(int i) {
-        if (i > columnNameMetadataMap.size())
-            throw new IllegalArgumentException("Given index is greater than size column metadata array.");
-        return columnNameMetadataMap.entrySet().stream().skip(i - 1L).findFirst().get().getValue(); // NOSONAR
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ColumnMetadata getColumnMetadata(String columnName) {
-        return columnNameMetadataMap.get(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<? extends ColumnMetadata> getColumnMetadatas() {
-        return Collections.unmodifiableList(new ArrayList<>(columnNameMetadataMap.values()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // deprecated method
     public Collection<String> getColumnNames() {
-        return Collections.unmodifiableCollection(new ArrayList<>(columnNameMetadataMap.keySet()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

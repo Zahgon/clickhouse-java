@@ -4,15 +4,13 @@ import java.sql.SQLException;
 import java.sql.Wrapper;
 
 public interface JdbcV2Wrapper extends Wrapper {
+
     default boolean isWrapperFor(Class<?> iface) throws SQLException {
-        return iface != null && iface.isAssignableFrom(getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default <T> T unwrap(Class<T> iface) throws SQLException {
-        if (isWrapperFor(iface)) {
-            return iface.cast(this);
-        }
-        throw new SQLException("Cannot unwrap to " + iface.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -8,6 +8,6 @@ public class ClickHouseConnectionFactoryMetadata implements ConnectionFactoryMet
 
     @Override
     public String getName() {
-        return "ClickHouse";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

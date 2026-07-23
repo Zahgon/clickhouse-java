@@ -9,7 +9,9 @@ import java.util.Properties;
 
 @Deprecated
 public class ClickHouseDataSource implements javax.sql.DataSource, com.clickhouse.jdbc.JdbcV2Wrapper {
+
     private final DataSource dataSource;
+
     private final ClickHouseDriver driver;
 
     public ClickHouseDataSource(String url) throws SQLException {
@@ -18,7 +20,6 @@ public class ClickHouseDataSource implements javax.sql.DataSource, com.clickhous
 
     public ClickHouseDataSource(String url, Properties properties) throws SQLException {
         this.driver = new ClickHouseDriver();
-
         if (driver.isV2(url)) {
             //v2
             this.dataSource = new com.clickhouse.jdbc.DataSourceImpl(url, properties);
@@ -30,36 +31,36 @@ public class ClickHouseDataSource implements javax.sql.DataSource, com.clickhous
 
     @Override
     public Connection getConnection() throws SQLException {
-        return dataSource.getConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection getConnection(String username, String password) throws SQLException {
-        return dataSource.getConnection(username, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PrintWriter getLogWriter() throws SQLException {
-        return dataSource.getLogWriter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLogWriter(PrintWriter out) throws SQLException {
-        dataSource.setLogWriter(out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLoginTimeout(int seconds) throws SQLException {
-        dataSource.setLoginTimeout(seconds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLoginTimeout() throws SQLException {
-        return dataSource.getLoginTimeout();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public java.util.logging.Logger getParentLogger() throws SQLFeatureNotSupportedException {
-        return dataSource.getParentLogger();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

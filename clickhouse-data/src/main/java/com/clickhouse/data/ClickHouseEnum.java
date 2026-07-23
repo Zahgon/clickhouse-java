@@ -5,40 +5,26 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
-
 public class ClickHouseEnum implements Serializable {
+
     private static final long serialVersionUID = -978231193821209918L;
 
     public static final ClickHouseEnum EMPTY = new ClickHouseEnum(Collections.emptyList());
 
     public static ClickHouseEnum of(Class<? extends Enum> clazz) {
-        if (clazz == null || !Enum.class.isAssignableFrom(clazz)) {
-            return EMPTY;
-        }
-
-        Enum<?>[] constants = clazz.getEnumConstants();
-        int size = constants.length;
-        String[] names = new String[size];
-        int[] values = new int[size];
-        int i = 0;
-        for (Enum<?> e : clazz.getEnumConstants()) {
-            names[i] = e.name();
-            values[i] = e.ordinal();
-            i++;
-        }
-
-        return new ClickHouseEnum(names, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final int size;
+
     private final String[] names;
+
     private final int[] values;
 
     protected ClickHouseEnum(Collection<String> params) {
         size = params.size();
         names = new String[size];
         values = new int[size];
-
         int i = 0;
         for (String p : params) {
             int index = p.lastIndexOf('=');
@@ -58,104 +44,54 @@ public class ClickHouseEnum implements Serializable {
         } else if (names.length != values.length) {
             throw new IllegalArgumentException("Names and values should have same length");
         }
-
         this.size = names.length;
         this.names = names;
         this.values = values;
     }
 
     public String validate(String name) {
-        for (int i = 0; i < size; i++) {
-            if (names[i].equals(name)) {
-                return name;
-            }
-        }
-
-        throw new IllegalArgumentException("Unknown enum name: " + name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int validate(int value) {
-        for (int i = 0; i < size; i++) {
-            if (values[i] == value) {
-                return value;
-            }
-        }
-
-        throw new IllegalArgumentException("Unknown enum value: " + value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String name(int value) {
-        for (int i = 0; i < size; i++) {
-            if (values[i] == value) {
-                return names[i];
-            }
-        }
-
-        throw new IllegalArgumentException("Unknown enum value: " + value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String nameNullable(int value) {
-        for (int i = 0; i < size; i++) {
-            if (values[i] == value) {
-                return names[i];
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int value(String name) {
-        for (int i = 0; i < size; i++) {
-            if (names[i].equals(name)) {
-                return values[i];
-            }
-        }
-
-        throw new IllegalArgumentException("Unknown enum name: " + name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = prime + size;
-        result = prime * result + Arrays.hashCode(names);
-        result = prime * result + Arrays.hashCode(values);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        ClickHouseEnum other = (ClickHouseEnum) obj;
-        return size == other.size && Arrays.equals(names, other.names) && Arrays.equals(values, other.values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toSqlException() {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < size; i++) {
-            builder.append('\'').append(ClickHouseUtils.escape(names[i], '\'')).append('\'').append('=')
-                    .append(values[i]).append(',');
-        }
-        if (builder.length() > 0) {
-            builder.setLength(builder.length() - 1);
-        }
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String[] getNames() {
-        return names;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int[] getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

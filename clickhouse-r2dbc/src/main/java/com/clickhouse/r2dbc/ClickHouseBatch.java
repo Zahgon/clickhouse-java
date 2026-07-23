@@ -7,14 +7,15 @@ import io.r2dbc.spi.Result;
 import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class ClickHouseBatch implements Batch {
 
     private static final ClickHouseFormat PREFERRED_FORMAT = ClickHouseFormat.TabSeparatedWithNamesAndTypes;
+
     private ClickHouseRequest<?> request;
+
     final List<String> sqlList;
 
     public ClickHouseBatch(ClickHouseRequest<?> request) {
@@ -24,16 +25,11 @@ public class ClickHouseBatch implements Batch {
 
     @Override
     public Batch add(String sql) {
-        sqlList.add(sql);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Publisher<? extends Result> execute() {
-        return Flux.fromStream(sqlList.stream().map(sql -> {
-            request.query(sql).format(PREFERRED_FORMAT);
-            return Mono.fromFuture(request::execute); }))
-                .flatMap(Mono::flux)
-                .map(ClickHouseResult::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

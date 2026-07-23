@@ -1,6 +1,5 @@
 package com.clickhouse.client.api.metadata;
 
-
 import java.util.regex.Pattern;
 
 /**
@@ -10,20 +9,18 @@ import java.util.regex.Pattern;
  *     <li>Column name is normalized by removing special characters like "-", "_", ".".</li>
  *     <li>Normalized method name and column name are compared case-insensitively.</li>
  * </ul>
- *
- *
  */
 public class DefaultColumnToMethodMatchingStrategy implements ColumnToMethodMatchingStrategy {
 
     public static final DefaultColumnToMethodMatchingStrategy INSTANCE = new DefaultColumnToMethodMatchingStrategy();
 
     private final Pattern getterPattern;
+
     private final Pattern setterPattern;
 
     private final Pattern methodReplacePattern;
 
     private final Pattern columnReplacePattern;
-
 
     public DefaultColumnToMethodMatchingStrategy() {
         this("^(get|is|has).+", "^(set).+", "^(get|set|is|has)|_", "[-_.]");
@@ -38,21 +35,21 @@ public class DefaultColumnToMethodMatchingStrategy implements ColumnToMethodMatc
 
     @Override
     public String normalizeMethodName(String methodName) {
-        return methodReplacePattern.matcher(methodName).replaceAll("").toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSetter(String methodName) {
-        return setterPattern.matcher(methodName).matches();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isGetter(String methodName) {
-        return getterPattern.matcher(methodName).matches();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String normalizeColumnName(String columnName) {
-        return columnReplacePattern.matcher(columnName).replaceAll("").toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

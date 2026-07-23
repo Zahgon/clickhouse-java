@@ -2,70 +2,59 @@ package com.clickhouse.demo_service.jpa;
 
 import org.hibernate.engine.spi.SharedSessionContractImplementor;
 import org.hibernate.usertype.UserType;
-
 import java.io.Serializable;
 import java.sql.*;
 import java.util.*;
 
 public class ClickHouseStringArrayType implements UserType<Collection> {
+
     @Override
     public int getSqlType() {
-        return Types.ARRAY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<Collection> returnedClass() {
-        return Collection.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Collection x, Collection y) {
-        return x.equals(y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode(Collection x) {
-        return x.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection nullSafeGet(ResultSet rs, int position, SharedSessionContractImplementor session, Object owner) throws SQLException {
-        // This implementation not optimal, but portable.
-        Array array = rs.getArray(position);
-        if (array != null) {
-            List<Object> list = new ArrayList<>();
-            for (Object i : (Object[]) array.getArray() ) {
-                list.add(i);
-            }
-            return list;
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void nullSafeSet(PreparedStatement st, Collection value, int index, SharedSessionContractImplementor session) throws SQLException {
-        st.setObject(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection deepCopy(Collection value) {
-        return new ArrayList(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMutable() {
-        // value should not be changed
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Serializable disassemble(Collection value) {
-        return new ArrayList<>(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection assemble(Serializable cached, Object owner) {
-        return (Collection) cached;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

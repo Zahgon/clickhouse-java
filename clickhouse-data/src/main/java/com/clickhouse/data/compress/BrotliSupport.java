@@ -3,7 +3,6 @@ package com.clickhouse.data.compress;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-
 import com.clickhouse.data.ClickHouseCompression;
 import com.clickhouse.data.ClickHouseCompressionAlgorithm;
 import com.clickhouse.data.ClickHouseInputStream;
@@ -14,51 +13,45 @@ import com.clickhouse.data.stream.WrappedOutputStream;
 
 @Deprecated
 public final class BrotliSupport {
+
     public static class DefaultImpl implements ClickHouseCompressionAlgorithm {
+
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedInputStream(stream, new org.brotli.dec.BrotliInputStream(input, bufferSize), bufferSize,
-                    postCloseAction);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.BROTLI;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class PreferredImpl implements ClickHouseCompressionAlgorithm {
+
         public PreferredImpl() {
             com.aayushatharva.brotli4j.Brotli4jLoader.ensureAvailability();
         }
 
         @Override
-        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedOutputStream(stream, new com.aayushatharva.brotli4j.encoder.BrotliOutputStream(output,
-                    new com.aayushatharva.brotli4j.encoder.Encoder.Parameters()
-                            .setQuality(normalize(level)),
-                    bufferSize), bufferSize, postCloseAction);
+        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedInputStream(stream,
-                    new com.aayushatharva.brotli4j.decoder.BrotliInputStream(input, bufferSize), bufferSize,
-                    postCloseAction);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.BROTLI;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class Factory {
-        private static final ClickHouseCompressionAlgorithm instance = ClickHouseCompressionAlgorithm
-                .createInstance("brotli_lib_detection", PreferredImpl.class, DefaultImpl.class);
+
+        private static final ClickHouseCompressionAlgorithm instance = ClickHouseCompressionAlgorithm.createInstance("brotli_lib_detection", PreferredImpl.class, DefaultImpl.class);
 
         private Factory() {
         }
@@ -69,7 +62,7 @@ public final class BrotliSupport {
     }
 
     public static ClickHouseCompressionAlgorithm getInstance() {
-        return Factory.instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private BrotliSupport() {

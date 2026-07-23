@@ -1,7 +1,6 @@
 package com.clickhouse.data.stream;
 
 import java.io.IOException;
-
 import com.clickhouse.data.ClickHouseDataUpdater;
 import com.clickhouse.data.ClickHouseOutputStream;
 
@@ -10,6 +9,7 @@ import com.clickhouse.data.ClickHouseOutputStream;
  */
 @Deprecated
 public final class EmptyOutputStream extends ClickHouseOutputStream {
+
     public static final EmptyOutputStream INSTANCE = new EmptyOutputStream();
 
     private EmptyOutputStream() {
@@ -18,31 +18,31 @@ public final class EmptyOutputStream extends ClickHouseOutputStream {
 
     @Override
     public boolean isClosed() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseOutputStream transferBytes(byte[] bytes, int offset, int length) throws IOException {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseOutputStream writeByte(byte b) throws IOException {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseOutputStream writeBytes(byte[] bytes, int offset, int length) throws IOException {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseOutputStream writeCustom(ClickHouseDataUpdater writer) throws IOException {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

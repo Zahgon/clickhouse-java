@@ -10,68 +10,56 @@ public class ClickHouseBlob implements Blob {
 
     @Override
     public long length() throws SQLException {
-        // TODO Auto-generated method stub
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBytes(long pos, int length) throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getBinaryStream() throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long position(byte[] pattern, long start) throws SQLException {
-        // TODO Auto-generated method stub
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long position(Blob pattern, long start) throws SQLException {
-        // TODO Auto-generated method stub
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int setBytes(long pos, byte[] bytes) throws SQLException {
-        // TODO Auto-generated method stub
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int setBytes(long pos, byte[] bytes, int offset, int len) throws SQLException {
-        // TODO Auto-generated method stub
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OutputStream setBinaryStream(long pos) throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void truncate(long len) throws SQLException {
-        // TODO Auto-generated method stub
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void free() throws SQLException {
-        // TODO Auto-generated method stub
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InputStream getBinaryStream(long pos, long length) throws SQLException {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package com.clickhouse.client.config;
 
 import java.io.Serializable;
-
 import com.clickhouse.client.ClickHouseProtocol;
 import com.clickhouse.config.ClickHouseOption;
 import com.clickhouse.data.ClickHouseChecker;
@@ -10,7 +9,7 @@ import com.clickhouse.data.ClickHouseDataConfig;
 /**
  * System-wide default options. System properties and environment variables can
  * be set to change default value.
- * 
+ *
  * <p>
  * For example, by default {@link #ASYNC} is set to {@code true}. However, you
  * can change it to {@code false} by either specifying
@@ -19,6 +18,7 @@ import com.clickhouse.data.ClickHouseDataConfig;
  */
 @Deprecated
 public enum ClickHouseDefaults implements ClickHouseOption {
+
     /**
      * Default execution mode.
      */
@@ -54,14 +54,12 @@ public enum ClickHouseDefaults implements ClickHouseOption {
     /**
      * Default format.
      */
-    FORMAT("format", ClickHouseDataConfig.DEFAULT_FORMAT,
-            "Preferred data format for serialization and deserialization."),
+    FORMAT("format", ClickHouseDataConfig.DEFAULT_FORMAT, "Preferred data format for serialization and deserialization."),
     /**
      * Maximum number of threads that the scheduler(shared by all client instances)
      * can use to run the adhoc/scheduled tasks like discovery and health check.
      */
-    MAX_SCHEDULER_THREADS("max_scheduler_threads", 1,
-            "Maximum number of threads that the scheduler(shared by all client instances) can use to run the adhoc/scheduled tasks like discovery and health check.."),
+    MAX_SCHEDULER_THREADS("max_scheduler_threads", 1, "Maximum number of threads that the scheduler(shared by all client instances) can use to run the adhoc/scheduled tasks like discovery and health check.."),
     /**
      * Max threads.
      */
@@ -77,8 +75,7 @@ public enum ClickHouseDefaults implements ClickHouseOption {
     /**
      * Thread keep alive timeout in milliseconds.
      */
-    THREAD_KEEPALIVE_TIMEOUT("thread_keepalive_timeout", 0L,
-            "Thread keep alive timeout in milliseconds. 0 or negative number means additional thread will be closed immediately after execution completed."),
+    THREAD_KEEPALIVE_TIMEOUT("thread_keepalive_timeout", 0L, "Thread keep alive timeout in milliseconds. 0 or negative number means additional thread will be closed immediately after execution completed."),
     /**
      * Server time zone, defaults to {@code UTC}.
      */
@@ -107,9 +104,13 @@ public enum ClickHouseDefaults implements ClickHouseOption {
     SRV_RESOLVE("srv_resolve", false, "Whether to resolve DNS SRV name.");
 
     private final String key;
+
     private final Serializable defaultValue;
+
     private final Class<? extends Serializable> clazz;
+
     private final String description;
+
     private final boolean sensitive;
 
     <T extends Serializable> ClickHouseDefaults(String key, T defaultValue, String description) {
@@ -126,31 +127,31 @@ public enum ClickHouseDefaults implements ClickHouseOption {
 
     @Override
     public Serializable getDefaultValue() {
-        return defaultValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPrefix() {
-        return "DEFAULT";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Serializable> getValueType() {
-        return clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSensitive() {
-        return sensitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

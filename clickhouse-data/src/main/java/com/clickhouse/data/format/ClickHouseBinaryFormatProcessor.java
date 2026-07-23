@@ -7,7 +7,6 @@ import com.clickhouse.data.ClickHouseDeserializer;
 import com.clickhouse.data.ClickHouseInputStream;
 import com.clickhouse.data.ClickHouseOutputStream;
 import com.clickhouse.data.ClickHouseSerializer;
-
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.List;
@@ -15,7 +14,6 @@ import java.util.Map;
 
 @Deprecated
 public class ClickHouseBinaryFormatProcessor extends ClickHouseDataProcessor {
-
 
     /**
      * Default constructor.
@@ -29,24 +27,22 @@ public class ClickHouseBinaryFormatProcessor extends ClickHouseDataProcessor {
      * @param settings nullable settings
      * @throws IOException when failed to read columns from input stream
      */
-    public ClickHouseBinaryFormatProcessor(ClickHouseDataConfig config, ClickHouseInputStream input,
-                                           ClickHouseOutputStream output, List<ClickHouseColumn> columns,
-                                           Map<String, Serializable> settings) throws IOException {
+    public ClickHouseBinaryFormatProcessor(ClickHouseDataConfig config, ClickHouseInputStream input, ClickHouseOutputStream output, List<ClickHouseColumn> columns, Map<String, Serializable> settings) throws IOException {
         super(config, input, output, columns, settings);
     }
 
     @Override
     protected List<ClickHouseColumn> readColumns() throws IOException {
-        throw new UnsupportedOperationException("Native format is not supported yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseDeserializer getDeserializer(ClickHouseDataConfig config, ClickHouseColumn column) {
-        throw new UnsupportedOperationException("Native format is not supported yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseSerializer getSerializer(ClickHouseDataConfig config, ClickHouseColumn column) {
-        throw new UnsupportedOperationException("Native format is not supported yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

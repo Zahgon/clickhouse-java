@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -32,15 +31,12 @@ public class ClickController {
 
     @GetMapping("/{domain}")
     public Publisher<List<ClickStats>> getEmployeeById(@PathVariable("domain") String domain) {
-        return Flux.from(clickRepository.getStatsByDomain(domain).collect(Collectors.toList()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Mono<Void> add(@RequestBody  Click click){
-        return Mono.from(clickRepository.add(click));
-
-
+    public Mono<Void> add(@RequestBody Click click) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

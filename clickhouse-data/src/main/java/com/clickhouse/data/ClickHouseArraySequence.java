@@ -5,27 +5,13 @@ package com.clickhouse.data;
  */
 @Deprecated
 public interface ClickHouseArraySequence extends ClickHouseValue {
-    /**
-     * Allocates an array according to given length. Same as
-     * {@code allocate(length, Object.class, 1)}.
-     *
-     * @param length length of the array
-     * @return this value
-     */
+
     default ClickHouseArraySequence allocate(int length) {
-        return allocate(length, Object.class, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allocates an array according to given arguments. Same as
-     * {@code allocate(length, clazz, 1)}.
-     *
-     * @param length length of the array
-     * @param clazz  optional value type, null means {@code Object.class}
-     * @return this value
-     */
     default ClickHouseArraySequence allocate(int length, Class<?> clazz) {
-        return allocate(length, clazz, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +57,7 @@ public interface ClickHouseArraySequence extends ClickHouseValue {
 
     @Override
     default ClickHouseArraySequence copy() {
-        return copy(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override

@@ -1,7 +1,6 @@
 package com.clickhouse.client.api.data_formats.internal;
 
 import com.google.common.collect.ImmutableMap;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.MalformedURLException;
@@ -15,16 +14,13 @@ import java.util.function.Function;
 
 public final class ValueConverters {
 
-
     // <source type, <target type, converter>>
     private final Map<Class<?>, Map<Class<?>, Function<Object, Object>>> classConverters;
 
     // <target type, converter>
     private final ImmutableMap<Class<?>, Function<Object, Object>> numberConverters;
-    
+
     public ValueConverters() {
-
-
         ImmutableMap.Builder<Class<?>, Function<Object, Object>> numberConvertersBuilder = ImmutableMap.builder();
         numberConvertersBuilder.put(String.class, this::convertNumberToString);
         numberConvertersBuilder.put(Boolean.class, this::convertNumberToBoolean);
@@ -42,12 +38,8 @@ public final class ValueConverters {
         numberConvertersBuilder.put(Double.class, this::convertNumberToDouble);
         numberConvertersBuilder.put(BigInteger.class, this::convertNumberToBigInteger);
         numberConvertersBuilder.put(BigDecimal.class, this::convertNumberToBigDecimal);
-        
         numberConverters = numberConvertersBuilder.build();
-
-        
         ImmutableMap.Builder<Class<?>, Map<Class<?>, Function<Object, Object>>> mapBuilder = ImmutableMap.builder();
-        
         mapBuilder.put(byte.class, numberConverters);
         mapBuilder.put(short.class, numberConverters);
         mapBuilder.put(int.class, numberConverters);
@@ -62,7 +54,6 @@ public final class ValueConverters {
         mapBuilder.put(Double.class, numberConverters);
         mapBuilder.put(BigInteger.class, numberConverters);
         mapBuilder.put(BigDecimal.class, numberConverters);
-
         ImmutableMap.Builder<Class<?>, Function<Object, Object>> booleanMapBuilder = ImmutableMap.builder();
         booleanMapBuilder.put(byte.class, this::convertBooleanToNumber);
         booleanMapBuilder.put(short.class, this::convertBooleanToNumber);
@@ -81,10 +72,8 @@ public final class ValueConverters {
         booleanMapBuilder.put(String.class, this::convertBooleanToString);
         booleanMapBuilder.put(Boolean.class, this::convertBooleanToBoolean);
         booleanMapBuilder.put(boolean.class, this::convertBooleanToBoolean);
-
         mapBuilder.put(Boolean.class, booleanMapBuilder.build());
         mapBuilder.put(boolean.class, booleanMapBuilder.build());
-
         ImmutableMap.Builder<Class<?>, Function<Object, Object>> stringMapBuilder = ImmutableMap.builder();
         stringMapBuilder.put(byte.class, this::convertStringToByte);
         stringMapBuilder.put(short.class, this::convertStringToShort);
@@ -103,149 +92,133 @@ public final class ValueConverters {
         stringMapBuilder.put(byte[].class, this::convertStringToBytes);
         stringMapBuilder.put(URL.class, this::convertStringToURL);
         mapBuilder.put(String.class, stringMapBuilder.build());
-
-        mapBuilder.put(java.sql.Date.class, ImmutableMap.of(java.sql.Date.class, this::convertSqlDateToSqlDate,
-                String.class, this::convertDateToString));
-        mapBuilder.put(Time.class, ImmutableMap.of(Time.class, this::convertSqlTimeToSqlTime,
-                String.class, this::convertTimeToString));
-        mapBuilder.put(Timestamp.class, ImmutableMap.of(Timestamp.class, this::convertSqlTimestampToSqlTimestamp,
-                String.class, this::convertTimestampToString));
-
+        mapBuilder.put(java.sql.Date.class, ImmutableMap.of(java.sql.Date.class, this::convertSqlDateToSqlDate, String.class, this::convertDateToString));
+        mapBuilder.put(Time.class, ImmutableMap.of(Time.class, this::convertSqlTimeToSqlTime, String.class, this::convertTimeToString));
+        mapBuilder.put(Timestamp.class, ImmutableMap.of(Timestamp.class, this::convertSqlTimestampToSqlTimestamp, String.class, this::convertTimestampToString));
         classConverters = mapBuilder.build();
     }
 
     // Boolean to any
     public Boolean convertBooleanToBoolean(Object value) {
-        return (Boolean) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Number convertBooleanToNumber(Object value) {
-        return ((Boolean) value) ? 1L : 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String convertBooleanToString(Object value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // String to any
     public String convertStringToString(Object value) {
-        return (String) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] convertStringToBytes(Object value) {
-        return ((String) value).getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean convertStringToBoolean(Object value) {
-        return Boolean.parseBoolean((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte convertStringToByte(Object value) {
-        return Byte.parseByte((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public short convertStringToShort(Object value) {
-        return Short.parseShort((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int convertStringToInt(Object value) {
-        return Integer.parseInt((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long convertStringToLong(Object value) {
-        return Long.parseLong((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float convertStringToFloat(Object value) {
-        return Float.parseFloat((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double convertStringToDouble(Object value) {
-        return Double.parseDouble((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public URL convertStringToURL(Object value) {
-        try {
-            return new URL((String) value);
-        } catch (MalformedURLException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Number to any
     public String convertNumberToString(Object value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean convertNumberToBoolean(Object value) {
-        return ((Number) value).floatValue() != 0.0f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte convertNumberToByte(Object value) {
-        return ((Number) value).byteValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public short convertNumberToShort(Object value) {
-        return ((Number) value).shortValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int convertNumberToInt(Object value) {
-        return ((Number) value).intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long convertNumberToLong(Object value) {
-        return ((Number) value).longValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float convertNumberToFloat(Object value) {
-        return ((Number) value).floatValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double convertNumberToDouble(Object value) {
-        return ((Number) value).doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BigInteger convertNumberToBigInteger(Object value) {
-        return BigInteger.valueOf(((Number) value).longValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BigDecimal convertNumberToBigDecimal(Object value) {
-        return BigDecimal.valueOf(((Number) value).doubleValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Date & Time converters
     public java.sql.Date convertSqlDateToSqlDate(Object value) {
-        return (java.sql.Date) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Time convertSqlTimeToSqlTime(Object value) {
-        return (Time) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Timestamp convertSqlTimestampToSqlTimestamp(Object value) {
-        return (Timestamp) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String convertDateToString(Object value) {
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String convertTimeToString(Object value) {
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String convertTimestampToString(Object value) {
-        return  value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the converter map for the given source type.
-     * Map contains target type and converter function. For example, if source type is boolean then map will contain all
-     * converters that support converting boolean to target type.
-     * @param type - source type
-     * @return - map of target type and converter function
-     */
     public Map<Class<?>, Function<Object, Object>> getConvertersForType(Class<?> type) {
-        return classConverters.getOrDefault(type, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

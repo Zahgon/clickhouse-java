@@ -7,8 +7,10 @@ import java.util.Queue;
 
 @Deprecated
 public interface AdaptiveQueue<E> {
+
     // too slow
     static final class JctoolsSpscQueue<E> implements AdaptiveQueue<E> {
+
         private final Queue<E> queue;
 
         JctoolsSpscQueue(E... array) {
@@ -24,34 +26,35 @@ public interface AdaptiveQueue<E> {
 
         @Override
         public void add(E e) {
-            queue.offer(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void clear() {
-            queue.clear();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean offer(E e) {
-            return queue.offer(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public E poll() {
-            return queue.poll();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int size() {
-            return queue.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class DefaultQueue<E> implements AdaptiveQueue<E> {
+
         private final CapacityPolicy policy;
+
         private final LinkedList<E> queue;
 
         DefaultQueue(CapacityPolicy policy, E... array) {
             this.policy = policy;
-            this.queue = array == null || array.length == 0 ? new LinkedList<>()
-                    : new LinkedList<>(Arrays.asList(array));
+            this.queue = array == null || array.length == 0 ? new LinkedList<>() : new LinkedList<>(Arrays.asList(array));
         }
 
         DefaultQueue(CapacityPolicy policy, List<E> list) {
@@ -60,64 +63,32 @@ public interface AdaptiveQueue<E> {
         }
 
         public synchronized void add(E e) {
-            queue.add(e);
-            if (policy != null) {
-                policy.ensureCapacity(0);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public synchronized void clear() {
-            queue.clear();
-            if (policy != null) {
-                policy.ensureCapacity(0);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public synchronized boolean offer(E e) {
-            if (policy == null || policy.ensureCapacity(queue.size())) {
-                queue.addLast(e);
-                return true;
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public synchronized E poll() {
-            if (!queue.isEmpty()) {
-                return queue.removeFirst();
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public synchronized int size() {
-            return queue.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static <E> AdaptiveQueue<E> create(CapacityPolicy policy, E... array) {
-        // AdaptiveQueue<E> queue = null;
-
-        // try {
-        // queue = new JctoolsSpscQueue<>(array);
-        // } catch (Throwable e) {
-        // e.printStackTrace();
-        // }
-        // return queue != null ? queue : new DefaultQueue<>(policy, array);
-        return new DefaultQueue<>(policy, array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <E> AdaptiveQueue<E> create(CapacityPolicy policy, List<E> list) {
-        // AdaptiveQueue<E> queue = null;
-
-        // try {
-        // queue = new JctoolsSpscQueue<>();
-        // for (E e : list) {
-        // queue.offer(e);
-        // }
-        // } catch (Throwable e) {
-        // e.printStackTrace();
-        // }
-        // return queue != null ? queue : new DefaultQueue<>(policy, list);
-        return new DefaultQueue<>(policy, list);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void add(E e);

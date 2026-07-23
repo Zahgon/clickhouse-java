@@ -6,7 +6,6 @@ import java.io.OutputStream;
 import java.util.zip.Deflater;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
-
 import com.clickhouse.data.ClickHouseCompression;
 import com.clickhouse.data.ClickHouseCompressionAlgorithm;
 import com.clickhouse.data.ClickHouseInputStream;
@@ -17,58 +16,50 @@ import com.clickhouse.data.stream.WrappedOutputStream;
 
 @Deprecated
 public final class GzipSupport {
+
     public static class DefaultImpl implements ClickHouseCompressionAlgorithm {
+
         @Override
-        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedOutputStream(stream, new GZIPOutputStream(output), bufferSize, postCloseAction);
+        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedInputStream(stream, new GZIPInputStream(input), bufferSize, postCloseAction);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.GZIP;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class PreferredImpl implements ClickHouseCompressionAlgorithm {
+
         public PreferredImpl() {
             new org.apache.commons.compress.compressors.gzip.GzipParameters();
         }
 
         @Override
-        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            org.apache.commons.compress.compressors.gzip.GzipParameters params = new org.apache.commons.compress.compressors.gzip.GzipParameters();
-            params.setBufferSize(bufferSize);
-            params.setCompressionLevel(normalize(level));
-            return new WrappedOutputStream(stream,
-                    new org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream(output, params),
-                    bufferSize, postCloseAction);
+        public ClickHouseOutputStream compress(ClickHousePassThruStream stream, OutputStream output, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize,
-                int level, Runnable postCloseAction) throws IOException {
-            return new WrappedInputStream(stream,
-                    new org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream(input, true),
-                    bufferSize, postCloseAction);
+        public ClickHouseInputStream decompress(ClickHousePassThruStream stream, InputStream input, int bufferSize, int level, Runnable postCloseAction) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseCompression getAlgorithm() {
-            return ClickHouseCompression.GZIP;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class Factory {
-        private static final ClickHouseCompressionAlgorithm instance = ClickHouseCompressionAlgorithm
-                .createInstance("gzip_lib_detection", PreferredImpl.class, DefaultImpl.class);
+
+        private static final ClickHouseCompressionAlgorithm instance = ClickHouseCompressionAlgorithm.createInstance("gzip_lib_detection", PreferredImpl.class, DefaultImpl.class);
 
         private Factory() {
         }
@@ -79,7 +70,7 @@ public final class GzipSupport {
     }
 
     public static ClickHouseCompressionAlgorithm getInstance() {
-        return Factory.instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GzipSupport() {

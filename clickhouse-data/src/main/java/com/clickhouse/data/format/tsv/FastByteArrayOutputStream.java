@@ -53,115 +53,58 @@ public final class FastByteArrayOutputStream extends OutputStream {
         return newcount;
     }
 
-    /**
-     * Writes the specified byte to this byte array output stream.
-     *
-     * @param b the byte to be written.
-     */
     @Override
     public void write(int b) {
-        int newcount = ensureCapacity(1);
-        buf[count] = (byte) b;
-        count = newcount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes <code>len</code> bytes from the specified byte array starting at
-     * offset <code>off</code> to this byte array output stream.
-     *
-     * @param b   the data.
-     * @param off the start offset in the data.
-     * @param len the number of bytes to write.
-     */
     @Override
     public void write(byte[] b, int off, int len) {
-        if (off < 0 || off > b.length || len < 0 || off + len > b.length || off + len < 0) {
-            throw new IndexOutOfBoundsException();
-        } else if (len == 0) {
-            return;
-        }
-        int newcount = ensureCapacity(len);
-        System.arraycopy(b, off, buf, count, len);
-        count = newcount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns inner array
-     *
-     * @return the current contents of this output stream, as a byte array.
-     */
     public byte[] toByteArray() {
-        byte[] result = new byte[count];
-        System.arraycopy(buf, 0, result, 0, count);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeTo(OutputStream output) throws IOException {
-        output.write(buf, 0, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the current size of the buffer.
-     *
-     * @return the value of the <code>count</code> field, which is the number of
-     *         valid bytes in this output stream.
-     */
     public int size() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Closing a {@code ByteArrayOutputStream} has no effect. The methods in this
-     * class can be called after the stream has been closed without generating an
-     * {@code IOException}.
-     */
     @Override
     public void close() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Copies data from input stream
-     * 
-     * @param source source stream
-     * @param offset offset in the source
-     * @param count  number of bytes to copy
-     */
     public void copyFrom(FastByteArrayInputStream source, int offset, int count) {
-        if (offset + count > source.getCount()) {
-            throw new IndexOutOfBoundsException("Trying to copy data past the end of source" + ", source.size="
-                    + source.getCount() + ", offset=" + offset + ", count=" + count);
-        }
-        byte[] srcBuf = source.getBuf();
-        write(srcBuf, offset, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void copyTo(OutputStream dest) throws IOException {
-        dest.write(buf, 0, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void copyTo(DataOutput dest) throws IOException {
-        dest.write(buf, 0, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates InputStream using the same data that is written into this stream with
-     * no copying in memory
-     * 
-     * @return a input stream contained all bytes recorded in a current stream
-     */
     public FastByteArrayInputStream convertToInputStream() {
-        return new FastByteArrayInputStream(buf, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteBuffer toByteBuffer() {
-        return ByteBuffer.wrap(buf, 0, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getBuffer() {
-        return buf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void reset() {
-        count = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

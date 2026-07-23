@@ -11,7 +11,9 @@ import java.util.List;
 @Deprecated
 @FunctionalInterface
 public interface ClickHouseSerializer {
+
     static class CompositeSerializer implements ClickHouseSerializer {
+
         protected final ClickHouseSerializer[] serializers;
 
         protected CompositeSerializer(ClickHouseSerializer[] serializers) {
@@ -20,9 +22,7 @@ public interface ClickHouseSerializer {
 
         @Override
         public void serialize(ClickHouseValue value, ClickHouseOutputStream output) throws IOException {
-            for (int i = 0, len = serializers.length; i < len; i++) {
-                serializers[i].serialize(value, output);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -42,47 +42,12 @@ public interface ClickHouseSerializer {
 
     static String TYPE_NAME = "Serializer";
 
-    /**
-     * Creates composite serializer.
-     *
-     * @param first first serializer
-     * @param more  other serializers
-     * @return composite serializer
-     */
     static ClickHouseSerializer of(ClickHouseSerializer first, ClickHouseSerializer... more) {
-        List<ClickHouseSerializer> list = new LinkedList<>();
-        if (first != null) {
-            list.add(first);
-        }
-
-        if (more != null) {
-            for (int i = 0, len = more.length; i < len; i++) {
-                ClickHouseSerializer s = more[i];
-                if (s != null) {
-                    list.add(s);
-                }
-            }
-        }
-        if (list.isEmpty()) {
-            return DO_NOTHING;
-        }
-
-        return new CompositeSerializer(list.toArray(new ClickHouseSerializer[0]));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ClickHouseSerializer of(List<ClickHouseSerializer> list) {
-        if (list == null) {
-            return DO_NOTHING;
-        }
-
-        for (Iterator<ClickHouseSerializer> it = list.iterator(); it.hasNext();) {
-            ClickHouseSerializer s = it.next();
-            if (s == null) {
-                it.remove();
-            }
-        }
-
-        return list.isEmpty() ? DO_NOTHING : new CompositeSerializer(list.toArray(new ClickHouseSerializer[0]));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

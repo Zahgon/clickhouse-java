@@ -8,12 +8,11 @@ public final class ArrayByteFragment extends ByteFragment {
     }
 
     public static ArrayByteFragment wrap(ByteFragment fragment) {
-        return new ArrayByteFragment(fragment.buf, fragment.start, fragment.len);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNull() {
-        // NULL
-        return len == 4 && buf[start] == 'N' && buf[start + 1] == 'U' && buf[start + 2] == 'L' && buf[start + 3] == 'L';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

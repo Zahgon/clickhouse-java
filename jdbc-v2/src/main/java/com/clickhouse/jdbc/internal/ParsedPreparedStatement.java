@@ -9,7 +9,7 @@ import java.util.List;
 public final class ParsedPreparedStatement {
 
     private String table;
-    
+
     private String database;
 
     private String useDatabase;
@@ -39,122 +39,118 @@ public final class ParsedPreparedStatement {
     private int assignValuesGroups = 0;
 
     public void setHasResultSet(boolean hasResultSet) {
-        this.hasResultSet = hasResultSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isHasResultSet() {
-        return hasResultSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInsert(boolean insert) {
-        this.insert = insert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInsert() {
-        return insert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInsertWithSelect(boolean insertWithSelect) {
-        this.insertWithSelect = insertWithSelect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInsertWithSelect() {
-        return insertWithSelect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getArgCount() {
-        return argCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String[] getInsertColumns() {
-        return insertColumns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInsertColumns(String[] insertColumns) {
-        this.insertColumns = insertColumns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTable() {
-        return table;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTable(String table) {
-        this.table = table;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabase() {
-        return database;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabase(String database) {
-        this.database = database;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int[] getParamPositions() {
-        return paramPositions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRoles(List<String> roles) {
-        this.roles = roles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getRoles() {
-        return roles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAssignValuesListStartPosition() {
-        return assignValuesListStartPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignValuesListStartPosition(int assignValuesListStartPosition) {
-        this.assignValuesListStartPosition = assignValuesListStartPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAssignValuesListStopPosition() {
-        return assignValuesListStopPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignValuesListStopPosition(int assignValuesListStopPosition) {
-        this.assignValuesListStopPosition = assignValuesListStopPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUseDatabase(String useDatabase) {
-        this.useDatabase = useDatabase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUseDatabase() {
-        return useDatabase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignValuesGroups(int assignValuesGroups) {
-        this.assignValuesGroups = assignValuesGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAssignValuesGroups() {
-        return assignValuesGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUseFunction() {
-        return useFunction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUseFunction(boolean useFunction) {
-        this.useFunction = useFunction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isHasErrors() {
-        return hasErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHasErrors(boolean hasErrors) {
-        this.hasErrors = hasErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void appendParameter(int startIndex) {
-        argCount++;
-        if (argCount > paramPositions.length) {
-            paramPositions = Arrays.copyOf(paramPositions, paramPositions.length + 10);
-        }
-        paramPositions[argCount - 1] = startIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

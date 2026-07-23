@@ -2,16 +2,17 @@ package com.clickhouse.data.stream;
 
 import java.io.IOException;
 import java.io.InputStream;
-
 import com.clickhouse.data.ClickHouseDeferredValue;
 
 @Deprecated
 public final class DeferredInputStream extends InputStream {
+
     private final ClickHouseDeferredValue<InputStream> ref;
+
     private InputStream in;
 
     protected InputStream getInput() {
-        return in != null ? in : (in = ref.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeferredInputStream(ClickHouseDeferredValue<InputStream> in) {
@@ -21,31 +22,31 @@ public final class DeferredInputStream extends InputStream {
 
     @Override
     public int available() throws IOException {
-        return getInput().available();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        getInput().close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read() throws IOException {
-        return getInput().read();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read(byte[] b) throws IOException {
-        return getInput().read(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read(byte[] b, int off, int len) throws IOException {
-        return getInput().read(b, off, len);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long skip(long n) throws IOException {
-        return getInput().skip(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

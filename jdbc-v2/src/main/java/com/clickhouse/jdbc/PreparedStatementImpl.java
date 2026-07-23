@@ -13,7 +13,6 @@ import com.clickhouse.jdbc.metadata.ParameterMetaDataImpl;
 import com.clickhouse.jdbc.metadata.ResultSetMetaDataImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -66,34 +65,43 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class PreparedStatementImpl extends StatementImpl implements PreparedStatement, JdbcV2Wrapper {
+
     private static final Logger LOG = LoggerFactory.getLogger(PreparedStatementImpl.class);
 
     protected final Calendar defaultCalendar;
 
     private final String originalSql;
-    private final String[] values; // temp value holder (set can be called > once)
-    private final List<StringBuilder> batchValues; // composed value statements
+
+    // temp value holder (set can be called > once)
+    private final String[] values;
+
+    // composed value statements
+    private final List<StringBuilder> batchValues;
+
     private final ParsedPreparedStatement parsedPreparedStatement;
+
     private final boolean insertStmtWithValues;
+
     private final String valueListTmpl;
+
     private final int[] paramPositionsInDataClause;
 
     private final int argCount;
 
     private final ParameterMetaData parameterMetaData;
+
     private ResultSetMetaData resultSetMetaData = null;
 
     public PreparedStatementImpl(ConnectionImpl connection, String sql, ParsedPreparedStatement parsedStatement) throws SQLException {
         super(connection);
-        this.isPoolable = true; // PreparedStatement is poolable by default
+        // PreparedStatement is poolable by default
+        this.isPoolable = true;
         this.originalSql = sql;
         this.parsedPreparedStatement = parsedStatement;
         this.argCount = parsedStatement.getArgCount();
-
         this.defaultCalendar = connection.defaultCalendar;
         this.values = new String[argCount];
         this.parameterMetaData = new ParameterMetaDataImpl(this.values.length);
-
         int valueListStartPos = parsedStatement.getAssignValuesListStartPosition();
         int valueListStopPos = parsedStatement.getAssignValuesListStopPosition();
         if (parsedStatement.getAssignValuesGroups() == 1 && valueListStartPos > -1 && valueListStopPos > -1) {
@@ -103,7 +111,6 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
                 int p = positions[i] - valueListStartPos;
                 paramPositionsInDataClause[i] = p;
             }
-
             valueListTmpl = originalSql.substring(valueListStartPos, valueListStopPos + 1);
             insertStmtWithValues = true;
             batchValues = new ArrayList<>();
@@ -125,7 +132,7 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
             if (val == null) {
                 throw new SQLException("Parameter at position '" + (i + 1) + "' is not set");
             }
-            compiledSql.replace(p, p+1, val);
+            compiledSql.replace(p, p + 1, val);
             posOffset += val.length() - 1;
         }
         return compiledSql.toString();
@@ -133,204 +140,151 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
 
     @Override
     public ResultSet executeQuery() throws SQLException {
-        ensureOpen();
-        String buildSQL = buildSQL();
-        return super.executeQuery(buildSQL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int executeUpdate() throws SQLException {
-        ensureOpen();
-        return (int) super.executeUpdateImpl(buildSQL(), localSettings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNull(int parameterIndex, int sqlType) throws SQLException {
-        ensureOpen();
-        setNull(parameterIndex, sqlType, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBoolean(int parameterIndex, boolean x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setByte(int parameterIndex, byte x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setShort(int parameterIndex, short x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setInt(int parameterIndex, int x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLong(int parameterIndex, long x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFloat(int parameterIndex, float x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDouble(int parameterIndex, double x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBigDecimal(int parameterIndex, BigDecimal x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setString(int parameterIndex, String x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBytes(int parameterIndex, byte[] x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDate(int parameterIndex, Date x) throws SQLException {
-        setDate(parameterIndex, x, defaultCalendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTime(int parameterIndex, Time x) throws SQLException {
-        setTime(parameterIndex, x, defaultCalendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTimestamp(int parameterIndex, Timestamp x) throws SQLException {
-        setTimestamp(parameterIndex, x, defaultCalendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAsciiStream(int parameterIndex, InputStream x, int length) throws SQLException {
-        ensureOpen();
-        setAsciiStream(parameterIndex, x, (long)length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setUnicodeStream(int parameterIndex, InputStream x, int length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x, (long) length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBinaryStream(int parameterIndex, InputStream x, int length) throws SQLException {
-        ensureOpen();
-        setBinaryStream(parameterIndex, x, (long)length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearParameters() throws SQLException {
-        ensureOpen();
-        Arrays.fill(this.values, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getParametersCount() {
-        return argCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObject(int parameterIndex, Object x, int targetSqlType) throws SQLException {
-        ensureOpen();
-
-        isValidForTargetType(x, targetSqlType);
-        values[parameterIndex-1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObject(int parameterIndex, Object x, int targetSqlType, int scaleOrLength) throws SQLException {
-        ensureOpen();
-
-        isValidForTargetType(x, targetSqlType);
-        values[parameterIndex-1] = encodeObject(x, (long) scaleOrLength);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObject(int parameterIndex, Object x, SQLType targetSqlType) throws SQLException {
-        ensureOpen();
-
-        isValidForTargetType(x, targetSqlType.getVendorTypeNumber());
-        values[parameterIndex-1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObject(int parameterIndex, Object x, SQLType targetSqlType, int scaleOrLength) throws SQLException {
-        ensureOpen();
-        isValidForTargetType(x, targetSqlType.getVendorTypeNumber());
-        values[parameterIndex-1] = encodeObject(x, (long) scaleOrLength);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObject(int parameterIndex, Object x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean execute() throws SQLException {
-        ensureOpen();
-        currentUpdateCount = -1;
-        if (parsedPreparedStatement.isHasResultSet()) {
-            currentResultSet = super.executeQueryImpl(buildSQL(), localSettings);
-            return currentResultSet != null;
-        } else {
-            currentUpdateCount = super.executeUpdateImpl(buildSQL(), localSettings);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addBatch() throws SQLException {
-        ensureOpen();
-
-        if (insertStmtWithValues) {
-            StringBuilder valuesClause = new StringBuilder(valueListTmpl);
-            int posOffset = 0;
-            for (int i = 0; i < argCount; i++) {
-                int p = paramPositionsInDataClause[i] + posOffset;
-                valuesClause.replace(p, p + 1, values[i]);
-                posOffset += values[i].length() - 1;
-            }
-            batchValues.add(valuesClause);
-        } else {
-            super.addBatch(buildSQL());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] executeBatch() throws SQLException {
-        ensureOpen();
-        return executeBatchImpl().stream().mapToInt(Integer::intValue).toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] executeLargeBatch() throws SQLException {
-        ensureOpen();
-        return executeBatchImpl().stream().mapToLong(Integer::longValue).toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Integer> executeBatchImpl() throws SQLException {
@@ -349,19 +303,15 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
 
     @Override
     public void clearBatch() throws SQLException {
-        super.clearBatch(); /// clear super#batch
-        batchValues.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Integer> executeInsertBatch() throws SQLException {
-        StringBuilder insertSql = new StringBuilder(originalSql.substring(0,
-                parsedPreparedStatement.getAssignValuesListStartPosition()));
-
+        StringBuilder insertSql = new StringBuilder(originalSql.substring(0, parsedPreparedStatement.getAssignValuesListStartPosition()));
         for (StringBuilder valuesList : batchValues) {
             insertSql.append(valuesList).append(',');
         }
         insertSql.setLength(insertSql.length() - 1);
-
         int updateCount = (int) super.executeUpdateImpl(insertSql.toString(), localSettings);
         if (updateCount == batchValues.size()) {
             return Collections.nCopies(batchValues.size(), 1);
@@ -372,68 +322,32 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
 
     @Override
     public void setCharacterStream(int parameterIndex, Reader x, int length) throws SQLException {
-        ensureOpen();
-        setCharacterStream(parameterIndex, x, (long)length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setRef(int parameterIndex, Ref x) throws SQLException {
-        ensureOpen();
-        if (!connection.config.isIgnoreUnsupportedRequests()) {
-            throw new SQLFeatureNotSupportedException("Ref is not supported.", ExceptionUtils.SQL_STATE_FEATURE_NOT_SUPPORTED);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBlob(int parameterIndex, Blob x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setClob(int parameterIndex, Clob x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setArray(int parameterIndex, Array x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResultSetMetaData getMetaData() throws SQLException {
-        ensureOpen();
-
-        if (resultSetMetaData == null && currentResultSet == null) {
-            // before execution
-            if (parsedPreparedStatement.isHasResultSet()) {
-                try {
-                    // Replace '?' with NULL to make SQL valid for DESCRIBE
-                    String sql = replaceQuestionMarks(originalSql, NULL_LITERAL);
-                    TableSchema tSchema = connection.getClient().getTableSchemaFromQuery(sql);
-                    resultSetMetaData = new ResultSetMetaDataImpl(tSchema.getColumns(),
-                            connection.getSchema(), connection.getCatalog(),
-                            tSchema.getTableName(), JdbcUtils.DATA_TYPE_CLASS_MAP);
-                } catch (Exception e) {
-                    LOG.warn("Failed to get schema for statement '{}'", originalSql);
-                }
-            }
-
-            if (resultSetMetaData == null) {
-                List<ClickHouseColumn> columns = IntStream.range(0, argCount)
-                        .mapToObj(value -> ClickHouseColumn.of("v_" + value, "Nothing"))
-                        .collect(Collectors.toList());
-                resultSetMetaData = new ResultSetMetaDataImpl(columns,
-                        connection.getSchema(), connection.getCatalog(),
-                        "", JdbcUtils.DATA_TYPE_CLASS_MAP);
-            }
-        } else if (currentResultSet != null) {
-            resultSetMetaData = currentResultSet.getMetaData();
-        }
-
-        return resultSetMetaData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final String NULL_LITERAL = "NULL";
@@ -441,315 +355,216 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
     private static final Pattern REPLACE_Q_MARK_PATTERN = Pattern.compile("(\"[^\"]*\"|`[^`]*`|'[^']*')|(\\?)");
 
     public static String replaceQuestionMarks(String sql, final String replacement) {
-        Matcher matcher = REPLACE_Q_MARK_PATTERN.matcher(sql);
-
-        StringBuilder result = new StringBuilder();
-
-        int lastPos = 0;
-        while (matcher.find()) {
-            String text;
-            if ((text = matcher.group(1)) != null) {
-                // Quoted string — keep as-is
-                String str = Matcher.quoteReplacement(text);
-                result.append(sql, lastPos, matcher.start()).append(str);
-                lastPos = matcher.end();
-            } else if (matcher.group(2) != null) {
-                // Question mark outside quotes — replace it
-                String str = Matcher.quoteReplacement(replacement);
-                result.append(sql, lastPos, matcher.start()).append(str);
-                lastPos = matcher.end();
-            }
-        }
-
-        // Add rest of the `sql`
-        result.append(sql, lastPos, sql.length());
-        return result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDate(int parameterIndex, Date x, Calendar cal) throws SQLException {
-        ensureOpen();
-        TimeZone tz = (cal == null ? defaultCalendar : cal).getTimeZone();
-        values[parameterIndex - 1] = encodeObject(DataTypeUtils.toLocalDate(x, tz));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTime(int parameterIndex, Time x, Calendar cal) throws SQLException {
-        ensureOpen();
-        TimeZone tz = (cal == null ? defaultCalendar : cal).getTimeZone();
-        values[parameterIndex - 1] = encodeObject(DataTypeUtils.toLocalTime(x, tz));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTimestamp(int parameterIndex, Timestamp x, Calendar cal) throws SQLException {
-        ensureOpen();
-        TimeZone tz = (cal == null ? defaultCalendar : cal).getTimeZone();
-        values[parameterIndex - 1] = encodeObject(DataTypeUtils.toZonedDateTime(x, tz));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNull(int parameterIndex, int sqlType, String typeName) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setURL(int parameterIndex, URL x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returned metadata has only minimal information about parameters. Currently only their count.
-     * Current implementation do not parse SQL to detect type of each parameter.
-     *
-     * @see ParameterMetaDataImpl
-     * @return {@link ParameterMetaDataImpl}
-     * @throws SQLException if the statement is close
-     */
     @Override
     public ParameterMetaData getParameterMetaData() throws SQLException {
-        ensureOpen();
-        return parameterMetaData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setRowId(int parameterIndex, RowId x) throws SQLException {
-        ensureOpen();
-        throw new SQLException("ROWID type is not supported by ClickHouse.",
-                ExceptionUtils.SQL_STATE_FEATURE_NOT_SUPPORTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNString(int parameterIndex, String x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNCharacterStream(int parameterIndex, Reader x, long length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNClob(int parameterIndex, NClob x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setClob(int parameterIndex, Reader x, long length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBlob(int parameterIndex, InputStream x, long length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNClob(int parameterIndex, Reader x, long length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSQLXML(int parameterIndex, SQLXML x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAsciiStream(int parameterIndex, InputStream x, long length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBinaryStream(int parameterIndex, InputStream x, long length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCharacterStream(int parameterIndex, Reader x, long length) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAsciiStream(int parameterIndex, InputStream x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBinaryStream(int parameterIndex, InputStream x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCharacterStream(int parameterIndex, Reader x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNCharacterStream(int parameterIndex, Reader x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setClob(int parameterIndex, Reader x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBlob(int parameterIndex, InputStream x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNClob(int parameterIndex, Reader x) throws SQLException {
-        ensureOpen();
-        values[parameterIndex - 1] = encodeObject(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long executeLargeUpdate() throws SQLException {
-        return executeUpdate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void addBatch(String sql) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "addBatch(String) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean execute(String sql) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "execute(String) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean execute(String sql, int autoGeneratedKeys) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "execute(String, int) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean execute(String sql, int[] columnIndexes) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "execute(String, int[]) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean execute(String sql, String[] columnNames) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "execute(String, String[]) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long executeLargeUpdate(String sql) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeLargeUpdate(String) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long executeLargeUpdate(String sql, int autoGeneratedKeys) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeLargeUpdate(String, int) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long executeLargeUpdate(String sql, int[] columnIndexes) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeLargeUpdate(String, int[]) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long executeLargeUpdate(String sql, String[] columnNames) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeLargeUpdate(String, String[]) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ResultSet executeQuery(String sql) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeQuery(String) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int executeUpdate(String sql) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeUpdate(String) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int executeUpdate(String sql, int autoGeneratedKeys) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeUpdate(String, int) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int executeUpdate(String sql, int[] columnIndexes) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeUpdate(String, int[]) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int executeUpdate(String sql, String[] columnNames) throws SQLException {
-        ensureOpen();
-        throw new SQLException(
-                        "executeUpdate(String, String[]) cannot be called in PreparedStatement or CallableStatement!",
-                ExceptionUtils.SQL_STATE_WRONG_OBJECT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     private String encodeObject(Object x) throws SQLException {
         return encodeObject(x, null);
     }
-    
+
     private static final char QUOTE = '\'';
 
     private static final char O_BRACKET = '[';
+
     private static final char C_BRACKET = ']';
 
     private String encodeObject(Object x, Long length) throws SQLException {
         LOG.trace("Encoding object: {}", x);
-
         try {
             if (x == null) {
                 return "NULL";
@@ -796,7 +611,7 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
                 listString.append(O_BRACKET);
                 if (x.getClass().getComponentType().isPrimitive()) {
                     int len = java.lang.reflect.Array.getLength(x);
-                    for (int  i = 0; i < len; i++) {
+                    for (int i = 0; i < len; i++) {
                         listString.append(encodeObject(java.lang.reflect.Array.get(x, i))).append(',');
                     }
                     if (len > 0) {
@@ -806,7 +621,6 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
                     appendArrayElements((Object[]) x, listString);
                 }
                 listString.append(C_BRACKET);
-
                 return listString.toString();
             } else if (x instanceof Collection) {
                 StringBuilder listString = new StringBuilder();
@@ -819,7 +633,6 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
                     listString.setLength(listString.length() - 1);
                 }
                 listString.append(C_BRACKET);
-
                 return listString.toString();
             } else if (x instanceof Map) {
                 Map<?, ?> tmpMap = (Map<?, ?>) x;
@@ -831,23 +644,21 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
                 if (!tmpMap.isEmpty()) {
                     mapString.setLength(mapString.length() - 1);
                 }
-
                 mapString.append('}');
-
                 return mapString.toString();
             } else if (x instanceof Reader) {
                 return encodeCharacterStream((Reader) x, length);
             } else if (x instanceof InputStream) {
                 return encodeCharacterStream((InputStream) x, length);
             } else if (x instanceof Tuple) {
-                return encodeTuple(((Tuple)x).getValues());
+                return encodeTuple(((Tuple) x).getValues());
             } else if (x instanceof Struct) {
-                return encodeTuple(((Struct)x).getAttributes());
+                return encodeTuple(((Struct) x).getAttributes());
             } else if (x instanceof UUID) {
                 return QUOTE + ((UUID) x).toString() + QUOTE;
             }
-
-            return SQLUtils.escapeSingleQuotes(x.toString()); //Escape single quotes
+            //Escape single quotes
+            return SQLUtils.escapeSingleQuotes(x.toString());
         } catch (Exception e) {
             LOG.error("Error encoding object", e);
             throw new SQLException("Error encoding object", ExceptionUtils.SQL_STATE_SQL_ERROR, e);
@@ -875,72 +686,28 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
     }
 
     public String encodeArray(Object[] elements, int levels, ClickHouseDataType elementType) throws SQLException {
-        if (elements == null) {
-            return "[]";
-        }
-
-        StringBuilder arraySb = new StringBuilder();
-        Stack<ArrayProcessingCursor> stack = new Stack<>();
-        ArrayProcessingCursor cursor = new ArrayProcessingCursor(elements, 0, levels);
-
-        arraySb.append(O_BRACKET);
-        while (cursor != null) {
-            if (cursor.pos >= cursor.array.length) {
-                if (cursor.array.length > 0) {
-                    arraySb.setLength(arraySb.length() - 1);
-                }
-                arraySb.append(C_BRACKET);
-                cursor = stack.isEmpty() ? null : stack.pop();
-                if (cursor != null) {
-                    arraySb.append(',');
-                }
-                continue;
-            }
-
-            Object element = cursor.array[cursor.pos];
-            if (element == null) {
-                if (cursor.level == 1) {
-                    arraySb.append("NULL");
-                } else {
-                    arraySb.append("[]");
-                }
-                arraySb.append(',');
-                cursor.pos++;
-            } else if (cursor.arrayObjAsTuple) {
-                arraySb.append(encodeTuple((Object[]) ((Array)element).getArray())).append(',');
-                cursor.pos++;
-            } else if (cursor.arrayAsTuple) {
-                arraySb.append(encodeTuple((Object[]) element)).append(',');
-                cursor.pos++;
-            } else if (cursor.level == 1 && isTupleType(elementType) && element instanceof Array ) {
-               cursor.arrayObjAsTuple = true;
-            } else if (cursor.level == 1 && isTupleType(elementType) && element instanceof Object[] ) {
-               cursor.arrayAsTuple = true;
-            } else if (cursor.level == 1) {
-                arraySb.append(encodeObject(element)).append(',');
-                cursor.pos++;
-            } else {
-                cursor.pos++;
-                stack.push(cursor);
-                cursor = new  ArrayProcessingCursor((Object[]) element, 0, cursor.level - 1);
-                arraySb.append(O_BRACKET);
-            }
-        }
-
-        return arraySb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static boolean isTupleType(ClickHouseDataType type ) {
+    private static boolean isTupleType(ClickHouseDataType type) {
         return type == ClickHouseDataType.Tuple || type == ClickHouseDataType.Point;
     }
 
     private static final class ArrayProcessingCursor {
-        Object[] array; // current array
-        int pos; // processing position
+
+        // current array
+        Object[] array;
+
+        // processing position
+        int pos;
+
         int level;
+
         boolean arrayAsTuple = false;
+
         boolean arrayObjAsTuple = false;
-        public  ArrayProcessingCursor(Object[] array, int pos, int level) {
+
+        public ArrayProcessingCursor(Object[] array, int pos, int level) {
             this.array = array;
             this.pos = pos;
             this.level = level;
@@ -963,9 +730,8 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
 
     private static String encodeCharacterStream(Reader reader, Long length) throws SQLException {
         if (reader == null) {
-            throw new  SQLException("Source cannot be null");
+            throw new SQLException("Source cannot be null");
         }
-
         StringBuilder sb = new StringBuilder();
         try {
             char[] buffer = new char[1024];
@@ -973,13 +739,11 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
             while ((len = reader.read(buffer)) != -1) {
                 sb.append(buffer, 0, len);
             }
-
             reader.close();
         } catch (IOException e) {
             LOG.error("Error reading string from input stream", e);
             throw new SQLException("Error reading string from input stream", ExceptionUtils.SQL_STATE_SQL_ERROR, e);
         }
-
         if (length == null) {
             return "'" + SQLUtils.escapeSingleQuotes(sb.toString()) + "'";
         } else {
@@ -989,13 +753,12 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
 
     private void isValidForTargetType(Object value, int targetType) throws SQLException {
         if (value == null) {
-            return; // NULL is handled in encoding and server checks if value can be NULL
+            // NULL is handled in encoding and server checks if value can be NULL
+            return;
         }
-
         Class<?> vClass = value.getClass();
-
         // Here we validate only specific types
-        switch (targetType) {
+        switch(targetType) {
             case Types.DATE:
                 if (vClass == LocalDate.class || vClass == java.sql.Date.class) {
                     return;
@@ -1016,7 +779,6 @@ public class PreparedStatementImpl extends StatementImpl implements PreparedStat
             default:
                 return;
         }
-
         throw new SQLException("Cannot convert value of type " + value.getClass() + " to SQL type " + JDBCType.valueOf(targetType));
     }
 }

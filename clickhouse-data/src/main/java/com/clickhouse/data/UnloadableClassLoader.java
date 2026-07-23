@@ -12,13 +12,13 @@ import java.util.WeakHashMap;
  */
 @Deprecated
 public final class UnloadableClassLoader extends ClassLoader {
+
     public static final boolean HAS_ASM;
 
     static {
         Class<?> asmClass = null;
         try {
-            asmClass = Class.forName("org.objectweb.asm.ClassWriter", true,
-                    UnloadableClassLoader.class.getClassLoader());
+            asmClass = Class.forName("org.objectweb.asm.ClassWriter", true, UnloadableClassLoader.class.getClassLoader());
         } catch (ClassNotFoundException e) {
             // ignore
         }
@@ -26,6 +26,7 @@ public final class UnloadableClassLoader extends ClassLoader {
     }
 
     private final Map<String, Object> customClasses;
+
     private final ClassLoader parent;
 
     /**
@@ -53,47 +54,21 @@ public final class UnloadableClassLoader extends ClassLoader {
         }
     }
 
-    /**
-     * Adds a generated class.
-     *
-     * @param name  non-empty class name
-     * @param bytes non-empty byte array representing the class
-     */
     public void addClass(String name, byte[] bytes) {
-        if (name == null || bytes == null || name.isEmpty() || bytes.length == 0) {
-            throw new IllegalArgumentException("Non empty name and byte array are required");
-        }
-        customClasses.put(name, bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Explicitly unloads a generated class.
-     *
-     * @param name non-empty class name
-     */
     public void unloadClass(String name) {
-        customClasses.remove(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class<?> findClass(String name) throws ClassNotFoundException {
-        Object entry = customClasses.get(name);
-        if (entry instanceof Class<?>) { // loaded class
-            return (Class<?>) entry;
-        } else if (entry instanceof byte[]) { // raw class
-            byte[] bytes = (byte[]) entry;
-            Class<?> clazz = defineClass(name, bytes, 0, bytes.length);
-            customClasses.put(name, clazz);
-            return clazz;
-        }
-        return super.findClass(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> loadClass(String name) throws ClassNotFoundException {
-        if (customClasses.containsKey(name)) {
-            return findClass(name);
-        }
-        return parent.loadClass(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

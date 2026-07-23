@@ -2,10 +2,10 @@ package com.clickhouse.jdbc;
 
 public enum ClientInfoProperties {
 
-    APPLICATION_NAME("ApplicationName", 255, "", "Client application name."),
-    ;
+    APPLICATION_NAME("ApplicationName", 255, "", "Client application name.");
 
     private String key;
+
     private int maxValue;
 
     private String defaultValue;
@@ -20,18 +20,18 @@ public enum ClientInfoProperties {
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxValue() {
-        return maxValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDefaultValue() {
-        return defaultValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

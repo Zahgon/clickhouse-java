@@ -3,10 +3,8 @@ package com.clickhouse.client;
 import java.security.KeyStore;
 import java.util.Optional;
 import java.util.ServiceLoader;
-
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLException;
-
 import com.clickhouse.client.config.ClickHouseSslMode;
 import com.clickhouse.data.ClickHouseChecker;
 
@@ -16,31 +14,14 @@ import com.clickhouse.data.ClickHouseChecker;
  */
 @Deprecated
 public interface ClickHouseSslContextProvider {
-    /**
-     * Get non-null SSL context provider.
-     * 
-     * @return non-null SSL context provider
-     */
+
     static ClickHouseSslContextProvider getProvider() {
-        String packageName = ClickHouseSslContextProvider.class.getName();
-        packageName = packageName.substring(0, packageName.lastIndexOf('.') + 1);
-        ClickHouseSslContextProvider defaultProvider = null;
-        for (ClickHouseSslContextProvider s : ServiceLoader.load(ClickHouseSslContextProvider.class,
-                ClickHouseSslContextProvider.class.getClassLoader())) {
-            if (s == null) {
-                // impossible
-            } else if (s.getClass().getName().startsWith(packageName)) {
-                defaultProvider = s;
-            } else {
-                return s;
-            }
-        }
-        return ClickHouseChecker.nonNull(defaultProvider, ClickHouseSslContextProvider.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Get SSL context.
-     * 
+     *
      * @param <T>             type of SSL context
      * @param sslContextClass SSL context class
      * @param config          client config

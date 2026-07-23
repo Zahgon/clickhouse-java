@@ -5,8 +5,9 @@ package com.clickhouse.logging;
  */
 @Deprecated
 public class JdkLoggerFactory extends LoggerFactory {
+
     @Override
     public Logger get(String name) {
-        return new JdkLogger(java.util.logging.Logger.getLogger(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

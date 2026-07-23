@@ -2,7 +2,6 @@ package com.clickhouse.data.value;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-
 import com.clickhouse.data.ClickHouseValue;
 import com.clickhouse.data.ClickHouseValues;
 
@@ -11,6 +10,7 @@ import com.clickhouse.data.ClickHouseValues;
  */
 @Deprecated
 public final class ClickHouseEmptyValue implements ClickHouseValue {
+
     /**
      * Singleton.
      */
@@ -18,127 +18,127 @@ public final class ClickHouseEmptyValue implements ClickHouseValue {
 
     @Override
     public BigDecimal asBigDecimal(int scale) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger asBigInteger() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte asByte() {
-        return (byte) 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double asDouble() {
-        return 0D;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float asFloat() {
-        return 0F;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int asInteger() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long asLong() {
-        return 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object asObject() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short asShort() {
-        return (short) 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue copy(boolean deep) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNullOrEmpty() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue resetToDefault() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue resetToNullOrEmpty() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toSqlExpression() {
-        return ClickHouseValues.NULL_EXPR;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(byte value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(short value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(int value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(long value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(float value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(double value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(BigInteger value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(BigDecimal value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(String value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClickHouseValue update(ClickHouseValue value) {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ClickHouseEmptyValue() {

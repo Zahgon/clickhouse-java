@@ -11,28 +11,30 @@ import java.util.NoSuchElementException;
  */
 @Deprecated
 public interface ClickHouseRecord extends Iterable<ClickHouseValue>, Serializable {
+
     /**
      * Empty record.
      */
     static final ClickHouseRecord EMPTY = new ClickHouseRecord() {
+
         @Override
         public ClickHouseRecord copy() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseValue getValue(int index) {
-            throw new ArrayIndexOutOfBoundsException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ClickHouseValue getValue(String name) {
-            throw new ArrayIndexOutOfBoundsException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -50,7 +52,7 @@ public interface ClickHouseRecord extends Iterable<ClickHouseValue>, Serializabl
      * {@code true}, which is the default value. So instead of
      * {@code map.put("my_value", record.getValue(0))}, try something like
      * {@code map.put("my_value", record.getValue(0).asString())}.
-     * 
+     *
      * @param index zero-based index of the column
      * @return non-null wrapped value
      */
@@ -64,7 +66,7 @@ public interface ClickHouseRecord extends Iterable<ClickHouseValue>, Serializabl
      * which is the default value. So instead of
      * {@code map.put("my_value", record.getValue("my_column"))}, try something like
      * {@code map.put("my_value", record.getValue("my_column").asString())}.
-     * 
+     *
      * @param name case-insensitive name of the column
      * @return non-null wrapped value
      */
@@ -72,23 +74,7 @@ public interface ClickHouseRecord extends Iterable<ClickHouseValue>, Serializabl
 
     @Override
     default Iterator<ClickHouseValue> iterator() {
-        return new Iterator<ClickHouseValue>() {
-            private int index = 0;
-
-            @Override
-            public boolean hasNext() {
-                return index < size();
-            }
-
-            @Override
-            public ClickHouseValue next() {
-                try {
-                    return getValue(index++);
-                } catch (ArrayIndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

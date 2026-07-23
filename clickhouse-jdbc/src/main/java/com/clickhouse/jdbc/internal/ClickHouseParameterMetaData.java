@@ -5,7 +5,6 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.List;
 import java.util.Map;
-
 import com.clickhouse.data.ClickHouseChecker;
 import com.clickhouse.data.ClickHouseColumn;
 import com.clickhouse.data.ClickHouseUtils;
@@ -15,80 +14,65 @@ import com.clickhouse.jdbc.JdbcWrapper;
 
 @Deprecated
 public class ClickHouseParameterMetaData extends JdbcWrapper implements ParameterMetaData {
+
     protected final List<ClickHouseColumn> params;
+
     protected final JdbcTypeMapping mapper;
+
     protected final Map<String, Class<?>> typeMap;
 
-    protected ClickHouseParameterMetaData(List<ClickHouseColumn> params, JdbcTypeMapping mapper,
-            Map<String, Class<?>> typeMap) {
+    protected ClickHouseParameterMetaData(List<ClickHouseColumn> params, JdbcTypeMapping mapper, Map<String, Class<?>> typeMap) {
         this.params = ClickHouseChecker.nonNull(params, "Parameters");
-
         this.mapper = mapper;
         this.typeMap = typeMap;
     }
 
     protected ClickHouseColumn getParameter(int param) throws SQLException {
-        if (param < 1 || param > params.size()) {
-            throw SqlExceptionUtils.clientError(ClickHouseUtils
-                    .format("Parameter index should between 1 and %d but we got %d", params.size(), param));
-        }
-
-        return params.get(param - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getParameterCount() throws SQLException {
-        return params.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int isNullable(int param) throws SQLException {
-        ClickHouseColumn p = getParameter(param);
-        if (p == null) {
-            return ParameterMetaData.parameterNullableUnknown;
-        }
-
-        return p.isNullable() ? ParameterMetaData.parameterNullable : ParameterMetaData.parameterNoNulls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSigned(int param) throws SQLException {
-        ClickHouseColumn p = getParameter(param);
-        return p != null && p.getDataType().isSigned();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPrecision(int param) throws SQLException {
-        ClickHouseColumn p = getParameter(param);
-        return p != null ? p.getPrecision() : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getScale(int param) throws SQLException {
-        ClickHouseColumn p = getParameter(param);
-        return p != null ? p.getScale() : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getParameterType(int param) throws SQLException {
-        ClickHouseColumn p = getParameter(param);
-        return p != null ? mapper.toSqlType(p, typeMap) : Types.OTHER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParameterTypeName(int param) throws SQLException {
-        ClickHouseColumn p = getParameter(param);
-        return p != null ? mapper.toNativeType(p) : "<unknown>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParameterClassName(int param) throws SQLException {
-        ClickHouseColumn p = getParameter(param);
-        return (p != null ? mapper.toJavaClass(p, typeMap) : Object.class).getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getParameterMode(int param) throws SQLException {
-        return ParameterMetaData.parameterModeIn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
